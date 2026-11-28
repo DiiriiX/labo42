@@ -29,6 +29,11 @@ if (process.env.RAPPEL === "1") {
 const msg = process.env.RAPPEL === "1"
   ? {id: "rappel", title: "Labo 42", body: RAPPELS[new Date().getDay()], url: "./#reviser"}
   : JSON.parse(fs.readFileSync("push/outbox.json", "utf8"));
+// Pause : quand push/pause.json est actif, seuls les types listés dans « garder » sont envoyés (veille, resume, rappel).
+let pause = null;
+try { pause = JSON.parse(fs.readFileSync("push/pause.json", "utf8")); } catch (e) {}
+const typeDe = m => m.id === "rappel" ? "rappel" : String(m.id || "").startsWith("resume-") ? "resume" : String(m.url || "").includes("#veille") ? "veille" : "autre";
+if (pause && pause.actif && !(pause.garder || []).includes(typeDe(msg))) { console.log("Notifications en pause (push/pause.json) : « " + typeDe(msg) + " » n'est pas envoyé."); process.exit(0); }
 if (!Array.isArray(subs) || !subs.length) { console.log("Aucun téléphone abonné."); process.exit(0); }
 (async () => {
   for (const s of subs) {

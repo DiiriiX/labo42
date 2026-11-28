@@ -1,0 +1,6 @@
+{
+  "actif": true,
+  "depuis": "2026-11-28",
+  "garder": ["veille"],
+  "note": "Demandé par l'élève le 28 novembre : plus de résumé du jour ni de rappel en notification, seulement les actus de la veille. Pour tout réactiver, mettre actif à false."
+}
