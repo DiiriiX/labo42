@@ -1,5 +1,57 @@
 [
   {
+    "id": "2026-11-28-microsoft-store",
+    "date": "2026-11-28",
+    "ts": "2026-11-28T22:49:08+01:00",
+    "cat": "Cyber",
+    "theme": "phishing",
+    "importance": 2,
+    "titre": "Microsoft Store : une appli piégée pendant 5 mois",
+    "resume": "Une fausse application, « Setup Assistant » (éditeur « ETPS Ltd »), est restée sur le Microsoft Store du 1er juin 2026 jusqu'à son retrait. L'entreprise eSentire l'a découverte en enquêtant sur une intrusion début novembre.\n\nLa victime cherchait un outil de capture d'écran et est tombée sur un faux site de téléchargement. Le fichier Snipping-Tool.exe, signé par Microsoft, installait l'appli depuis le Store, qui déposait un logiciel espion inconnu, Vinci RAT, pour prendre le contrôle du PC à distance. Signalée le 10 novembre, l'appli n'est plus disponible.",
+    "pourquoi": "Une signature valide ou un magasin officiel ne garantissent pas qu'un programme est sain : les défenseurs vérifient d'où vient vraiment un fichier. Sur ton PC Windows, télécharge tes outils seulement depuis le site officiel de l'éditeur.",
+    "cours": "phishing",
+    "source": "Cyberattaque.org",
+    "url": "https://www.cyberattaque.org/microsoft-store-une-application-pirate-disponible-pendant-cinq-mois-malgre-les-controles-de-securite/",
+    "schemas": [
+      {
+        "type": "chaine",
+        "titre": "Comment le piège fonctionne",
+        "etapes": [
+          {
+            "t": "Recherche d'un outil",
+            "d": "Un outil de capture d'écran",
+            "ton": "cible"
+          },
+          {
+            "t": "Faux site",
+            "d": "Imite un vrai téléchargement",
+            "ton": "attaque"
+          },
+          {
+            "t": "Snipping-Tool.exe",
+            "d": "Signé, installe l'appli du Store",
+            "ton": "attaque"
+          },
+          {
+            "t": "Vinci RAT installé",
+            "d": "PC contrôlé à distance",
+            "ton": "attaque"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Pour te protéger",
+        "items": [
+          "Télécharge un logiciel seulement depuis le site officiel de son éditeur.",
+          "Méfie-toi des liens de téléchargement trouvés dans une recherche.",
+          "Vérifie le nom de l'éditeur avant d'installer une appli du Store.",
+          "Garde l'antivirus de Windows (Defender) activé et à jour."
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-11-28-ch-cadillac",
     "date": "2026-11-28",
     "ts": "2026-11-28T19:43:50+01:00",
