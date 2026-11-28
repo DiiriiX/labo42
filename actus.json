@@ -1,5 +1,73 @@
 [
   {
+    "id": "2026-11-28-lepermislibre",
+    "date": "2026-11-28",
+    "ts": "2026-11-28T14:43:23+01:00",
+    "cat": "Cyber",
+    "theme": "fuite",
+    "importance": 2,
+    "titre": "lePERMISLIBRE : les dossiers des élèves volés",
+    "resume": "lePERMISLIBRE, une auto-école en ligne née à Lyon (plus de 620 000 élèves), a été piratée. L'intrusion a été repérée le 24 novembre sur un serveur d'outils internes, mais les données avaient été copiées dès octobre.\n\nNoms, dates de naissance, e-mails, téléphones, adresses, numéros NEPH et de dossier ANTS sont touchés. Les pirates ont aussi la liste des adresses d'anciens documents (2018-2021 : pièces d'identité, RIB, photos), et certains ont pu être récupérés. Les mots de passe étaient protégés, mais l'entreprise demande de les changer. Le nombre de victimes n'est pas connu.",
+    "pourquoi": "L'attaque a été vue plus d'un mois après le vol : c'est pour ça qu'on garde et qu'on lit les journaux (logs) des serveurs. Et de vieux fichiers oubliés restent une cible : une donnée qu'on n'a plus besoin de garder doit être supprimée.",
+    "cours": "logs",
+    "source": "Cyberattaque.org",
+    "url": "https://www.cyberattaque.org/cyberattaque-chez-lepermislibre-les-dossiers-des-candidats-au-permis-de-conduire-aux-mains-des-pirates/",
+    "schemas": [
+      {
+        "type": "cibles",
+        "titre": "Ce que les pirates ont pris",
+        "centre": {
+          "t": "lePERMISLIBRE",
+          "d": "Auto-école en ligne",
+          "ton": "attaque"
+        },
+        "autour": [
+          {
+            "t": "Identité",
+            "d": "Nom, prénom, date de naissance"
+          },
+          {
+            "t": "Contact",
+            "d": "E-mail, téléphone, adresse"
+          },
+          {
+            "t": "Numéros NEPH et ANTS",
+            "d": "Dossiers du permis"
+          },
+          {
+            "t": "Anciens documents",
+            "d": "Pièces d'identité, RIB (2018-2021)"
+          },
+          {
+            "t": "Mots de passe",
+            "d": "Protégés, à changer"
+          }
+        ]
+      },
+      {
+        "type": "dates",
+        "titre": "Du vol à l'alerte",
+        "items": [
+          {
+            "date": "Octobre",
+            "t": "Données copiées",
+            "ton": "attaque"
+          },
+          {
+            "date": "24 novembre",
+            "t": "Intrusion repérée, serveur coupé",
+            "ton": "defense"
+          },
+          {
+            "date": "28 novembre",
+            "t": "Les clients sont prévenus",
+            "ton": "cible"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-11-28-hibp-azure",
     "date": "2026-11-28",
     "ts": "2026-11-28T11:43:58+01:00",
