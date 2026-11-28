@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-11-28",
+    "bilan": "Tu as les premiers exercices du module C00 devant toi (ft_putchar, l'alphabet, les chiffres) et tu apprends la boucle de 42 : main.c de test, `cc -Wall -Wextra -Werror`, `norminette`. Tu pars de bonnes bases en C, et il est temps de bien maîtriser Git, l'outil qui servira à rendre chacun de tes exercices.",
+    "etape": {
+      "titre": "Mission m05 : ton premier vrai commit",
+      "detail": "Si m02 à m04 ne sont pas encore validées, termine-les d'abord : ce sont elles que tu vas commiter. Dans `~/piscine`, regarde ce que dit `git status`, crée un fichier `.gitignore` pour que les `a.out` ne soient jamais envoyés, puis fais un commit propre avec un message clair et observe le résultat avec `git log` et `git diff`. Finis par quelques niveaux du jeu gratuit Learn Git Branching. Sur ton téléphone : relis le cours **git** et le mémo Git avant de t'asseoir au PC.",
+      "lien": "#pc-m05"
+    },
+    "actus": [
+      "**lePERMISLIBRE : les dossiers des élèves volés** : le vol a eu lieu en octobre mais n'a été vu que fin novembre ; lire les journaux (logs) et supprimer les vieilles données inutiles, c'est la base de la défense.",
+      "**MEETT Toulouse : des mots de passe volés en clair** : un mot de passe non haché se lit directement si la base est volée ; ne réutilise jamais le même mot de passe.",
+      "**Have I Been Pwned demande de changer les clés API** : une clé API est un mot de passe pour un programme ; corriger la faille ne suffit pas, il faut changer les secrets exposés.",
+      "**Belgique : des données de communes flamandes volées** : un seul prestataire mal protégé suffit à toucher 32 communes, c'est l'attaque par la chaîne d'approvisionnement."
+    ],
+    "question": {
+      "texte": "Dans ta version 3 de César, pourquoi enlèves-tu 26 quand la lettre dépasse 'Z', et que se passerait-il si tu oubliais ce test ?",
+      "cours": "cesar"
+    },
+    "mot": "Un bon commit, c'est ton travail mis en sécurité : à 42, c'est ce qui fait qu'un exercice compte."
+  },
+  {
     "date": "2026-11-27",
     "bilan": "Tu as ft_putchar et l'alphabet avec `write` devant toi : ce sont les premières marches du module C00, et chaque exercice te fait pratiquer la boucle de 42 (main.c de test, `cc -Wall -Wextra -Werror`, `norminette`, commit). Tu pars de bases solides en C (printf, scanf, if, boucles, tableaux) et tu passes maintenant, pas à pas, au style de la Piscine.",
     "etape": {
