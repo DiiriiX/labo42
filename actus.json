@@ -1,5 +1,131 @@
 [
   {
+    "id": "2026-11-28-ch-cadillac",
+    "date": "2026-11-28",
+    "ts": "2026-11-28T19:43:50+01:00",
+    "cat": "Cyber",
+    "theme": "intrusion",
+    "importance": 2,
+    "titre": "Hôpital de Cadillac : une cyberattaque coupe la messagerie",
+    "resume": "Le centre hospitalier de Cadillac, un hôpital psychiatrique de Gironde (15 600 patients par an), a été attaqué dans la nuit du 22 au 23 novembre. La direction l'a confirmé le 26 novembre.\n\nLa messagerie a été coupée et un plan de continuité a été lancé : les soins continuent et les patients peuvent appeler par téléphone. La direction dit qu'aucune fuite de données de patients n'a été constatée. Une cellule de crise, un prestataire spécialisé et les autorités enquêtent, et la CNIL a été prévenue.",
+    "pourquoi": "Couper la messagerie, c'est isoler la partie touchée pour que l'attaque ne s'étende pas : c'est le premier réflexe d'une équipe de défense. Le plan de continuité protège la disponibilité, un des trois piliers de la sécurité.",
+    "cours": "triade",
+    "source": "Cyberattaque.org",
+    "url": "https://www.cyberattaque.org/centre-hospitalier-de-cadillac-letablissement-psychiatrique-frappe-par-une-cyberattaque/",
+    "schemas": [
+      {
+        "type": "dates",
+        "titre": "De l'attaque à la riposte",
+        "items": [
+          {
+            "date": "22-23 nov.",
+            "t": "Cyberattaque la nuit",
+            "ton": "attaque"
+          },
+          {
+            "date": "Ensuite",
+            "t": "Messagerie coupée",
+            "ton": "defense"
+          },
+          {
+            "date": "26 novembre",
+            "t": "Attaque confirmée",
+            "ton": "neutre"
+          }
+        ]
+      },
+      {
+        "type": "chaine",
+        "titre": "Comment l'hôpital réagit",
+        "etapes": [
+          {
+            "t": "Cellule de crise",
+            "d": "Direction et experts",
+            "ton": "defense"
+          },
+          {
+            "t": "Isoler la messagerie",
+            "d": "Pour bloquer l'attaque",
+            "ton": "defense"
+          },
+          {
+            "t": "Plan de continuité",
+            "d": "Les soins continuent",
+            "ton": "cible"
+          },
+          {
+            "t": "Enquête et CNIL",
+            "d": "Mesurer l'étendue",
+            "ton": "neutre"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-11-28-dwp-uk",
+    "date": "2026-11-28",
+    "ts": "2026-11-28T19:43:50+01:00",
+    "cat": "Cyber",
+    "theme": "intrusion",
+    "importance": 2,
+    "titre": "Royaume-Uni : le ministère des retraites attaqué",
+    "resume": "Le DWP, le ministère britannique qui gère les retraites et les aides sociales, a mis hors ligne une partie de ses services en ligne. Il parle d'une tentative d'accès non autorisé à ses systèmes.\n\nLes services étaient encore coupés samedi 28 novembre en fin de journée. Le ministère assure que les retraites et les aides sont toujours versées. Il enquête avec le NCSC, l'agence britannique de cybersécurité. On ne sait pas encore si des données ont été volées.",
+    "pourquoi": "Le NCSC joue au Royaume-Uni le rôle de l'ANSSI en France : aider l'État quand il est attaqué, un des métiers de la défense. Couper des services pour protéger le reste, c'est choisir la sécurité quitte à perdre un peu de disponibilité.",
+    "cours": "metiers",
+    "source": "Reuters (Yahoo News)",
+    "url": "https://uk.news.yahoo.com/uk-pensions-department-says-targeted-163632186.html",
+    "schemas": [
+      {
+        "type": "cibles",
+        "titre": "Ce qui est touché",
+        "centre": {
+          "t": "DWP",
+          "d": "Ministère des retraites",
+          "ton": "attaque"
+        },
+        "autour": [
+          {
+            "t": "Services en ligne",
+            "d": "Une partie coupée",
+            "ton": "attaque"
+          },
+          {
+            "t": "Retraites et aides",
+            "d": "Toujours versées",
+            "ton": "defense"
+          },
+          {
+            "t": "Données",
+            "d": "Vol non connu",
+            "ton": "neutre"
+          }
+        ]
+      },
+      {
+        "type": "chaine",
+        "titre": "Ce qui s'est passé",
+        "etapes": [
+          {
+            "t": "Tentative d'intrusion",
+            "d": "Accès non autorisé",
+            "ton": "attaque"
+          },
+          {
+            "t": "Services coupés",
+            "d": "Pour protéger le reste",
+            "ton": "defense"
+          },
+          {
+            "t": "Enquête avec le NCSC",
+            "d": "Trouver la cause",
+            "ton": "defense"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-11-28-lepermislibre",
     "date": "2026-11-28",
     "ts": "2026-11-28T14:43:23+01:00",
