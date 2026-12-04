@@ -1,8 +1,19 @@
-name: Rappel quotidien
+name: Rappels de séance
 on:
   schedule:
-    - cron: "34 18 * * *"
+    # 5 min avant la séance, heure de Paris. Deux lignes par créneau : heure d'été, puis heure d'hiver.
+    # Lundi au jeudi, séance à 18 h.
+    - cron: "55 15 * * 1-4"
+    - cron: "55 16 * * 1-4"
+    # Samedi et dimanche, séance à 17 h.
+    - cron: "55 14 * * 0,6"
+    - cron: "55 15 * * 0,6"
   workflow_dispatch:
+    inputs:
+      forcer:
+        description: "Envoyer maintenant, même hors créneau"
+        type: boolean
+        default: false
 jobs:
   rappeler:
     runs-on: ubuntu-latest
@@ -15,4 +26,6 @@ jobs:
       - run: node push/send.js
         env:
           RAPPEL: "1"
+          SCHEDULE: ${{ github.event.schedule }}
+          FORCER: ${{ inputs.forcer && '1' || '' }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}

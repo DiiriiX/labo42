@@ -1,4 +1,6 @@
-// Envoie le message de push/outbox.json à chaque téléphone de push/subscriptions.json.
+// Envoie une notification à chaque téléphone de push/subscriptions.json.
+// RAPPEL=1 : rappel de séance planifié (.github/workflows/rappel.yml).
+// Sinon : le message de push/outbox.json (actus de la veille, bilan du mentor), envoyé dès que ce fichier change.
 const fs = require("fs");
 const webpush = require("web-push");
 const priv = process.env.VAPID_PRIVATE_KEY;
@@ -6,38 +8,55 @@ if (!priv) { console.log("Le secret VAPID_PRIVATE_KEY manque : rien n'est envoy�
 const pub = fs.readFileSync("push/vapid-public.txt", "utf8").trim();
 webpush.setVapidDetails("https://diiriix.github.io/labo42/", pub, priv);
 const subs = JSON.parse(fs.readFileSync("push/subscriptions.json", "utf8"));
-const RAPPELS = [
-  "Dimanche tranquille : 10 minutes de fiches suffisent pour garder tout en tête.",
-  "Nouvelle semaine ! Tes fiches du jour t'attendent dans Labo 42.",
-  "Petite séance du soir : tes fiches, puis un défi du terminal ?",
-  "C'est l'heure de ta séance : quelques fiches et tu es tranquille.",
-  "Tes fiches du jour sont prêtes. La régularité bat l'intensité.",
-  "Un cours de ton parcours ce soir ? Le suivant t'attend.",
-  "Fin de semaine : révise tes fiches avant de souffler."
+const forcer = process.env.FORCER === "1";
+
+// L'heure à Paris (GitHub lance parfois les tâches planifiées avec du retard).
+const now = new Date();
+const part = (opts) => new Intl.DateTimeFormat("en-GB", Object.assign({timeZone: "Europe/Paris"}, opts)).formatToParts(now);
+const pp = part({hour: "numeric", minute: "numeric", hourCycle: "h23", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit"});
+const get = t => pp.find(x => x.type === t).value;
+const heure = +get("hour"), minute = +get("minute"), jourSem = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday"));
+const date = get("year") + "-" + get("month") + "-" + get("day");
+const decalage = (heure - now.getUTCHours() + 24) % 24; // 1 en hiver, 2 en été
+const minutesParis = heure * 60 + minute;
+if (!forcer && (minutesParis < 7 * 60 || minutesParis >= 23 * 60)) { console.log("Il fait nuit à Paris (" + heure + " h) : pas de notification."); process.exit(0); }
+
+// Le planning de séances (semaine de cours) : dimanche = 0.
+const SEANCES = [
+  {h: 17, title: "Labo 42 · Python et bilan", body: "1 h de Python, puis ton bilan de la semaine : ton mentor le lit ce soir."},
+  {h: 18, title: "Labo 42 · Séance de C", body: "45 min d'exercices de C (France-IOI ou CS50). Lance le chrono."},
+  {h: 18, title: "Labo 42 · Terminal et Git", body: "45 min : Bandit et Git. Lance le chrono."},
+  {h: 18, title: "Labo 42 · Séance projet", body: "1 h 30 sur ton projet en cours. Lance le chrono."},
+  {h: 18, title: "Labo 42 · Séance de C", body: "45 min d'exercices de C. Lance le chrono."},
+  null,
+  {h: 17, title: "Labo 42 · Séance du samedi", body: "3 h : 2 h de projet, puis 1 h de CS50. Lance le chrono."}
 ];
-// Pas de notification la nuit : GitHub lance parfois les tâches planifiées avec des heures de retard.
-const parisMin = d => { const p = new Intl.DateTimeFormat("fr-FR", {timeZone: "Europe/Paris", hour: "numeric", minute: "numeric", hourCycle: "h23"}).formatToParts(d); return +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value; };
-const maintenant = parisMin(new Date());
-if (process.env.FORCER !== "1" && (maintenant < 7 * 60 || maintenant >= 23 * 60)) { console.log("Il fait nuit à Paris (" + Math.floor(maintenant / 60) + " h) : pas de notification."); process.exit(0); }
-if (process.env.RAPPEL === "1" && process.env.FORCER !== "1" && (maintenant < 18 * 60 || maintenant > 21 * 60 + 30)) { console.log("Le rappel du soir arrive trop tard (ou trop tôt) : pas de rappel."); process.exit(0); }
+
+let msg;
 if (process.env.RAPPEL === "1") {
-  const jour = new Date().toLocaleDateString("sv-SE", {timeZone: "Europe/Paris"});
-  let derniers = [];
-  try { derniers = JSON.parse(fs.readFileSync("resume.json", "utf8")); } catch (e) {}
-  if (Array.isArray(derniers) && derniers.some(r => r && r.date === jour)) { console.log("Le résumé du jour est déjà envoyé : pas de rappel."); process.exit(0); }
+  const s = SEANCES[jourSem];
+  if (!s) { console.log("Jour de repos : pas de rappel."); process.exit(0); }
+  // Deux horaires planifiés par jour (heure d'hiver et heure d'été) : on garde celui qui tombe 5 min avant la séance, à Paris.
+  const sched = String(process.env.SCHEDULE || "").trim();
+  if (sched && !forcer) {
+    const h = +sched.split(/\s+/)[1];
+    if (h !== s.h - 1 - decalage) { console.log("Ce créneau correspond à l'autre heure (été ou hiver) : pas de rappel."); process.exit(0); }
+  }
+  if (!forcer && (minutesParis < s.h * 60 - 15 || minutesParis > s.h * 60 + 180)) { console.log("Le rappel arrive trop tard (ou trop tôt) : pas de rappel."); process.exit(0); }
+  msg = {id: "seance-" + date, title: s.title, body: s.body, url: "./#accueil"};
+} else {
+  msg = JSON.parse(fs.readFileSync("push/outbox.json", "utf8"));
 }
-const msg = process.env.RAPPEL === "1"
-  ? {id: "rappel", title: "Labo 42", body: RAPPELS[new Date().getDay()], url: "./#reviser"}
-  : JSON.parse(fs.readFileSync("push/outbox.json", "utf8"));
-// Pause : quand push/pause.json est actif, seuls les types listés dans « garder » sont envoyés (veille, resume, rappel).
+
+// Pause : quand push/pause.json est actif, seuls les types listés dans « garder » partent (veille, seance, mentor).
 let pause = null;
 try { pause = JSON.parse(fs.readFileSync("push/pause.json", "utf8")); } catch (e) {}
-const typeDe = m => m.id === "rappel" ? "rappel" : String(m.id || "").startsWith("resume-") ? "resume" : String(m.url || "").includes("#veille") ? "veille" : "autre";
+const typeDe = m => { const id = String(m.id || ""); return id.startsWith("seance-") ? "seance" : id.startsWith("mentor-") ? "mentor" : String(m.url || "").includes("#veille") ? "veille" : "autre"; };
 if (pause && pause.actif && !(pause.garder || []).includes(typeDe(msg))) { console.log("Notifications en pause (push/pause.json) : « " + typeDe(msg) + " » n'est pas envoyé."); process.exit(0); }
 if (!Array.isArray(subs) || !subs.length) { console.log("Aucun téléphone abonné."); process.exit(0); }
 (async () => {
   for (const s of subs) {
-    try { await webpush.sendNotification(s, JSON.stringify(msg), {TTL: 86400, urgency: "high"}); console.log("Notification envoyée."); }
+    try { await webpush.sendNotification(s, JSON.stringify(msg), {TTL: 86400, urgency: "high"}); console.log("Notification envoyée : " + msg.title); }
     catch (e) { console.log("Échec :", e.statusCode, e.body); }
   }
 })();
