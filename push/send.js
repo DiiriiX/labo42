@@ -32,17 +32,20 @@ const SEANCES = [
   {h: 17, title: "Labo 42 · Séance du samedi", body: "3 h : 2 h de projet, puis 1 h de CS50. Lance le chrono."}
 ];
 
-let msg;
+let msg, attente = 0;
 if (process.env.RAPPEL === "1") {
   const s = SEANCES[jourSem];
   if (!s) { console.log("Jour de repos : pas de rappel."); process.exit(0); }
-  // Deux horaires planifiés par jour (heure d'hiver et heure d'été) : on garde celui qui tombe 5 min avant la séance, à Paris.
+  // Deux horaires planifiés par jour (heure d'hiver et heure d'été), environ 1 h 40 avant la séance : on garde le bon,
+  // puis le job attend l'heure exacte, car GitHub lance souvent les tâches planifiées en retard.
   const sched = String(process.env.SCHEDULE || "").trim();
   if (sched && !forcer) {
     const h = +sched.split(/\s+/)[1];
-    if (h !== s.h - 1 - decalage) { console.log("Ce créneau correspond à l'autre heure (été ou hiver) : pas de rappel."); process.exit(0); }
+    if (h !== s.h - 2 - decalage) { console.log("Ce créneau correspond à l'autre heure (été ou hiver) : pas de rappel."); process.exit(0); }
   }
-  if (!forcer && (minutesParis < s.h * 60 - 15 || minutesParis > s.h * 60 + 180)) { console.log("Le rappel arrive trop tard (ou trop tôt) : pas de rappel."); process.exit(0); }
+  const cible = s.h * 60;
+  if (!forcer && minutesParis > cible + 180) { console.log("Le rappel arrive trop tard : pas de rappel."); process.exit(0); }
+  if (!forcer && minutesParis < cible) attente = ((cible - minutesParis) * 60 - now.getSeconds()) * 1000;
   msg = {id: "seance-" + date, title: s.title, body: s.body, url: "./#accueil"};
 } else {
   msg = JSON.parse(fs.readFileSync("push/outbox.json", "utf8"));
@@ -55,6 +58,7 @@ const typeDe = m => { const id = String(m.id || ""); return id.startsWith("seanc
 if (pause && pause.actif && !(pause.garder || []).includes(typeDe(msg))) { console.log("Notifications en pause (push/pause.json) : « " + typeDe(msg) + " » n'est pas envoyé."); process.exit(0); }
 if (!Array.isArray(subs) || !subs.length) { console.log("Aucun téléphone abonné."); process.exit(0); }
 (async () => {
+  if (attente > 0) { console.log("Attente de l'heure de la séance : " + Math.round(attente / 60000) + " min."); await new Promise(r => setTimeout(r, attente)); }
   for (const s of subs) {
     try { await webpush.sendNotification(s, JSON.stringify(msg), {TTL: 86400, urgency: "high"}); console.log("Notification envoyée : " + msg.title); }
     catch (e) { console.log("Échec :", e.statusCode, e.body); }
