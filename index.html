@@ -147,6 +147,11 @@ main{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) calc(112px + env(s
 
   <div class="card"><h3>prochaines actions</h3><ul class="checks" id="nextList"></ul></div>
 
+  <div class="card duo">
+    <div><h3>réviser</h3><p class="big" id="hDue">0</p><p class="mute" id="hDueTxt">fiche à revoir aujourd’hui</p><a class="btn full" href="#reviser">Réviser</a></div>
+    <div><h3>exercice</h3><p class="big" id="hExo">ex1</p><p class="mute" id="hExoTxt"></p><button class="btn full" id="hExoBtn">Voir l’énoncé</button></div>
+  </div>
+
   <div class="card"><h3>programme du jour</h3><p class="plan" id="todayPlan"></p>
     <div class="seg"><button data-mode="cours">Semaine de cours</button><button data-mode="vacances">Vacances</button></div></div>
 
@@ -187,10 +192,15 @@ main{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) calc(112px + env(s
 .lv i.f{background:var(--acc);border-color:var(--acc)}
 </style>
 <section class="view" id="v-parcours">
-  <h2 class="h2">parcours</h2>
+  <nav class="sub" data-g="parcours" aria-label="Parcours"></nav>
+  <h2 class="h2">phases</h2>
   <p class="lead">Coche au fil de l’eau. Tu passes à la phase suivante quand tu réussis son test de passage, pas quand le calendrier le dit.</p>
   <div id="phases"></div>
-  <h2 class="h2" style="margin-top:30px">notions</h2>
+</section>
+
+<section class="view" id="v-notions">
+  <nav class="sub" data-g="parcours" aria-label="Parcours"></nav>
+  <h2 class="h2">notions</h2>
   <p class="lead">Touche une notion pour monter d’un niveau : pas vu, je reconnais, je reproduis, j’applique, j’explique. Une notion est acquise au dernier niveau.</p>
   <div class="card notions" id="notions"></div>
 </section>
@@ -217,6 +227,7 @@ main{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) calc(112px + env(s
 .pjb input{width:100%;min-height:44px;margin-top:4px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);font:16px var(--mono)}
 </style>
 <section class="view" id="v-projets">
+  <nav class="sub" data-g="parcours" aria-label="Parcours"></nav>
   <h2 class="h2">projets</h2>
   <p class="lead" id="pjLead">Six à huit projets bien finis valent mieux que vingt commencés.</p>
   <div class="seg" id="pjFlt"><button data-flt="all">Tous</button><button data-flt="doing">En cours</button><button data-flt="done">Terminés</button><button data-flt="todo">À faire</button></div>
@@ -297,7 +308,144 @@ main{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) calc(112px + env(s
 .par li::before{content:"[✓]";position:absolute;left:0;font:700 12px/1.9 var(--mono);color:var(--acc)}
 .src{display:inline-block;margin-top:12px;font:500 13px var(--mono);color:var(--b);min-height:44px;padding-top:12px}
 </style>
+<style>
+.sub{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding:2px 0 6px;scrollbar-width:none}
+.sub::-webkit-scrollbar{display:none}
+.sub a{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);font:500 13px var(--mono);color:var(--mute);text-decoration:none;white-space:nowrap}
+.sub a[aria-current=page]{background:var(--accd);border-color:var(--acc);color:var(--acc)}
+.sub a .u{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.duo h3{font-size:14px;font-weight:500;color:var(--mute);margin-bottom:8px}
+.duo h3::before{content:"$ ";color:var(--acc);font-weight:700}
+.big{font:700 30px/1.1 var(--mono);margin:0;overflow-wrap:anywhere}
+.duo p.mute{margin:4px 0 0;font-size:14px}
+pre{margin:8px 0 0;padding:12px;border-radius:8px;background:#070a08;border:1px solid var(--line);overflow-x:auto;font:13.5px/1.5 var(--mono);color:var(--ink);tab-size:4}
+pre code{background:none;border:0;padding:0;font:inherit}
+.codebox{position:relative}
+.codebox pre{padding-right:84px}
+#srsAll summary{list-style:none}#srsAll summary::-webkit-details-marker{display:none}#srsAll summary::after{content:"+";margin-left:auto;font:700 18px var(--mono);color:var(--mute)}#srsAll details[open]>summary::after{content:"−"}
+.cp{position:absolute;top:6px;right:6px;min-height:36px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--acc);font:600 12.5px var(--mono);cursor:pointer}
+details.card>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;min-height:44px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"+";margin-left:auto;font:700 18px var(--mono);color:var(--mute)}
+details.card[open]>summary::after{content:"−"}
+.sumt{font:700 15px/1.3 var(--mono)}
+.sumt small{display:block;font:500 12.5px var(--mono);color:var(--mute);margin-top:3px}
+.exo .st2{flex:none;font:700 15px var(--mono);color:var(--mute)}
+.exo.ok .st2{color:var(--acc)}
+.exo dl{margin:12px 0 0}
+.exo dt{font:700 13px var(--mono);color:var(--acc);margin-top:14px}
+.exo dd{margin:4px 0 0}
+.hints{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.hint{margin:8px 0 0;padding:10px 12px;border-left:3px solid var(--y);background:var(--yd);border-radius:6px}
+.hint b{display:block;font:700 12.5px var(--mono);color:var(--y)}
+.srs .meta{font:500 13px var(--mono);color:var(--mute);margin:0 0 10px}
+.srs .q{font:700 19px/1.35 var(--mono);margin:0 0 14px}
+.srs .a{padding:12px 14px;border-radius:8px;background:var(--accd);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);margin:0 0 14px}
+.srs .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn.bad{border-color:var(--r);color:var(--r)}
+.srsst{display:flex;gap:16px;flex-wrap:wrap;font:500 13px var(--mono);color:var(--mute);margin-top:12px}
+.srsst b{color:var(--ink)}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.crow small{display:block;font:12.5px var(--mono);color:var(--mute)}
+.lvd{display:flex;gap:3px}
+.lvd i{width:9px;height:9px;border-radius:2px;background:var(--soft);border:1px solid var(--line)}
+.lvd i.f{background:var(--acc);border-color:var(--acc)}
+.guide ol{margin:12px 0 0;padding-left:22px}
+.guide li{margin:0 0 14px}
+.tip{margin:6px 0 0;padding:10px 12px;border-left:3px solid var(--b);background:var(--bd);border-radius:6px;font-size:15px}
+.tip b{display:block;font:700 12.5px var(--mono);color:var(--b)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;align-items:baseline}
+.mrow:first-of-type{border-top:0}
+.mrow code{overflow-wrap:anywhere;color:var(--acc);background:none;border:0;padding:0;font-size:13.5px}
+.heatbox{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;margin-top:6px}
+.wd{display:grid;grid-template-rows:18px repeat(7,13px);gap:3px;font:500 12px/13px var(--mono);color:var(--mute)}
+.hwrap{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.months,.heat{display:grid;grid-auto-flow:column;grid-auto-columns:13px;gap:3px}
+.months{height:18px;font:500 12px var(--mono);color:var(--mute)}
+.months span{white-space:nowrap;overflow:visible}
+.heat{grid-template-rows:repeat(7,13px);margin-top:3px}
+.heat i,.hleg i{display:block;width:13px;height:13px;border-radius:3px;cursor:pointer}
+.l0{background:#151c17;outline:1px solid #1e2922;outline-offset:-1px}.l1{background:#0e4429}.l2{background:#006d32}.l3{background:#26a641}.l4{background:#39d353}
+.heat i.fx{visibility:hidden}
+.heat i.sel{outline:2px solid var(--y);outline-offset:0}
+.hleg{display:flex;gap:4px;align-items:center;justify-content:flex-end;font:500 12.5px var(--mono);color:var(--mute);margin-top:8px}
+.hleg span{margin:0 4px}
+.hday{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--soft);border:1px solid var(--line);font:13.5px/1.5 var(--mono)}
+.hsum{margin:0;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpis div{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.kpis b{display:block;font:700 24px/1.1 var(--mono);white-space:nowrap}
+.kpis span{font-size:13px;color:var(--mute)}
+.hb{display:grid;grid-template-columns:96px minmax(0,1fr) 64px;gap:10px;align-items:center;padding:6px 0;font:500 13px var(--mono)}
+.hb .tr{position:relative;height:14px;border-radius:3px;background:var(--soft);border:1px solid var(--line)}
+.hb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--acc)}
+.hb .tr i.miss{background:color-mix(in srgb,var(--acc) 45%,var(--soft))}
+.hb .tr s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--y)}
+.hb .v{text-align:right;white-space:nowrap}
+.hb .lb{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb{padding:7px 0}.pb .row{display:flex;justify-content:space-between;gap:10px;font:500 13px var(--mono);margin-bottom:5px}.pb .row span:first-child{color:var(--mute)}
+.pb .tr{position:relative;height:10px;border-radius:3px;background:var(--soft);border:1px solid var(--line)}.pb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--acc)}
+.gnote{font:500 12.5px var(--mono);color:var(--mute);margin:8px 0 0}
+.gnote i{display:inline-block;width:10px;height:10px;background:var(--y);margin-right:6px;vertical-align:-1px}
+.bil{margin-bottom:10px}
+.bil.m{border-color:color-mix(in srgb,var(--b) 45%,var(--line))}
+.bil.d{border-color:color-mix(in srgb,var(--y) 45%,var(--line))}
+.bil p{margin:8px 0 0}
+.bil .lab{display:block;font:700 12.5px var(--mono);color:var(--b)}
+.bil.d .lab{color:var(--y)}
+</style>
+<section class="view" id="v-exercices">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <h2 class="h2">exercices</h2>
+  <p class="lead">Les dix premiers exercices, avec leur énoncé complet. Cherche seul au moins 30 minutes avant de prendre un indice : ils se dévoilent un par un.</p>
+  <div id="exos"></div>
+</section>
+
+<section class="view" id="v-reviser">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <h2 class="h2">réviser</h2>
+  <p class="lead">Chaque fiche revient juste avant que tu l’oublies : le lendemain, puis après 2, 4, 8, 16 et 32 jours si tu la sais. 10 minutes par jour suffisent.</p>
+  <div class="card srs" id="srsCard"></div>
+  <div class="card"><h3>toutes les fiches</h3><div id="srsAll"></div></div>
+</section>
+
+<section class="view" id="v-guides">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <h2 class="h2">guides</h2>
+  <p class="lead">Les marches à suivre, étape par étape, avec les commandes à copier.</p>
+  <div id="guides"></div>
+</section>
+
+<section class="view" id="v-memo">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <h2 class="h2">aide-mémoire</h2>
+  <p class="lead">Les commandes et les règles à connaître par cœur. Garde cette page ouverte pendant tes séances.</p>
+  <div id="memo"></div>
+</section>
+
+<section class="view" id="v-profil">
+  <h2 class="h2">profil</h2>
+  <p class="lead">Tes jours de travail, tes statistiques et tous tes bilans, au même endroit.</p>
+  <div class="card"><h3>activité --12-mois</h3>
+    <p class="hsum" id="hSum"></p>
+    <div class="heatbox"><div class="wd" aria-hidden="true"><span></span><span>L</span><span></span><span>M</span><span></span><span>V</span><span></span><span>D</span></div>
+      <div class="hwrap" id="hWrap"><div class="months" id="months"></div><div class="heat" id="heat" role="grid" aria-label="Jours travaillés"></div></div></div>
+    <div class="hleg"><span>Moins</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>Plus</span></div>
+    <p class="hday" id="hDay">Touche un jour pour voir ce que tu as fait.</p>
+  </div>
+  <div class="card"><h3>stats</h3><div class="kpis" id="kpis"></div></div>
+  <div class="card"><h3>semaines --8</h3><div id="weeks"></div><p class="gnote"><i></i>ton objectif hebdomadaire</p></div>
+  <div class="card"><h3>sujets</h3><div id="topics"></div></div>
+  <div class="card"><h3>progression</h3><div id="prog"></div></div>
+  <h2 class="h2" style="margin-top:28px">bilans</h2>
+  <p class="lead">Tes bilans du dimanche et ceux de ton mentor, du plus récent au plus ancien.</p>
+  <div id="bilans"></div>
+  <div class="card"><h3>partager</h3><p class="mute" style="margin:0 0 12px">Copie le résumé de ta semaine pour le coller dans une conversation avec Claude.</p><button class="btn" data-copyweek="1">Copier ma semaine</button></div>
+</section>
+
 <section class="view" id="v-veille">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
   <h2 class="h2">veille</h2>
   <p class="lead">Les actus tech, dev et cyber des derniers jours, expliquées simplement.</p>
   <div id="vlist"><p class="empty">Chargement des actus…</p></div>
@@ -310,6 +458,7 @@ main{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) calc(112px + env(s
 .res a span{font-size:14px;color:var(--mute)}
 </style>
 <section class="view" id="v-liens">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
   <h2 class="h2">liens</h2>
   <p class="lead">Peu de ressources, mais les bonnes. Cinq suffisent pour les trois prochains mois.</p>
   <div id="res"></div>
@@ -345,11 +494,11 @@ main{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) calc(112px + env(s
 .toast button{background:none;border:0;color:var(--acc);font:700 13px var(--mono);min-height:44px;padding:0 10px;cursor:pointer}
 </style>
 <nav class="tabs" aria-label="Sections">
-  <a href="#accueil" data-v="accueil"><svg viewBox="0 0 24 24"><path d="M4 6l5 5-5 5M12 18h8"/></svg>Accueil</a>
-  <a href="#parcours" data-v="parcours"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Parcours</a>
-  <a href="#projets" data-v="projets"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Projets</a>
-  <a href="#journal" data-v="journal"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M10 8h5M10 12h5"/></svg>Journal</a>
-  <a href="#veille" data-v="veille"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>Veille<span class="dot" id="vDot" hidden></span></a>
+  <a href="#accueil" data-t="accueil"><svg viewBox="0 0 24 24"><path d="M4 6l5 5-5 5M12 18h8"/></svg>Accueil</a>
+  <a href="#parcours" data-t="parcours"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Parcours</a>
+  <a href="#exercices" data-t="apprendre"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9"/></svg>Apprendre<span class="dot" id="vDot" hidden></span></a>
+  <a href="#journal" data-t="journal"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M10 8h5M10 12h5"/></svg>Journal</a>
+  <a href="#profil" data-t="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</a>
 </nav>
 
 <div class="ov" id="ov">
@@ -453,7 +602,7 @@ const PROJECTS=[
 const LEVELS=['Débutant','Intermédiaire','Avancé','Expert'];
 const ST={todo:'À faire',doing:'En cours',done:'Terminé'};
 
-const PLAN={cours:[['2 h','1 h de Python, 30 min de lecture de code, 30 min de bilan'],['45 min','Exercices de C (France-IOI ou CS50)'],['45 min','Terminal et Git (Bandit)'],['1 h 30','Projet en cours'],['45 min','Exercices de C'],['Repos','Seulement tes cartes Anki'],['3 h','2 h de projet, 1 h de cours CS50']],
+const PLAN={cours:[['2 h','1 h de Python, 30 min de lecture de code, 30 min de bilan'],['45 min','Exercices de C (France-IOI ou CS50)'],['45 min','Terminal et Git (Bandit)'],['1 h 30','Projet en cours'],['45 min','Exercices de C'],['Repos','Seulement 10 min de fiches (Apprendre › Réviser)'],['3 h','2 h de projet, 1 h de cours CS50']],
 vacances:[['30 min','Bilan de la semaine'],['4 h','2 h de notion et d’exercices, 2 h de projet'],['4 h','2 h de notion et d’exercices, 2 h de projet'],['4 h','2 h de notion et d’exercices, 2 h de projet'],['4 h','2 h de notion et d’exercices, 2 h de projet'],['4 h','2 h de notion et d’exercices, 2 h de projet'],['2 h','Python ou exploration d’un domaine']]};
 
 const DATES=[['2027-01-18','Début de Passe ton hack d’abord','En équipe, inscription par ton lycée'],['2027-01-23','Fin de la qualification Prologin','Questionnaire en ligne'],['2027-02-05','Fin de Passe ton hack d’abord','']];
@@ -467,10 +616,143 @@ const RES=[
 ['Plus tard',[['The Missing Semester (MIT)','https://missing.csail.mit.edu/','Les outils du développeur'],['Root-Me','https://www.root-me.org/','Challenges de sécurité, français et gratuit'],['Exercism','https://exercism.org/','Exercices avec retours de mentors'],['Nand to Tetris','https://www.nand2tetris.org/','Construire un ordinateur de zéro'],['Neural Networks: Zero to Hero','https://karpathy.ai/zero-to-hero.html','Des réseaux de neurones en code'],['raylib','https://www.raylib.com/','Bibliothèque de jeu en C'],['Godot','https://godotengine.org/','Moteur de jeu libre et gratuit'],['Wokwi','https://wokwi.com/','Simulateur Arduino et ESP32']]]];
 
 
+/* ---------- énoncés des dix premiers exercices ---------- */
+const EXOS=[
+{id:'ex1',f:'ft_print_alphabet',file:'ft_print_alphabet.c',proto:'void\tft_print_alphabet(void);',auth:'write',but:'Affiche l’alphabet en minuscules, de a à z, sur une seule ligne, sans retour à la ligne final.',ex:'$> ./a.out | cat -e\nabcdefghijklmnopqrstuvwxyz',lim:'Avec `./a.out | cat -e`, aucun `$` ne doit apparaître à la fin : il n’y a pas de retour à la ligne.',pieges:'Utiliser une boucle `for` (interdite par la Norme) ; oublier le `&` devant la variable dans `write`.',ind:['Une variable de type `char` peut contenir une lettre : commence avec `\'a\'`.','`write(1, &c, 1)` écrit un caractère : 1 pour la sortie standard, l’adresse du caractère, et 1 octet.','Les lettres se suivent dans la table ASCII : tant que `c` est inférieur ou égal à `\'z\'`, affiche-le puis passe au suivant avec `c++`.']},
+{id:'ex2',f:'ft_print_numbers',file:'ft_print_numbers.c',proto:'void\tft_print_numbers(void);',auth:'write',but:'Affiche tous les chiffres, de 0 à 9, sur une seule ligne, sans retour à la ligne.',ex:'$> ./a.out\n0123456789',lim:'Vérifie avec `cat -e` qu’il n’y a rien après le 9.',pieges:'Écrire `write(1, &i, 1)` avec un `int i = 0` : tu afficherais l’octet de valeur 0, pas le caractère `\'0\'` (qui vaut 48).',ind:['Même idée que l’alphabet, mais avec des caractères chiffres.','Le caractère `\'0\'` vaut 48 et `\'9\'` vaut 57 : ils se suivent aussi.','Une variable `char c = \'0\'`, une boucle tant que `c <= \'9\'`.']},
+{id:'ex3',f:'ft_is_negative',file:'ft_is_negative.c',proto:'void\tft_is_negative(int n);',auth:'write',but:'Affiche N si n est négatif, P si n est positif ou nul.',ex:'ft_is_negative(-4) affiche N\nft_is_negative(0) affiche P',lim:'Teste 0 (doit afficher P), -1, 2147483647 et -2147483648.',pieges:'Afficher N pour 0 : zéro n’est pas négatif.',ind:['Une seule condition suffit : `n < 0`.','Une chaîne comme `"N"` est déjà une adresse : `write(1, "N", 1)` affiche son premier caractère.','`if (n < 0)` affiche N, sinon P.']},
+{id:'ex4',f:'ft_swap',file:'ft_swap.c',proto:'void\tft_swap(int *a, int *b);',auth:'aucune',but:'Échange les valeurs des deux entiers dont tu reçois les adresses.',ex:'Avant : a = 1, b = 2\nft_swap(&a, &b);\nAprès : a = 2, b = 1',lim:'Teste avec deux valeurs égales et avec des négatifs.',pieges:'Échanger les pointeurs `a` et `b` eux-mêmes : ça ne change rien en dehors de la fonction.',ind:['Il te faut une troisième variable pour ne rien perdre pendant l’échange.','`*a` désigne l’entier rangé à l’adresse `a` : tu peux le lire et l’écrire.','Garde `*a` dans une variable temporaire, copie `*b` dans `*a`, puis la variable temporaire dans `*b`.']},
+{id:'ex5',f:'ft_strlen',file:'ft_strlen.c',proto:'int\tft_strlen(char *str);',auth:'aucune',but:'Renvoie le nombre de caractères de la chaîne, sans compter le caractère nul final.',ex:'ft_strlen("42 Lyon") renvoie 7\nft_strlen("") renvoie 0',lim:'La chaîne vide doit renvoyer 0. Compare tes résultats avec la vraie `strlen` dans ton main de test.',pieges:'Compter le caractère nul ; partir de 1 au lieu de 0.',ind:['Toute chaîne se termine par le caractère `\'\\0\'`.','Avance un compteur `i` tant que `str[i]` n’est pas `\'\\0\'`.','À la fin de la boucle, `i` vaut exactement le nombre de caractères : renvoie-le.']},
+{id:'ex6',f:'ft_putstr',file:'ft_putstr.c',proto:'void\tft_putstr(char *str);',auth:'write',but:'Affiche la chaîne de caractères sur la sortie standard.',ex:'ft_putstr("Bonjour") affiche Bonjour',lim:'Une chaîne vide n’affiche rien.',pieges:'Afficher aussi le caractère nul ; oublier d’avancer l’indice (boucle infinie).',ind:['Tu sais déjà afficher un caractère et parcourir une chaîne.','Parcours la chaîne avec un indice jusqu’au caractère nul.','À chaque tour : `write(1, &str[i], 1)`, puis `i++`.']},
+{id:'ex7',f:'ft_rev_int_tab',file:'ft_rev_int_tab.c',proto:'void\tft_rev_int_tab(int *tab, int size);',auth:'aucune',but:'Inverse l’ordre des éléments du tableau, directement dans le tableau.',ex:'{1, 2, 3, 4, 5} devient {5, 4, 3, 2, 1}',lim:'Teste une taille paire, une taille impaire, une taille de 1 et de 0.',pieges:'Aller jusqu’à `size` au lieu de la moitié : tu remets tout dans l’ordre de départ.',ind:['Échange le premier et le dernier, puis le deuxième et l’avant-dernier, et ainsi de suite.','Deux indices : l’un part du début, l’autre de la fin.','Arrête-toi quand les deux indices se rejoignent ou se croisent.']},
+{id:'ex8',f:'ft_strcmp',file:'ft_strcmp.c',proto:'int\tft_strcmp(char *s1, char *s2);',auth:'aucune',but:'Compare deux chaînes comme `strcmp` : 0 si elles sont identiques, un nombre négatif si s1 vient avant s2, un nombre positif sinon.',ex:'ft_strcmp("abc", "abd") renvoie un négatif\nft_strcmp("abc", "abc") renvoie 0',lim:'Chaînes vides, et une chaîne qui commence comme l’autre ("ab" et "abc"). Compare le signe de ton résultat avec la vraie `strcmp` (`man 3 strcmp`).',pieges:'Oublier le cas où une chaîne est plus courte : son caractère nul est alors le premier caractère différent.',ind:['Avance tant que les deux caractères sont égaux et que s1 n’est pas terminée.','Au premier caractère différent, ou à la fin, la réponse dépend de ces deux caractères.','Renvoie la différence entre les deux caractères, convertis en `unsigned char`.']},
+{id:'ex9',f:'ft_putnbr',file:'ft_putnbr.c',proto:'void\tft_putnbr(int nb);',auth:'write',but:'Affiche n’importe quel int.',ex:'ft_putnbr(42) affiche 42\nft_putnbr(-2147483648) affiche -2147483648',lim:'Teste 0, un négatif, 2147483647 et -2147483648.',pieges:'Écrire `nb = -nb` quand nb vaut -2147483648 : 2147483648 ne tient pas dans un int.',ind:['Commence par le signe : si nb est négatif, affiche `\'-\'`.','La récursivité aide : affiche d’abord `nb / 10`, puis le dernier chiffre `nb % 10 + \'0\'`.','-2147483648 ne peut pas devenir positif dans un int : traite-le à part, ou travaille avec un `long`.']},
+{id:'ex10',f:'ft_atoi',file:'ft_atoi.c',proto:'int\tft_atoi(char *str);',auth:'aucune',but:'Convertit le début de la chaîne en int, selon la variante de la piscine : des espaces (au sens de isspace), puis des + et des - (un nombre impair de - rend le résultat négatif), puis des chiffres.',ex:'ft_atoi("  ---+--+1234ab567") renvoie -1234\nft_atoi("42") renvoie 42',lim:'Chaîne vide, uniquement des espaces, aucun chiffre, "0".',pieges:'Oublier `\'\\v\'` ou `\'\\f\'` parmi les espaces ; s’arrêter au premier signe au lieu de tous les compter.',ind:['Trois étapes, trois boucles : sauter les espaces, compter les signes -, lire les chiffres.','Les espaces de isspace : espace, `\'\\t\'`, `\'\\n\'`, `\'\\v\'`, `\'\\f\'` et `\'\\r\'`.','Pour chaque chiffre : `res = res * 10 + (str[i] - \'0\')`.']}];
+
+/* ---------- fiches de révision (répétition espacée) ---------- */
+const CARDS=[
+['t01','Terminal','Que fait `ls -a` de plus que `ls` ?','Il affiche aussi les fichiers cachés, ceux dont le nom commence par un point (dont `.` et `..`).','Que fait ls -a de plus que ls ?'],
+['t02','Terminal','Comment lire un fichier qui s’appelle juste `-` ?','`cat ./-` : sinon `-` est compris comme l’entrée standard.','Comment lire un fichier qui s\'appelle juste - ?'],
+['t03','Terminal','Que veut dire `--` dans une commande ?','Fin des options : tout ce qui suit est un nom, même s’il commence par `-` (`cat -- -fichier`).','Que veut dire -- dans une commande ?'],
+['t04','Terminal','Deux façons d’écrire un nom de fichier qui contient des espaces ?','Entre guillemets : `cat "mon fichier"`, ou en protégeant chaque espace : `cat mon\\ fichier`.','Deux façons d\'écrire un nom de fichier qui contient des espaces ?'],
+['t05','Terminal','À quoi sert `cd ..` ?','Remonter dans le dossier parent.','À quoi sert cd .. ?'],
+['t06','Terminal','Dans `man`, comment chercher un mot, et comment quitter ?','`/mot` puis Entrée (`n` pour l’occurrence suivante) ; `q` pour quitter.','Dans man, comment chercher un mot, et comment quitter ?'],
+['t07','Terminal','Que fait `find` sans argument ?','Il liste tout le contenu du dossier courant et de ses sous-dossiers, comme `find .`.','Que fait find sans argument ?'],
+['t08','Réseau','Que fait `-p 2220` dans une commande `ssh` ?','Il choisit le port : connexion sur le port 2220 au lieu de 22 (c’est le port de Bandit).','Que fait -p 2220 dans une commande ssh ?'],
+['c01','C','Que fait l’option `-Werror` ?','Elle transforme chaque avertissement en erreur : rien ne compile tant qu’il reste un warning.','Que fait l\'option -Werror ?'],
+['c02','C','Combien valent `\'A\'` et `\'a\'` dans la table ASCII ?','`\'A\'` vaut 65 et `\'a\'` vaut 97 : 32 d’écart.','Combien valent \'A\' et \'a\' dans la table ASCII ?'],
+['r01','Réseau','Sur quel port écoute SSH par défaut ?','Le port 22.','Sur quel port écoute SSH par défaut ?'],
+['r02','Réseau','Pourquoi SSH a-t-il remplacé Telnet ?','Telnet envoie tout en clair, mot de passe compris ; SSH chiffre la connexion.','Pourquoi SSH a-t-il remplacé Telnet ?'],
+['r03','Réseau','À quoi sert une clé SSH ?','À te connecter sans mot de passe : la clé privée reste sur ta machine, la clé publique est déposée sur le serveur ou sur GitHub.','À quoi sert une clé SSH ?'],
+['c03','C','Quelle erreur de compilation corriger en premier ?','La première affichée : les suivantes en découlent souvent.','Quelle erreur de compilation corriger en premier ?'],
+['c04','C','Comment passer d’une minuscule à sa majuscule ?','Retirer 32 au caractère, si c’est bien une lettre entre `\'a\'` et `\'z\'`.','Comment passer d\'une minuscule à sa majuscule ?'],
+['c05','C','Que vaut `\'7\' - \'0\'` ?','7 : l’entier qui correspond au chiffre (55 - 48).','Que vaut \'7\' - \'0\' ?'],
+['s01','Sécurité','Pourquoi le chiffrement de César est-il faible ?','Il n’y a que 25 décalages possibles : on les essaie tous en quelques secondes. L’analyse de fréquences le casse aussi.','Pourquoi le chiffrement de César est-il faible ?'],
+['s02','Sécurité','Qu’est-ce que l’analyse de fréquences ?','Compter les lettres les plus fréquentes d’un texte chiffré pour les relier aux plus fréquentes de la langue (le E en français).','Qu\'est-ce que l\'analyse de fréquences ?'],
+['t09','Terminal','Que veulent dire r, w et x ?','Lecture, écriture, exécution. Pour un dossier, x permet de le traverser.','Que veulent dire r, w et x ?'],
+['t10','Terminal','Que veut dire `chmod 755` ?','rwx pour le propriétaire, r-x pour le groupe et pour les autres.','Que veut dire chmod 755 ?'],
+['t11','Terminal','Que fait `cd` tout seul, sans rien après ?','Il te ramène dans ton dossier personnel (`~`).','Que fait <code>cd</code> tout seul, sans rien après ?'],
+['r04','Réseau','Comment quitter une connexion SSH ?','`exit`, ou Ctrl-D.','Comment quitter une connexion SSH ?'],
+['c06','C','Que fait l’option `-o` dans `cc main.c -o mon_prog` ?','Elle nomme l’exécutable produit : `mon_prog` au lieu de `a.out`.','Que fait l\'option <code>-o</code> dans <code>cc main.c -o mon_prog</code> ?'],
+['s03','Sécurité','Avec une clé de 3, que devient « ZOO » ?','« CRR » : Z revient au début de l’alphabet (C), O devient R.','Avec une clé de 3, que devient « ZOO » ?'],
+['t12','Terminal','Quelle valeur a chaque droit en chiffres ?','r = 4, w = 2, x = 1. On additionne : rwx = 7, r-x = 5.','Quelle valeur a chaque droit en chiffres ?'],
+['t13','Terminal','Qui peut changer les droits d’un fichier ?','Son propriétaire, et root.','Qui peut changer les droits d\'un fichier ?'],
+['t14','Terminal','Différence entre `>` et `>>` ?','`>` remplace le contenu du fichier, `>>` ajoute à la fin.','Différence entre > et >> ?'],
+['t15','Terminal','À quoi sert le pipe `|` ?','À envoyer la sortie d’une commande dans l’entrée de la suivante : `ls | wc -l`.','À quoi sert le pipe | ?'],
+['t16','Terminal','Que fait `<` dans `wc -l < notes.txt` ?','Il donne notes.txt comme entrée standard à `wc`.','Que fait <code>&lt;</code> dans <code>wc -l &lt; notes.txt</code> ?'],
+['t17','Terminal','Que fait `2> erreurs.txt` ?','Il envoie les messages d’erreur (la sortie d’erreur, descripteur 2) dans erreurs.txt.','Que fait 2&gt; erreurs.txt ?'],
+['c07','C','Que donne `&` devant une variable ?','Son adresse en mémoire.'],
+['c08','C','Avec `int *p = &x;`, que fait `*p = 5;` ?','Il écrit 5 dans x, en passant par son adresse.'],
+['c09','C','Par quoi se termine une chaîne en C ?','Par le caractère nul `\'\\0\'`, qui vaut 0.'],
+['c10','C','Que renvoie `write` en cas d’erreur ?','-1. Sinon, le nombre d’octets écrits.'],
+['c11','C','Pourquoi -2147483648 est-il un piège pour `ft_putnbr` ?','Son opposé, 2147483648, ne tient pas dans un int : `-nb` déborde.'],
+['c12','C','Que renvoie `malloc` quand la mémoire manque ?','NULL : il faut toujours le vérifier.'],
+['c13','C','Qu’est-ce qu’une fuite mémoire ?','De la mémoire réservée avec `malloc` et jamais libérée avec `free`.'],
+['c14','C','Différence entre la pile et le tas ?','La pile garde les variables locales, libérées à la fin de la fonction. Le tas garde ce que tu réserves avec `malloc`, jusqu’au `free`.'],
+['c15','C','Que contiennent `argc` et `argv` ?','`argc` : le nombre d’arguments, nom du programme compris. `argv` : ces arguments en chaînes, `argv[0]` étant le nom du programme.'],
+['c16','C','Que vaut `sizeof(char)` ?','1, toujours.'],
+['c17','C','Pourquoi compiler avec `-g` ?','Pour que gdb et valgrind affichent les numéros de ligne de ton code.'],
+['c18','C','Que fait `valgrind --leak-check=full ./a.out` ?','Il lance ton programme et liste les fuites et les accès mémoire invalides.'],
+['n01','Norme','Combien de lignes au maximum par fonction ?','25.'],
+['n02','Norme','Combien de fonctions au maximum par fichier .c ?','5.'],
+['n03','Norme','Quelles boucles sont interdites ?','`for` et `do...while` : on utilise `while`.'],
+['n04','Norme','Combien de paramètres et de variables au maximum par fonction ?','4 paramètres et 5 variables.'],
+['n05','Norme','Quels drapeaux de compilation utilise 42 ?','`-Wall -Wextra -Werror`.'],
+['g01','Git','Que fait `git add` ?','Il prépare des modifications pour le prochain commit.'],
+['g02','Git','Comment enregistrer les modifications préparées ?','`git commit -m "message"`.'],
+['g03','Git','Comment voir l’historique des commits ?','`git log`, ou `git log --oneline` pour une ligne par commit.'],
+['g04','Git','Comment voir ce que tu as modifié avant de committer ?','`git status` pour la liste des fichiers, `git diff` pour le détail des lignes.'],
+['g05','Git','À quoi sert le fichier `.gitignore` ?','À lister les fichiers que Git doit ignorer, comme `a.out` ou les `.o`.'],
+['m01','Méthode','Qu’est-ce qu’un cas limite ?','Une entrée extrême qui casse souvent le code : 0, négatif, INT_MIN, chaîne vide.'],
+['m02','Méthode','Que donne `man 3 strlen` ?','La page du manuel de la fonction strlen, dans la section 3 (bibliothèque C).']];
+const BOXI=[0,1,2,4,8,16,32];
+
+/* ---------- guides pas à pas ---------- */
+const GUIDES=[
+{t:'Installer Ubuntu dans Windows (WSL)',w:'La piscine se fait sous Linux. WSL te donne un vrai Ubuntu dans Windows, sans réinstaller ton PC.',s:[
+['Ouvre PowerShell en administrateur : clic droit sur le menu Démarrer, puis « Terminal (administrateur) ». Lance :','wsl --install'],
+['Redémarre le PC quand c’est demandé. Ubuntu s’ouvre et te demande un nom d’utilisateur et un mot de passe : retiens ce mot de passe, il sert pour sudo.',''],
+['Mets Ubuntu à jour et installe les outils de développement :','sudo apt update && sudo apt upgrade -y\nsudo apt install -y build-essential gdb valgrind git'],
+['Vérifie que tout est installé :','cc --version\ngit --version\nvalgrind --version'],
+['Dans VS Code, installe l’extension « WSL » de Microsoft. Puis, depuis Ubuntu, ouvre ton dossier de travail :','mkdir -p ~/piscine && cd ~/piscine\ncode .']],tip:'Travaille dans ton dossier Ubuntu (~), pas dans /mnt/c : c’est beaucoup plus rapide.'},
+{t:'Compiler et lancer un programme C',w:'Compiler transforme ton code en programme. À 42, on compile toujours avec trois drapeaux qui refusent le moindre avertissement.',s:[
+['Crée un fichier main.c :','#include <unistd.h>\n\nint\tmain(void)\n{\n\twrite(1, "Hello\\n", 6);\n\treturn (0);\n}'],
+['Compile avec les drapeaux de 42 :','cc -Wall -Wextra -Werror main.c -o hello'],
+['Lance le programme :','./hello'],
+['Si la compilation échoue, lis la première erreur : fichier, ligne, colonne, puis le message. Corrige, recompile, recommence.',''],
+['Pour plusieurs fichiers, donne-les tous à cc :','cc -Wall -Wextra -Werror ft_strlen.c main.c']],tip:'`./a.out | cat -e` montre un $ à chaque fin de ligne : pratique pour repérer un retour à la ligne en trop.'},
+{t:'Configurer Git et envoyer ton code sur GitHub',w:'Git garde l’historique de ton code ; GitHub le sauvegarde en ligne. À 42, tu rends tes exercices avec Git.',s:[
+['Présente-toi à Git, une seule fois :','git config --global user.name "Ton Pseudo"\ngit config --global user.email "ton@email.fr"'],
+['Crée une clé SSH et affiche sa partie publique :','ssh-keygen -t ed25519 -C "ton@email.fr"\ncat ~/.ssh/id_ed25519.pub'],
+['Copie la ligne affichée dans GitHub : Settings, puis SSH and GPG keys, puis New SSH key. Teste ensuite la connexion :','ssh -T git@github.com'],
+['Crée un dépôt vide sur GitHub (bouton New), puis clone-le :','git clone git@github.com:DiiriiX/apprentissage.git\ncd apprentissage'],
+['Après chaque séance, enregistre et envoie ton travail :','git status\ngit add ft_strlen.c\ngit commit -m "Ajoute ft_strlen"\ngit push']],tip:'Un fichier .gitignore qui contient a.out et *.o évite d’envoyer tes exécutables.'},
+{t:'Installer et utiliser la Norminette',w:'La Norminette vérifie que ton code respecte la Norme de 42. À la piscine, un code hors Norme vaut 0.',s:[
+['Sous un Ubuntu récent, installe-la avec pipx :','sudo apt install -y pipx\npipx ensurepath\npipx install norminette'],
+['Ferme puis rouvre le terminal, et vérifie un fichier ou tout un dossier :','norminette ft_strlen.c\nnorminette .'],
+['Chaque erreur indique la ligne et la règle enfreinte, par exemple TOO_MANY_LINES. Corrige jusqu’à voir OK! sur chaque fichier.','']],tip:'Règles les plus fréquentes : 25 lignes par fonction, 5 fonctions par fichier, pas de for, déclarations en début de fonction, return (valeur) entre parenthèses.'},
+{t:'Écrire un main de test',w:'À la piscine, tu rends souvent une fonction seule. Pour la tester, écris un main à part, que tu ne rends pas.',s:[
+['Crée test_strlen.c à côté de ft_strlen.c :','#include <stdio.h>\n#include <string.h>\n\nint\tft_strlen(char *str);\n\nint\tmain(void)\n{\n\tprintf("%d %zu\\n", ft_strlen("42 Lyon"), strlen("42 Lyon"));\n\tprintf("%d %zu\\n", ft_strlen(""), strlen(""));\n\treturn (0);\n}'],
+['Compile les deux fichiers ensemble et lance :','cc -Wall -Wextra -Werror ft_strlen.c test_strlen.c && ./a.out'],
+['Ajoute une ligne par cas limite. Si les deux colonnes diffèrent, tu as trouvé un bug.','']],tip:'printf est permis dans ton main de test, mais pas dans le fichier que tu rends.'},
+{t:'Déboguer : sanitizer, valgrind et gdb',w:'Un bug se trouve avec une méthode, pas au hasard. Ces trois outils te montrent où ton programme se trompe.',s:[
+['Compile avec -g pour avoir les numéros de ligne :','cc -g -Wall -Wextra -Werror *.c'],
+['Plantage (segmentation fault) : le sanitizer indique la ligne fautive.','cc -g -fsanitize=address *.c && ./a.out'],
+['Fuites mémoire : valgrind liste chaque malloc jamais libéré.','valgrind --leak-check=full ./a.out'],
+['Pas à pas avec gdb : arrêt au début de main, puis ligne par ligne.','gdb ./a.out\nbreak main\nrun\nnext\nprint i\nbacktrace\nquit']],tip:'Change une seule chose à la fois et recompile : sinon tu ne sais pas ce qui a corrigé le bug.'},
+{t:'Lire le manuel avec man',w:'La documentation est déjà dans ton terminal. Savoir la lire t’évite de chercher sur internet.',s:[
+['Les sections utiles : 1 pour les commandes, 2 pour les appels système, 3 pour la bibliothèque C.','man 1 ls\nman 2 write\nman 3 strlen'],
+['Dans une page : /mot puis Entrée pour chercher, n pour le résultat suivant, q pour quitter.',''],
+['Lis dans cet ordre : SYNOPSIS (le prototype), DESCRIPTION, RETURN VALUE (ce qui est renvoyé, erreurs comprises).','']],tip:'Avant d’utiliser une fonction, note dans ton journal ce qu’elle renvoie en cas d’erreur.'},
+{t:'Résoudre un exercice en 7 étapes',w:'La même méthode pour chaque exercice, à la maison comme à la piscine.',s:[
+['Lis le sujet deux fois. Note les fonctions autorisées, le nom du fichier et le prototype exact.',''],
+['Fais deux ou trois exemples à la main, sur papier.',''],
+['Écris le pseudo-code : les étapes en français, sans syntaxe.',''],
+['Code par petits morceaux et compile souvent.',''],
+['Écris ton main de test avec les cas limites.',''],
+['Passe la Norminette.',''],
+['Explique ton code à voix haute, ligne par ligne, comme devant un correcteur.','']],tip:'Bloqué plus de 30 minutes ? Prends un indice dans l’onglet Exercices, ou demande de l’aide avec le guide suivant.'},
+{t:'Demander de l’aide efficacement',w:'Une bonne question obtient une bonne réponse, et t’aide souvent à trouver seul.',s:[
+['Cherche seul 30 minutes et note ce que tu as essayé.',''],
+['Réduis le problème au plus petit exemple qui plante.',''],
+['Envoie ces cinq éléments, à un pair ou à Claude :','Exercice : (colle l’énoncé)\nMon code : (colle-le en entier)\nCe que j’attendais : ft_strcmp("ab", "abc") négatif\nCe qui se passe : renvoie 0\nCe que j’ai essayé : afficher i à chaque tour, relire man 3 strcmp']],tip:'Demande des indices, pas la solution : c’est ce qui te fera progresser.'},
+{t:'Utiliser l’IA sans tricher',w:'Même règle que 42 : jusqu’à la piscine, l’IA n’écrit pas ton code.',s:[
+['Permis : expliquer un concept, expliquer un message d’erreur après avoir cherché, te poser des questions de révision, relire ton code et signaler les problèmes sans les corriger.',''],
+['Interdit pour apprendre : « écris-moi la fonction ».',''],
+['Le test : si tu ne peux pas réécrire le code demain sans aide, tu ne l’as pas appris.','']],tip:'À l’examen de la piscine, il n’y a ni internet ni IA : seul ce qui est dans ta tête compte.'}];
+
+/* ---------- aide-mémoire ---------- */
+const MEMO=[
+['Terminal',[['pwd','Afficher le dossier où tu es'],['ls -la','Lister tout, fichiers cachés et droits compris'],['cd dossier','Entrer dans un dossier (cd .. remonte, cd seul ramène à ~)'],['mkdir -p a/b','Créer des dossiers'],['touch f.c','Créer un fichier vide'],['cp -r a b','Copier (-r pour un dossier)'],['mv a b','Déplacer ou renommer'],['rm f','Supprimer, sans corbeille : attention'],['cat f','Afficher un fichier'],['less f','Lire un long fichier (q pour quitter)'],['grep -rn "mot" .','Chercher un mot dans tous les fichiers'],['find . -name "*.c"','Trouver des fichiers par leur nom'],['chmod 755 f','Changer les droits'],['cmd > f','Écrire la sortie dans un fichier (>> pour ajouter)'],['cmd 2> f','Écrire les erreurs dans un fichier'],['a | b','Envoyer la sortie de a dans b'],['Ctrl-C','Arrêter le programme en cours'],['Ctrl-R','Chercher dans l’historique des commandes'],['Tab','Compléter un nom de fichier ou de commande']]],
+['Git',[['git status','Voir l’état des fichiers'],['git add f','Préparer un fichier pour le commit'],['git commit -m "msg"','Enregistrer un instantané'],['git push','Envoyer sur GitHub'],['git pull','Récupérer les changements'],['git log --oneline','Voir l’historique'],['git diff','Voir les lignes modifiées'],['git restore f','Annuler les modifications d’un fichier'],['git switch -c essai','Créer une branche et y aller'],['git clone url','Copier un dépôt sur ton ordinateur']]],
+['Compiler et déboguer',[['cc -Wall -Wextra -Werror f.c','Compiler comme à 42'],['-o nom','Nommer l’exécutable'],['-g','Ajouter les numéros de ligne pour le débogage'],['-fsanitize=address','Détecter les accès mémoire interdits'],['valgrind --leak-check=full ./a.out','Chercher les fuites mémoire'],['./a.out | cat -e','Voir les fins de ligne ($)'],['norminette .','Vérifier la Norme']]],
+['vim',[['i','Passer en mode insertion'],['Échap','Revenir au mode commande'],[':w','Enregistrer'],[':q','Quitter (:q! sans enregistrer, :wq les deux)'],['dd','Supprimer la ligne'],['u','Annuler'],['/mot','Chercher un mot']]],
+['La Norme',[['25 lignes','Maximum par fonction'],['80 colonnes','Maximum par ligne'],['5 fonctions','Maximum par fichier .c'],['4 / 5','Paramètres / variables par fonction au maximum'],['while','Seule boucle permise : ni for, ni do...while'],['interdits','switch, goto, ternaire ?:'],['déclarations','En début de fonction, sans affectation sur la même ligne'],['return (0);','Valeur de retour entre parenthèses']]]];
+
 
 /* ---------- état local ---------- */
-const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours'},updated:''});
-function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours'},updated:String(o.updated||'')}}
+const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours'},srs:{},hints:{},updated:''});
+function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours'},srs:obj(o.srs),hints:obj(o.hints),updated:String(o.updated||'')}}
 function normJ(o){o=obj(o);const r={};for(const k in o){if(!/^\d{4}-\d{2}$/.test(k))continue;const m=obj(o[k]);r[k]={entries:Array.isArray(m.entries)?m.entries.filter(e=>e&&typeof e==='object'&&e.id&&e.d):[],u:String(m.u||'')}}return r}
 const LS='labo42.parcours.';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch(e){return null}};
@@ -541,8 +823,8 @@ async function activate(){const raw=($('#syncTok').value||'').trim();let repo=($
 
 /* ---------- mentor du dimanche (mentor.json dans labo42-sync) ---------- */
 let M=Array.isArray(lsGet('mentor'))?lsGet('mentor'):[];
-async function loadMentor(){if(!on())return;try{const r=await gh(MFILE);if(!r.ok)return;const j=await r.json();const p=JSON.parse(dec(j.content||''));const a=Array.isArray(p)?p:Array.isArray(p.messages)?p.messages:[];M=a.filter(x=>x&&typeof x==='object').slice(0,12);lsSet('mentor',M);renderMentor()}catch(e){}}
-function renderMentor(){const c=$('#mentorCard'),m=M[0];if(!m){c.hidden=true;return}c.hidden=false;
+async function loadMentor(){if(!on())return;try{const r=await gh(MFILE);if(!r.ok)return;const j=await r.json();const p=JSON.parse(dec(j.content||''));const a=Array.isArray(p)?p:Array.isArray(p.messages)?p.messages:[];M=a.filter(x=>x&&typeof x==='object').slice(0,60);lsSet('mentor',M);renderMentor()}catch(e){}}
+function renderMentor(){const c=$('#mentorCard'),m=M[0];renderBilans();if(!m){c.hidden=true;return}c.hidden=false;
   c.innerHTML='<h3>mentor --bilan</h3><p class="md">'+esc(m.date?fmtD(m.date):'')+'</p>'+(m.titre?'<p class="mt">'+inline(m.titre)+'</p>':'')+(m.bilan?'<p>'+inline(m.bilan)+'</p>':'')+(m.objectif?'<p><span class="lab">objectif de la semaine</span>'+inline(m.objectif)+'</p>':'')+(m.exercice?'<p><span class="lab">exercice</span>'+inline(m.exercice)+'</p>':'')+(m.mot?'<p class="mute">'+inline(m.mot)+'</p>':'')}
 
 /* ---------- veille (actus.json) ---------- */
@@ -557,11 +839,11 @@ function schema(s){if(!s||typeof s!=='object')return '';const h='<div class="sch
   if(s.type==='dates')return h+'<ol class="steps">'+L(s.items).map(e=>'<li class="tn-'+TN(e.ton)+'"><b>'+esc(e.date)+'</b><span>'+esc(e.t)+'</span></li>').join('')+'</ol></div>';
   if(s.type==='parade')return h+'<ul class="par">'+L(s.items).map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul></div>';
   return ''}
-function renderVeille(){$('#vDot').hidden=!A.some(x=>!lus[x.id]);
+function renderVeille(){$('#vDot').hidden=!A.some(x=>!lus[x.id]);paintSubs();
   $('#vPrev').innerHTML=A.length?A.slice(0,3).map(x=>'<a href="#veille"><small>'+esc((x.cat||'')+' · '+tsAgo(x))+(isNew(x)?' · nouveau':'')+'</small>'+esc(x.titre)+'</a>').join(''):'<p class="mute" style="margin:0">Pas d’actu ces derniers jours.</p>';
   $('#vlist').innerHTML=A.length?A.map(x=>{const u=safeUrl(x.url),imp=Math.max(1,Math.min(3,Number(x.importance)||1));
     return '<article class="card act'+(isNew(x)?' new':'')+'" id="a-'+esc(x.id)+'"><div class="ameta"><span class="tag '+esc(x.cat||'')+'">'+esc(x.cat||'Info')+'</span><span>'+esc(tsAgo(x))+'</span><span class="imp" aria-label="Importance '+imp+' sur 3">'+'●'.repeat(imp)+'○'.repeat(3-imp)+'</span>'+(isNew(x)?'<span class="nouv">nouveau</span>':'')+'</div><h4>'+esc(x.titre)+'</h4>'+String(x.resume||'').split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join('')+(x.pourquoi?'<div class="why"><b>pourquoi ça te concerne</b>'+esc(x.pourquoi)+'</div>':'')+(Array.isArray(x.schemas)?x.schemas.map(schema).join(''):'')+(u?'<a class="src" href="'+esc(u)+'" target="_blank" rel="noopener">source : '+esc(x.source||'lien')+' ↗</a>':'')+'</article>'}).join(''):'<p class="empty">Pas d’actu ces derniers jours.</p>'}
-function markRead(){let ch=false;for(const x of A)if(!lus[x.id]){fresh.add(x.id);lus[x.id]=x.date||1;ch=true}for(const k in lus)if(!A.some(x=>x.id===k))delete lus[k];if(ch)lsSet('lus',lus);$('#vDot').hidden=true}
+function markRead(){let ch=false;for(const x of A)if(!lus[x.id]){fresh.add(x.id);lus[x.id]=x.date||1;ch=true}for(const k in lus)if(!A.some(x=>x.id===k))delete lus[k];if(ch)lsSet('lus',lus);$('#vDot').hidden=true;paintSubs()}
 
 /* ---------- calculs ---------- */
 const isDone=t=>isProj(t[0])?(obj(S.projects[t[0]]).s==='done'):!!S.checks[t[0]];
@@ -575,7 +857,7 @@ function stats(){const t=new Date(),m=monday(t),a=ymd(m),b=ymd(addDays(m,6));
 
 /* ---------- rendu ---------- */
 function taskLi(t,gateIdx){const g=gateIdx!=null,id=g?'gate'+gateIdx:t[0],done=g?!!S.checks[id]:isDone(t);
-  return (t&&t[3]?'<li class="grp">'+esc(t[3])+'</li>':'')+'<li><button class="ck'+(g?' gate':'')+'" data-ck="'+esc(id)+'" aria-pressed="'+done+'"><span class="box"></span><span class="t">'+(g?'<b>Test de passage</b> · ':'')+esc(g?PHASES[gateIdx].gate:t[1])+'</span></button>'+(t&&t[2]?'<a class="go" href="'+esc(t[2])+'" target="_blank" rel="noopener">Ouvrir</a>':'')+'</li>'}
+  return (t&&t[3]?'<li class="grp">'+esc(t[3])+'</li>':'')+'<li><button class="ck'+(g?' gate':'')+'" data-ck="'+esc(id)+'" aria-pressed="'+done+'"><span class="box"></span><span class="t">'+(g?'<b>Test de passage</b> · ':'')+esc(g?PHASES[gateIdx].gate:t[1])+'</span></button>'+(t&&t[2]?'<a class="go" href="'+esc(t[2])+'" target="_blank" rel="noopener">Ouvrir</a>':'')+(t&&/^ex\d+$/.test(t[0])?'<button class="go" style="background:none;border:0;cursor:pointer" data-goex="'+t[0]+'">Énoncé</button>':'')+'</li>'}
 function renderHome(){const i=curPhase(),p=PHASES[i],s=pstat(i);
   $('#phaseTag').textContent='phase '+i+' · '+p.n;
   $('#heroNum').innerHTML='<span class="pr">$</span> phase '+i+' --status <span class="mute">('+i+'/'+(PHASES.length-1)+')</span>';$('#heroName').textContent=p.n;$('#heroWhen').textContent=p.w+' · '+s.d+' étape'+(s.d>1?'s':'')+' sur '+s.n;
@@ -584,6 +866,8 @@ function renderHome(){const i=curPhase(),p=PHASES[i],s=pstat(i);
   $('#nextList').innerHTML=todo.length?todo.map(t=>taskLi(t)).join(''):taskLi(null,i);
   const pl=PLAN[S.settings.mode][new Date().getDay()];
   $('#todayPlan').innerHTML='<b>'+esc(pl[0])+'</b>'+esc(pl[1]);
+  const nd=srsDue().length;$('#hDue').textContent=nd;$('#hDueTxt').textContent=nd>1?'fiches à revoir aujourd’hui':nd===1?'fiche à revoir aujourd’hui':'rien à revoir : apprends-en de nouvelles';
+  const xo=EXOS.find(q=>!S.checks[q.id]);$('#hExo').textContent=xo?xo.id:'fini';$('#hExoTxt').textContent=xo?xo.f:'Les dix exercices sont réussis.';
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.settings.mode)));
   const x=stats(),g=S.settings.goal;
   $('#hWeek').textContent=hm(x.min);$('#hGoal').textContent=g;$('#hBar').style.width=Math.min(100,x.min/(g*60)*100)+'%';$('#streak').textContent=x.st;
@@ -618,7 +902,82 @@ function renderJournal(){const es=allE().slice().sort((a,b)=>a.d===b.d?(a.id<b.i
       '<div class="en"><div class="eh"><span>'+esc(fmtD(e.d))+'<span class="chip">'+esc(e.topic||'')+'</span></span><span>'+hm(Number(e.min)||0)+'</span></div>'+(e.did?'<p>'+esc(e.did)+'</p>':'')+(e.block?'<p><b>Bloque</b><br>'+esc(e.block)+'</p>':'')+(e.learned?'<p><b>Appris</b><br>'+esc(e.learned)+'</p>':'')+'<div class="row"><button class="lnk" data-ed="'+esc(e.id)+'">Modifier</button><button class="lnk" data-del="'+esc(e.id)+'">Supprimer</button></div></div>').join('')}
   $('#jlist').innerHTML=h}
 function renderRes(){$('#res').innerHTML=RES.map(c=>'<div class="card res"><h3>'+esc(c[0])+'</h3>'+c[1].map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener"><b>'+esc(r[0])+'</b><span>'+esc(r[2])+'</span></a>').join('')+'</div>').join('')}
-function render(){renderHome();renderPhases();renderProjects();renderJournal();$('#goal').value=S.settings.goal}
+function render(){renderHome();renderPhases();renderProjects();renderJournal();renderExos();renderSrs();renderProfil();paintSubs();$('#goal').value=S.settings.goal}
+
+
+/* ---------- exercices ---------- */
+const openEx=new Set(),closedK=new Set();let pendingEx=null;
+function goEx(id){openEx.add(id);pendingEx=id;renderExos();if(location.hash==='#exercices')route();else location.hash='exercices'}
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.k)return;const k=d.dataset.k;if(d.open){openEx.add(k);closedK.delete(k)}else{openEx.delete(k);closedK.add(k)}},true);
+const pre=t=>'<pre><code>'+esc(t)+'</code></pre>';
+function renderExos(){$('#exos').innerHTML=EXOS.map(x=>{const ok=!!S.checks[x.id],n=Number(S.hints[x.id])||0;
+  return '<details class="card exo'+(ok?' ok':'')+'" id="x-'+x.id+'" data-k="'+x.id+'"'+(openEx.has(x.id)?' open':'')+'><summary><span class="st2">'+(ok?'[x]':'[ ]')+'</span><span class="sumt">'+x.id+' · '+esc(x.f)+'<small>'+esc(x.file)+(n?' · '+n+' indice'+(n>1?'s':'')+' utilisé'+(n>1?'s':''):'')+'</small></span></summary>'+
+  '<dl><dt>Objectif</dt><dd>'+inline(x.but)+'</dd><dt>Prototype</dt><dd>'+pre(x.proto)+'</dd><dt>Fichier à rendre</dt><dd><code>'+esc(x.file)+'</code></dd><dt>Fonctions autorisées</dt><dd>'+esc(x.auth)+'</dd><dt>Exemple</dt><dd>'+pre(x.ex)+'</dd><dt>Cas limites à tester</dt><dd>'+inline(x.lim)+'</dd><dt>Pièges fréquents</dt><dd>'+inline(x.pieges)+'</dd><dt>Comment tester</dt><dd>Écris un main de test à part (voir le guide « Écrire un main de test »), compile avec <code>cc -Wall -Wextra -Werror</code>, puis passe la Norminette.</dd></dl>'+
+  '<div class="hints">'+x.ind.slice(0,n).map((h,i)=>'<div class="hint"><b>indice '+(i+1)+'/3</b>'+inline(h)+'</div>').join('')+(n<3?'<button class="btn full" data-hint="'+x.id+'">'+(n?'Indice suivant ('+(n+1)+'/3)':'Prendre un indice (1/3)')+'</button>':'')+'</div>'+
+  '<button class="btn '+(ok?'':'primary ')+'full" data-ck="'+x.id+'">'+(ok?'Réussi · annuler':'Marquer comme réussi')+'</button></details>'}).join('')}
+
+/* ---------- fiches de révision ---------- */
+const todayS=()=>ymd(new Date());
+const srsDue=()=>{const t=todayS();return CARDS.filter(c=>{const r=S.srs[c[0]];return Array.isArray(r)&&String(r[1])<=t}).sort((a,b)=>String(S.srs[a[0]][1])<String(S.srs[b[0]][1])?-1:1)};
+const srsNew=()=>CARDS.filter(c=>!Array.isArray(S.srs[c[0]]));
+let Q=[],qi=0,shown=false,qDone=0,qOk=0;
+function srsStart(){Q=srsDue().slice(0,25).map(c=>c[0]);qi=0;shown=false;qDone=0;qOk=0;renderSrs()}
+function srsAct(a){
+  if(a==='start'){srsStart();return}
+  if(a==='new'){Q=srsNew().slice(0,5).map(c=>c[0]);qi=0;shown=false;qDone=0;qOk=0;renderSrs();return}
+  if(a==='show'){shown=true;renderSrs();return}
+  const id=Q[qi];if(!id)return;const r=Array.isArray(S.srs[id])?S.srs[id]:[0,''];let b=Number(r[0])||0;
+  if(a==='1'){b=Math.min(6,b+1);qOk++}else b=1;
+  S.srs[id]=[b,ymd(addDays(new Date(),BOXI[b]||1))];qDone++;qi++;shown=false;touchState()}
+const cardById=id=>CARDS.find(c=>c[0]===id);
+function renderSrs(){const box=$('#srsCard');const all=CARDS.length,mast=CARDS.filter(c=>(Number((S.srs[c[0]]||[])[0])||0)>=5).length,nw=srsNew().length,due=srsDue().length;
+  const st='<div class="srsst"><span><b>'+due+'</b> à revoir</span><span><b>'+mast+'</b> maîtrisée'+(mast>1?'s':'')+'</span><span><b>'+(all-nw)+'</b> commencée'+(all-nw>1?'s':'')+'</span><span><b>'+nw+'</b> nouvelle'+(nw>1?'s':'')+'</span></div>';
+  const c=Q[qi]&&cardById(Q[qi]);
+  if(c){box.innerHTML='<p class="meta">fiche '+(qi+1)+'/'+Q.length+' · '+esc(c[1])+'</p><p class="q">'+inline(c[2])+'</p>'+(shown?'<div class="a">'+inline(c[3])+'</div><div class="two"><button class="btn bad" data-srs="0">À revoir</button><button class="btn primary" data-srs="1">Je savais</button></div>':'<button class="btn primary full" data-srs="show">Voir la réponse</button>')+st;}
+  else if(qDone){box.innerHTML='<p class="q">Séance terminée : '+qOk+' sur '+qDone+' sues.</p><p class="mute" style="margin:0 0 12px">Les fiches ratées reviennent demain, les autres plus tard.</p>'+(due?'<button class="btn primary full" data-srs="start">Continuer ('+due+' à revoir)</button>':'')+(nw?'<button class="btn full" data-srs="new">Apprendre 5 nouvelles fiches</button>':'')+st;}
+  else if(due){box.innerHTML='<p class="q">'+due+' fiche'+(due>1?'s':'')+' à revoir aujourd’hui.</p><button class="btn primary full" data-srs="start">Commencer</button>'+st;}
+  else box.innerHTML='<p class="q">Rien à revoir aujourd’hui.</p><p class="mute" style="margin:0 0 12px">Lis la question, réponds dans ta tête, puis retourne la fiche et sois honnête.</p>'+(nw?'<button class="btn primary full" data-srs="new">Apprendre 5 nouvelles fiches</button>':'<p class="mute">Tu as commencé toutes les fiches.</p>')+st;
+  const cats=[...new Set(CARDS.map(c=>c[1]))];
+  $('#srsAll').innerHTML=cats.map(cat=>'<details data-k="cat-'+esc(cat)+'"'+(openEx.has('cat-'+cat)?' open':'')+'><summary class="sumt" style="cursor:pointer;min-height:44px;display:flex;align-items:center">'+esc(cat)+' · '+CARDS.filter(c=>c[1]===cat).length+'</summary>'+CARDS.filter(c=>c[1]===cat).map(c=>{const r=S.srs[c[0]],b=Array.isArray(r)?Number(r[0])||0:0;return '<div class="crow"><span>'+inline(c[2])+'<small>'+(Array.isArray(r)?'prochaine : '+esc(fmtD(r[1])):'pas encore vue')+'</small></span><span class="lvd" aria-label="niveau '+b+' sur 6">'+[1,2,3,4,5,6].map(k=>'<i class="'+(k<=b?'f':'')+'"></i>').join('')+'</span></div>'}).join('')+'</details>').join('')}
+
+/* ---------- guides et aide-mémoire ---------- */
+function renderGuides(){$('#guides').innerHTML=GUIDES.map((g,i)=>'<details class="card guide" data-k="g'+i+'"><summary><span class="sumt">'+esc(g.t)+'</span></summary><p>'+inline(g.w)+'</p><ol>'+g.s.map((st,j)=>'<li>'+inline(st[0])+(st[1]?'<div class="codebox">'+pre(st[1])+'<button class="cp" data-cp="'+i+'-'+j+'">Copier</button></div>':'')+'</li>').join('')+'</ol>'+(g.tip?'<div class="tip"><b>astuce</b>'+inline(g.tip)+'</div>':'')+'</details>').join('')}
+function renderMemo(){$('#memo').innerHTML=MEMO.map(m=>'<div class="card"><h3>'+esc(m[0].toLowerCase())+'</h3>'+m[1].map(r=>'<div class="mrow"><code>'+esc(r[0])+'</code><span>'+esc(r[1])+'</span></div>').join('')+'</div>').join('')}
+
+/* ---------- profil ---------- */
+function dayMap(){const m=new Map();for(const e of allE()){const x=m.get(e.d)||{min:0,top:new Set(),bilan:false,n:0};if(e.kind==='bilan')x.bilan=true;else{x.min+=Number(e.min)||0;x.n++;if(e.topic)x.top.add(e.topic)}m.set(e.d,x)}return m}
+const lvl=x=>!x?0:x.min>=120?4:x.min>=60?3:x.min>=30?2:1;
+let selDay=null;
+function showDay(d){selDay=d;const x=dayMap().get(d);$('#hDay').innerHTML=esc(fmtD(d)+' '+d.slice(0,4))+' · '+(x?(x.min?hm(x.min)+' de pratique'+(x.top.size?' · '+esc([...x.top].join(', ')):''):'')+(x.bilan?(x.min?' · ':'')+'bilan du dimanche':''):'pas de séance notée');document.querySelectorAll('.heat i.sel').forEach(i=>i.classList.remove('sel'));const el=document.querySelector('.heat i[data-hd="'+d+'"]');if(el)el.classList.add('sel')}
+function bestStreak(days){const ds=[...days].sort();let best=0,cur=0,prev=null;for(const d of ds){if(prev&&ymd(addDays(parse(prev),1))===d)cur++;else cur=1;best=Math.max(best,cur);prev=d}return best}
+function renderProfil(){const dm=dayMap(),t=new Date(),tk=ymd(t),start=addDays(monday(t),-52*7);let cells='',mon='',lastM=-1,act=0,mins=0;
+  for(let w=0;w<53;w++){const d0=addDays(start,w*7);const m=d0.getMonth();mon+='<span>'+(m!==lastM&&d0.getDate()<=7?MOIS[m]:'')+'</span>';if(m!==lastM&&d0.getDate()<=7)lastM=m;
+    for(let k=0;k<7;k++){const d=addDays(d0,k),ds=ymd(d);if(ds>tk){cells+='<i class="fx"></i>';continue}const x=dm.get(ds);if(x){act++;mins+=x.min}cells+='<i class="l'+lvl(x)+(ds===selDay?' sel':'')+'" data-hd="'+ds+'" title="'+ds+'"></i>'}}
+  $('#months').innerHTML=mon;$('#heat').innerHTML=cells;
+  $('#hSum').innerHTML='<b>'+act+'</b> jour'+(act>1?'s':'')+' de travail et <b>'+hm(mins)+'</b> de pratique sur les 12 derniers mois.';
+  const s=stats(),days=new Set(dm.keys()),allMin=allE().filter(e=>e.kind!=='bilan').reduce((a,e)=>a+(Number(e.min)||0),0),nS=allE().filter(e=>e.kind!=='bilan').length;
+  const wk=[];for(let i=7;i>=0;i--){const m0=addDays(monday(t),-7*i),a=ymd(m0),b=ymd(addDays(m0,6));wk.push({m0,min:allE().filter(e=>e.kind!=='bilan'&&e.d>=a&&e.d<=b).reduce((q,e)=>q+(Number(e.min)||0),0)})}
+  const last4=wk.slice(4).reduce((a,x)=>a+x.min,0)/4,g=S.settings.goal*60,hit=wk.filter(x=>x.min>=g).length;
+  $('#kpis').innerHTML=[[hm(allMin),'de pratique au total'],[days.size,'jours de travail'],[s.st,'jours d’affilée'],[bestStreak(days),'meilleure série'],[hm(last4),'par semaine (4 dernières)'],[nS?hm(allMin/nS):'0 h','par séance en moyenne'],[hit+'/8','semaines à l’objectif']].map(k=>'<div><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+  const sc=Math.max(g,...wk.map(x=>x.min),1);
+  $('#weeks').innerHTML=wk.map(x=>'<div class="hb"><span class="lb">'+esc(x.m0.getDate()+' '+MOIS[x.m0.getMonth()])+'</span><span class="tr"><i class="'+(x.min>=g?'':'miss')+'" style="width:'+(x.min/sc*100)+'%"></i><s style="left:'+(g/sc*100)+'%"></s></span><span class="v">'+hm(x.min)+'</span></div>').join('');
+  const tp=new Map();for(const e of allE())if(e.kind!=='bilan'){const k=e.topic||'Autre';tp.set(k,(tp.get(k)||0)+(Number(e.min)||0))}
+  const tps=[...tp.entries()].sort((a,b)=>b[1]-a[1]),tt=tps.reduce((a,x)=>a+x[1],0)||1;
+  $('#topics').innerHTML=tps.length?tps.map(x=>'<div class="hb"><span class="lb">'+esc(x[0])+'</span><span class="tr"><i style="width:'+(x[1]/tt*100)+'%"></i></span><span class="v">'+Math.round(x[1]/tt*100)+' %</span></div>').join(''):'<p class="mute" style="margin:0">Note tes séances dans le journal pour voir sur quoi tu passes ton temps.</p>';
+  const nl=NOTIONS.flatMap(q=>q[1]),acq=nl.filter(n=>(Number(S.levels[n[0]])||0)>=4).length,enc=nl.filter(n=>{const l=Number(S.levels[n[0]])||0;return l>0&&l<4}).length;
+  const pd=PROJECTS.filter(p=>obj(S.projects[p[0]]).s==='done').length,pc=PROJECTS.filter(p=>obj(S.projects[p[0]]).s==='doing').length;
+  const fm=CARDS.filter(c=>(Number((S.srs[c[0]]||[])[0])||0)>=5).length,ex=EXOS.filter(x=>S.checks[x.id]).length;
+  $('#prog').innerHTML=PHASES.map((p,i)=>{const q=pstat(i);return '<div class="pb"><div class="row"><span>Phase '+i+' · '+esc(p.n)+'</span><span>'+q.pct+' %</span></div><div class="tr"><i style="width:'+q.pct+'%"></i></div></div>'}).join('')+
+    [['Exercices',ex,EXOS.length],['Notions acquises',acq,nl.length],['Fiches maîtrisées',fm,CARDS.length],['Projets terminés',pd,PROJECTS.length]].map(r=>'<div class="pb"><div class="row"><span>'+r[0]+'</span><span>'+r[1]+'/'+r[2]+'</span></div><div class="tr"><i style="width:'+(r[1]/r[2]*100)+'%"></i></div></div>').join('')+
+    '<p class="gnote" style="margin-top:10px">'+enc+' notion'+(enc>1?'s':'')+' en cours · '+pc+' projet'+(pc>1?'s':'')+' en cours</p>';
+  renderBilans()}
+function renderBilans(){const el=$('#bilans');if(!el)return;const L=[];
+  for(const m of M)L.push({d:String(m.date||''),k:'m',m});
+  for(const e of allE())if(e.kind==='bilan')L.push({d:e.d,k:'d',e});
+  L.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:a.k==='d'?-1:1);
+  el.innerHTML=L.length?L.map((x,i)=>{const key='b-'+x.k+'-'+x.d;const op=openEx.has(key)||(i===0&&!closedK.has(key));
+    if(x.k==='m'){const m=x.m;return '<details class="card bil m" data-k="'+esc(key)+'"'+(op?' open':'')+'><summary><span class="sumt">Bilan du mentor<small>'+esc(x.d?fmtD(x.d):'')+(m.titre?' · '+esc(m.titre):'')+'</small></span></summary>'+(m.bilan?'<p>'+inline(m.bilan)+'</p>':'')+(m.objectif?'<p><span class="lab">objectif</span>'+inline(m.objectif)+'</p>':'')+(m.exercice?'<p><span class="lab">exercice</span>'+inline(m.exercice)+'</p>':'')+(m.mot?'<p class="mute">'+inline(m.mot)+'</p>':'')+'</details>'}
+    const e=x.e;return '<details class="card bil d" data-k="'+esc(key)+'"'+(op?' open':'')+'><summary><span class="sumt">Ton bilan du dimanche<small>'+esc(fmtD(e.d))+(e.test?' · test à froid : '+esc(e.test):'')+'</small></span></summary>'+(e.done?'<p><span class="lab">terminé</span>'+esc(e.done)+'</p>':'')+(e.block?'<p><span class="lab">blocages</span>'+esc(e.block)+'</p>':'')+(e.next?'<p><span class="lab">semaine prochaine</span>'+esc(e.next)+'</p>':'')+'</details>'}).join(''):'<p class="empty">Aucun bilan pour l’instant. Remplis le bilan du dimanche dans le journal : ton mentor t’écrit chaque dimanche soir.</p>'}
 
 /* ---------- actions ---------- */
 let toastT=null,undoFn=null;
@@ -631,7 +990,13 @@ function toggle(id){
   else if(S.checks[id])delete S.checks[id];
   else{S.checks[id]=true;const m=/^gate(\d)$/.exec(id);if(m)toast(Number(m[1])<PHASES.length-1?'Phase '+m[1]+' validée. Place à la phase '+(Number(m[1])+1)+' !':'Dernier test validé. Bravo !')}
   touchState()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-nt],[data-st],[data-pj],[data-ph],[data-mode],[data-flt],[data-ed],[data-del],[data-sy]');if(!b)return;const D=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-nt],[data-st],[data-pj],[data-ph],[data-mode],[data-flt],[data-ed],[data-del],[data-sy],[data-goex],[data-hint],[data-srs],[data-cp],[data-hd],[data-copyweek]');if(!b)return;const D=b.dataset;
+  if(D.goex){e.preventDefault();goEx(D.goex);return}
+  if(D.hint){const n=Math.min(3,(Number(S.hints[D.hint])||0)+1);S.hints[D.hint]=n;touchState();return}
+  if(D.srs){srsAct(D.srs);return}
+  if(D.cp){const k=D.cp.split('-');const g=GUIDES[+k[0]];if(g&&g.s[+k[1]])copy(g.s[+k[1]][1],'Commande copiée.');return}
+  if(D.hd){showDay(D.hd);return}
+  if(D.copyweek){copy(weekText(),'Copié : colle-le dans ta conversation avec Claude.');return}
   if(D.ck)toggle(D.ck);
   else if(D.nt){S.levels[D.nt]=((Number(S.levels[D.nt])||0)+1)%5;touchState()}
   else if(D.st){const p=Object.assign({},obj(S.projects[D.st])),o=['todo','doing','done'];p.s=o[(o.indexOf(p.s||'todo')+1)%3];S.projects[D.st]=p;touchState()}
@@ -681,6 +1046,7 @@ function weekText(){const x=stats(),a=ymd(x.m),b=ymd(addDays(x.m,6)),i=curPhase(
   const lv=NOTIONS.flatMap(g=>g[1]).filter(n=>(Number(S.levels[n[0]])||0)>0).map(n=>n[1]+' : '+LV[Number(S.levels[n[0]])]);if(lv.length)t+='\nNotions : '+lv.join(' ; ');
   return t}
 $('#copyWeek').addEventListener('click',()=>copy(weekText(),'Copié : colle-le dans ta conversation avec Claude.'));
+$('#hExoBtn').addEventListener('click',()=>{const x=EXOS.find(q=>!S.checks[q.id]);goEx(x?x.id:EXOS[0].id)});
 $('#bkCopy').addEventListener('click',()=>copy(JSON.stringify({app:'parcours42',state:S,journal:J}),'Sauvegarde copiée.'));
 $('#bkLoad').addEventListener('click',()=>{let o;try{o=JSON.parse($('#bkIn').value)}catch(e){toast('Ce texte n’est pas une sauvegarde valide.');return}
   if(!o||o.app!=='parcours42'){toast('Ce texte n’est pas une sauvegarde de cette app.');return}
@@ -729,16 +1095,24 @@ $('#tStop').addEventListener('click',()=>{const ms=elapsed();if(ms<60000){T={run
 setInterval(tick,1000);
 
 /* ---------- navigation ---------- */
-const VIEWS=['accueil','parcours','projets','journal','veille','liens'];
+const VIEWS=['accueil','parcours','notions','projets','exercices','reviser','guides','memo','veille','liens','journal','profil'];
+const GROUP={accueil:'accueil',parcours:'parcours',notions:'parcours',projets:'parcours',exercices:'apprendre',reviser:'apprendre',guides:'apprendre',memo:'apprendre',veille:'apprendre',liens:'apprendre',journal:'journal',profil:'profil'};
+const SUBS={parcours:[['parcours','Phases'],['notions','Notions'],['projets','Projets']],apprendre:[['exercices','Exercices'],['reviser','Réviser'],['guides','Guides'],['memo','Aide-mémoire'],['veille','Veille'],['liens','Liens']]};
+function paintSubs(){const unr=A.some(x=>!lus[x.id]);document.querySelectorAll('nav.sub').forEach(n=>{n.innerHTML=SUBS[n.dataset.g].map(x=>'<a href="#'+x[0]+'"'+(x[0]===curView?' aria-current="page"':'')+'>'+x[1]+(x[0]==='veille'&&unr&&curView!=='veille'?'<span class="u"></span>':'')+(x[0]==='reviser'&&srsDue().length?'<span class="u"></span>':'')+'</a>').join('')})}
 function route(){const h=location.hash.slice(1),v=VIEWS.indexOf(h)>-1?h:'accueil';const was=curView;curView=v;
-  for(const x of VIEWS){$('#v-'+x).classList.toggle('on',x===v);const t=document.querySelector('[data-v="'+x+'"]');if(t)t.setAttribute('aria-current',x===v?'page':'false')}
+  for(const x of VIEWS)$('#v-'+x).classList.toggle('on',x===v);
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===GROUP[v]?'page':'false'));
+  paintSubs();
+  if(v==='reviser'&&!Q.length)srsStart();
+  if(v==='profil'){renderProfil();requestAnimationFrame(()=>{const w=$('#hWrap');w.scrollLeft=w.scrollWidth})}
   if(v==='veille'){if(was!=='veille')fresh=new Set();markRead();renderVeille();loadActus()}else if(was==='veille'){fresh=new Set();renderVeille()}
+  if(pendingEx){const el=document.getElementById('x-'+pendingEx);pendingEx=null;if(el){el.scrollIntoView({block:'start'});return}}
   window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ---------- démarrage ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='refresh'){loadActus();if(on())sync('wake')}})}
-resetForm();renderRes();render();renderMentor();route();tick();paintSync();loadActus();
+resetForm();renderRes();renderGuides();renderMemo();render();renderMentor();route();tick();paintSync();loadActus();
 if(on())setTimeout(()=>sync('start'),600);
 }
 </script>
