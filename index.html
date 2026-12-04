@@ -751,8 +751,8 @@ const MEMO=[
 
 
 /* ---------- état local ---------- */
-const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours'},srs:{},hints:{},updated:''});
-function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours'},srs:obj(o.srs),hints:obj(o.hints),updated:String(o.updated||'')}}
+const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours'},srs:{},hints:{},old:[],updated:''});
+function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours'},srs:obj(o.srs),hints:obj(o.hints),old:Array.isArray(o.old)?o.old.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],updated:String(o.updated||'')}}
 function normJ(o){o=obj(o);const r={};for(const k in o){if(!/^\d{4}-\d{2}$/.test(k))continue;const m=obj(o[k]);r[k]={entries:Array.isArray(m.entries)?m.entries.filter(e=>e&&typeof e==='object'&&e.id&&e.d):[],u:String(m.u||'')}}return r}
 const LS='labo42.parcours.';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch(e){return null}};
@@ -945,10 +945,10 @@ function renderGuides(){$('#guides').innerHTML=GUIDES.map((g,i)=>'<details class
 function renderMemo(){$('#memo').innerHTML=MEMO.map(m=>'<div class="card"><h3>'+esc(m[0].toLowerCase())+'</h3>'+m[1].map(r=>'<div class="mrow"><code>'+esc(r[0])+'</code><span>'+esc(r[1])+'</span></div>').join('')+'</div>').join('')}
 
 /* ---------- profil ---------- */
-function dayMap(){const m=new Map();for(const e of allE()){const x=m.get(e.d)||{min:0,top:new Set(),bilan:false,n:0};if(e.kind==='bilan')x.bilan=true;else{x.min+=Number(e.min)||0;x.n++;if(e.topic)x.top.add(e.topic)}m.set(e.d,x)}return m}
+function dayMap(){const m=new Map();for(const e of allE()){const x=m.get(e.d)||{min:0,top:new Set(),bilan:false,n:0};if(e.kind==='bilan')x.bilan=true;else{x.min+=Number(e.min)||0;x.n++;if(e.topic)x.top.add(e.topic)}m.set(e.d,x)}for(const d of S.old)if(!m.has(d))m.set(d,{min:0,top:new Set(),bilan:false,n:0,old:true});return m}
 const lvl=x=>!x?0:x.min>=120?4:x.min>=60?3:x.min>=30?2:1;
 let selDay=null;
-function showDay(d){selDay=d;const x=dayMap().get(d);$('#hDay').innerHTML=esc(fmtD(d)+' '+d.slice(0,4))+' · '+(x?(x.min?hm(x.min)+' de pratique'+(x.top.size?' · '+esc([...x.top].join(', ')):''):'')+(x.bilan?(x.min?' · ':'')+'bilan du dimanche':''):'pas de séance notée');document.querySelectorAll('.heat i.sel').forEach(i=>i.classList.remove('sel'));const el=document.querySelector('.heat i[data-hd="'+d+'"]');if(el)el.classList.add('sel')}
+function showDay(d){selDay=d;const x=dayMap().get(d);$('#hDay').innerHTML=esc(fmtD(d)+' '+d.slice(0,4))+' · '+(x?(x.min?hm(x.min)+' de pratique'+(x.top.size?' · '+esc([...x.top].join(', ')):''):'')+(x.bilan?(x.min?' · ':'')+'bilan du dimanche':''):'pas de séance notée')+(x&&x.old?'activité dans la première version de l’appli (durée non notée)':'');document.querySelectorAll('.heat i.sel').forEach(i=>i.classList.remove('sel'));const el=document.querySelector('.heat i[data-hd="'+d+'"]');if(el)el.classList.add('sel')}
 function bestStreak(days){const ds=[...days].sort();let best=0,cur=0,prev=null;for(const d of ds){if(prev&&ymd(addDays(parse(prev),1))===d)cur++;else cur=1;best=Math.max(best,cur);prev=d}return best}
 function renderProfil(){const dm=dayMap(),t=new Date(),tk=ymd(t),start=addDays(monday(t),-52*7);let cells='',mon='',lastM=-1,act=0,mins=0;
   for(let w=0;w<53;w++){const d0=addDays(start,w*7);const m=d0.getMonth();mon+='<span>'+(m!==lastM&&d0.getDate()<=7?MOIS[m]:'')+'</span>';if(m!==lastM&&d0.getDate()<=7)lastM=m;
