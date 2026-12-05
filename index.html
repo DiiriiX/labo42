@@ -174,10 +174,35 @@ main{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) calc(112px + env(s
 ol.setup{margin:10px 0;padding-left:20px}ol.setup li{margin-bottom:12px;font-size:15px}ol.setup .btn{margin-top:6px;display:inline-flex}
 .cbox{text-align:center;bottom:auto;top:18vh}.cnum{font:700 22px var(--mono);margin:0 0 4px}.cnum b{font-size:44px;color:var(--y)}
 </style>
+<style>
+.mcal{margin:16px 0 4px;overflow:hidden;cursor:pointer}
+.mcal .months{height:16px;font-size:11.5px}
+.mcal .heat i.tdy{outline:2px solid var(--y);outline-offset:0}
+.hero .tstreak{margin:10px 0 0;align-items:flex-start}
+.tstreak .mood{flex:none;line-height:1.5}
+.tstreak #tdStreak{flex:1;min-width:0}
+.hweek{margin-top:12px;font-size:14.5px;color:var(--mute)}
+.hweek b{color:var(--ink);font:700 15px var(--mono)}
+.hweek .bar{height:6px;border-radius:3px;background:var(--soft);border:1px solid var(--line);margin-top:6px;overflow:hidden}
+.hweek .bar i{display:block;height:100%;background:var(--acc)}
+.gateline{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+.gateline b{color:var(--y);font:700 13px var(--mono)}
+.gateline a{white-space:nowrap}
+</style>
 <section class="view on" id="v-accueil">
+  <div class="card hero">
+    <p class="kick" id="heroNum"><span class="pr">$</span> phase 0 --status</p><h2 id="heroName">S’équiper</h2>
+    <div class="pbar" aria-label="Progression de la phase"><span id="pbar">[░░░░░░░░░░░░░░░░░░░░]</span><b id="ringPct">0 %</b></div>
+    <p class="when" id="heroWhen"></p>
+    <div class="mcal" id="mCal" aria-label="Tes jours de travail"><div class="months" id="mMonths"></div><div class="heat" id="mHeat"></div></div>
+    <p class="tstreak"><span class="mood" id="tdMood">[•‿•]</span><span id="tdStreak"></span></p>
+    <div class="hweek"><span><b id="hWeek">0 h</b> cette semaine · objectif <span id="hGoal">10</span> h</span><div class="bar"><i id="hBar"></i></div></div>
+    <p class="gateline"><b>Test de passage</b> · <span id="heroGate"></span> <a href="#parcours">Voir les étapes ›</a></p>
+    <span id="streak" hidden></span>
+  </div>
+
   <div class="card today" id="todayCard">
     <h3><span>aujourd’hui</span><span class="cnt" id="tdCnt"></span></h3>
-    <p class="tstreak"><span class="mood" id="tdMood">[•‿•]</span><span id="tdStreak"></span></p>
     <p class="tday" id="tdHead"></p>
     <ul class="tdl" id="tdSteps"></ul>
   </div>
@@ -191,20 +216,6 @@ ol.setup{margin:10px 0;padding-left:20px}ol.setup li{margin-bottom:12px;font-siz
     <div class="row"><button class="btn primary" id="tStart">Démarrer</button><button class="btn" id="tStop">Terminer et noter</button></div>
   </div>
 
-  <div class="card hero">
-    <p class="kick" id="heroNum"><span class="pr">$</span> phase 0 --status</p><h2 id="heroName">S’équiper</h2>
-    <div class="pbar" aria-label="Progression de la phase"><span id="pbar">[░░░░░░░░░░░░░░░░░░░░]</span><b id="ringPct">0 %</b></div>
-    <p class="when" id="heroWhen"></p>
-    <div class="gatebox"><b>Test de passage</b> · <span id="heroGate"></span><small>Quand tu le réussis sans aide, coche-le dans Parcours : tu passes à la phase suivante.</small></div>
-    <a class="btn full" href="#parcours" style="margin-top:12px">Voir toutes les étapes</a>
-  </div>
-
-  <div class="card stats">
-    <h3>ta semaine</h3>
-    <div class="stat"><b id="hWeek">0 h</b><span>cette semaine, objectif <span id="hGoal">10</span> h</span><div class="bar"><i id="hBar"></i></div></div>
-    <div class="stat"><b id="streak">0</b><span>jours d’affilée</span></div>
-    <div class="dots" id="dots"></div>
-  </div>
 
   <div class="card"><h3>dates à ne pas manquer</h3><ul class="dates" id="dates"></ul></div>
 
@@ -1233,8 +1244,7 @@ function renderHome(){const i=curPhase(),p=PHASES[i],s=pstat(i);
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.settings.mode)));
   const x=stats(),g=S.settings.goal;
   $('#hWeek').textContent=hm(x.min);$('#hGoal').textContent=g;$('#hBar').style.width=Math.min(100,x.min/(g*60)*100)+'%';$('#streak').textContent=x.st;
-  const tk=ymd(new Date());let h='';for(let k=0;k<7;k++){const dd=ymd(addDays(x.m,k));h+='<div class="'+(x.days.has(dd)?'on ':'')+(dd===tk?'now':'')+'"><i></i>'+['L','M','M','J','V','S','D'][k]+'</div>'}
-  $('#dots').innerHTML=h;
+  const tk=ymd(new Date());renderMiniCal();
   const t0=parse(tk);let dl='';
   for(const r of DATES){const n=Math.round((parse(r[0])-t0)/864e5);if(n<0)continue;dl+='<li><div class="n">J-'+n+'</div><div class="w">'+esc(r[1])+'<span>'+esc(fmtD(r[0])+(r[2]?' · '+r[2]:''))+'</span></div></li>'}
   for(const r of LATER)dl+='<li><div class="n later">'+esc(r[0])+'</div><div class="w">'+esc(r[1])+'<span>'+esc(r[2])+'</span></div></li>';
@@ -1806,6 +1816,16 @@ async function renderSmart(){const box=$('#smartBox');if(!box)return;
 function moodFace(){const h=new Date().getHours(),act=actSet(false).has(todayS()),x=defiToday();
   if(act&&(!x.out||x.res))return '[^‿^]';if(act)return '[•‿•]';if(h>=21)return '[°o°]';if(h>=18)return '[•_•]';return '[•‿•]'}
 
+
+/* ---------- accueil : calendrier compact ---------- */
+function renderMiniCal(){const box=$('#mHeat');if(!box)return;const w=$('#mCal').clientWidth||330,N=Math.max(8,Math.min(53,Math.floor((w+3)/16)));
+  const dm=dayMap(),t=new Date(),tk=ymd(t),start=addDays(monday(t),-(N-1)*7);let cells='',mon='',lastM=-1;
+  for(let k=0;k<N;k++){const d0=addDays(start,k*7),m=d0.getMonth(),lab=m!==lastM&&d0.getDate()<=7;mon+='<span>'+(lab||k===0&&d0.getDate()<=21?MOIS[m]:'')+'</span>';if(lab||k===0)lastM=m;
+    for(let j=0;j<7;j++){const ds=ymd(addDays(d0,j));if(ds>tk){cells+='<i class="fx"></i>';continue}cells+='<i class="l'+lvl(dm.get(ds))+(ds===tk?' tdy':'')+'" title="'+ds+'"></i>'}}
+  $('#mMonths').innerHTML=mon;box.innerHTML=cells}
+$('#mCal').addEventListener('click',e=>{const i=e.target.closest('i[title]');location.hash='profil';if(i)setTimeout(()=>showDay(i.title),150)});
+let mcW=0;addEventListener('resize',()=>{const w=$('#mCal').clientWidth;if(w&&w!==mcW){mcW=w;renderMiniCal()}});
+
 /* ---------- actions ---------- */
 let toastT=null,undoFn=null;
 function toast(msg,undo){$('#toastT').textContent=msg;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:3500)}
@@ -1951,7 +1971,7 @@ function route(){const hq=location.hash.slice(1).split('?'),h=hq[0];if(hq[1]){co
   if(v==='reviser'&&!Q.length)srsStart();
   if(v==='apprendre')renderHub();
   if(v==='defi'){renderDefi();loadDefiSent()}
-  if(v==='accueil'&&window.__l42ready)renderToday();
+  if(v==='accueil'&&window.__l42ready){renderToday();renderMiniCal()}
   if(v==='terminal'){renderTerm();setTimeout(()=>{const t=$('#term');t.scrollTop=t.scrollHeight},0)}
   if(v==='lire'&&!qCur)renderQuiz();
   if(v==='examen')renderExam();
