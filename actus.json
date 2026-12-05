@@ -1,5 +1,118 @@
 [
   {
+    "id": "2026-12-05-gironde-numerique",
+    "date": "2026-12-05",
+    "ts": "2026-12-05T19:48:51+01:00",
+    "cat": "Cyber",
+    "theme": "fuite",
+    "importance": 2,
+    "titre": "Gironde Numérique : des documents de mairies volés",
+    "resume": "Gironde Numérique fournit des outils informatiques partagés aux communes de la Gironde. Le vendredi 4 décembre 2026 à 11 h 40, il a repéré une intrusion et coupé quatre services, dont Podoc, qui sert à échanger des documents avec les mairies. Il parle d'une extraction de données non autorisée, mais dit que l'intrusion est maîtrisée.\n\nUn groupe qui signe BlackHatSect0r (avec BabidiGhost, déjà vu en novembre) dit avoir volé 1,7 To de fichiers : pièces d'identité, RIB, avis d'impôt, documents de justice. Ces chiffres ne sont pas confirmés, et les personnes touchées seront prévenues une par une.",
+    "pourquoi": "Une plateforme d'échange de fichiers mal protégée expose d'un coup les papiers de milliers d'habitants : c'est exactement ce que les défenseurs d'une infrastructure doivent surveiller (droits d'accès, journaux, détection). Les pirates disent aussi avoir trouvé des mots de passe en clair dans des fichiers de configuration, une erreur que tu apprendras à éviter dès tes premiers projets.",
+    "cours": "",
+    "source": "KingofgeeK",
+    "url": "https://www.kingofgeek.com/2026/12/cyberattaque-gironde-numerique-donnees-mairie-que-faire/",
+    "schemas": [
+      {
+        "type": "cibles",
+        "titre": "Ce que les pirates disent avoir pris",
+        "centre": {
+          "t": "Podoc (Gironde Numérique)",
+          "d": "Échange de fichiers des mairies",
+          "ton": "attaque"
+        },
+        "autour": [
+          {
+            "t": "Pièces d'identité",
+            "d": "Carte, passeport, permis"
+          },
+          {
+            "t": "RIB et avis d'impôt"
+          },
+          {
+            "t": "Documents de justice"
+          },
+          {
+            "t": "Comptes utilisateurs",
+            "d": "2 623 revendiqués"
+          },
+          {
+            "t": "Mots de passe techniques",
+            "d": "Revendiqué, non vérifié"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Si tes papiers sont passés par une mairie",
+        "items": [
+          "Garde le courrier officiel si Gironde Numérique te prévient.",
+          "Méfie-toi des appels ou SMS urgents qui demandent un code.",
+          "N'ouvre pas les archives présentées comme « listes de victimes ».",
+          "Change tes mots de passe s'ils ont pu être exposés."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-05-acronis",
+    "date": "2026-12-05",
+    "ts": "2026-12-05T19:48:51+01:00",
+    "cat": "Cyber",
+    "theme": "faille",
+    "importance": 2,
+    "titre": "Acronis : une faille de sauvegarde exploitée",
+    "resume": "Acronis vend des extensions de sauvegarde pour cPanel, WHM et Plesk, des panneaux qui servent à gérer des serveurs d'hébergement web sous Linux. Une faille d'autorisation (CVE-2026-87887, note 7,5 sur 10) permet de lire des informations sensibles sans être connecté. Acronis a repéré des attaques « limitées et ciblées ».\n\nLe 3 décembre 2026, l'agence américaine CISA l'a ajoutée à sa liste des failles exploitées. Les versions corrigées sont 1.9.3.1031 pour cPanel/WHM et 1.8.12.659 pour Plesk ; ceux qui ont la version 1.9.4 doivent revenir à la 1.9.3 en attendant un correctif.",
+    "pourquoi": "Après Infomaniak, c'est encore une histoire de sauvegardes : l'outil censé protéger les données devient lui-même une porte d'entrée. Sur un serveur Linux, connaître la version exacte de chaque paquet installé (rpm, apt) est le premier réflexe pour savoir si on est touché.",
+    "cours": "",
+    "source": "Bellator Cyber Guard",
+    "url": "https://bellatorcyber.com/blog/cisa-actively-exploited-acronis-backup-flaw",
+    "schemas": [
+      {
+        "type": "chaine",
+        "titre": "Comment la faille est utilisée",
+        "etapes": [
+          {
+            "t": "Serveur d'hébergement",
+            "d": "cPanel, WHM ou Plesk sous Linux",
+            "ton": "cible"
+          },
+          {
+            "t": "Extension Acronis Backup",
+            "d": "Contrôle d'accès défaillant",
+            "ton": "attaque"
+          },
+          {
+            "t": "Accès sans connexion",
+            "d": "Lecture d'infos sensibles",
+            "ton": "attaque"
+          },
+          {
+            "t": "Mise à jour",
+            "d": "1.9.3.1031 ou 1.8.12.659",
+            "ton": "defense"
+          }
+        ]
+      },
+      {
+        "type": "dates",
+        "titre": "Le calendrier",
+        "items": [
+          {
+            "date": "3 décembre",
+            "t": "Alerte Acronis et CISA",
+            "ton": "attaque"
+          },
+          {
+            "date": "17 décembre",
+            "t": "Date limite des agences US",
+            "ton": "defense"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-05-infomaniak",
     "date": "2026-12-05",
     "ts": "2026-12-05T14:44:58+01:00",
