@@ -44,6 +44,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .top h1 small{display:block;font:500 13px/1.3 var(--mono);color:var(--mute);margin-top:4px}
 .sync{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font:500 13px var(--mono);cursor:pointer;white-space:nowrap}
 .sync i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.sync svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--mute)}
 .sync[data-s=ok] i{background:var(--acc);box-shadow:0 0 8px var(--acc)}
 .sync[data-s=err] i{background:var(--r)}
 .sync[data-s=local] i{background:var(--y)}
@@ -66,7 +67,7 @@ main{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) calc(112px + env(s
 </style>
 <header class="top">
   <h1><span class="pr">~/</span>labo42<span class="cur" aria-hidden="true">▋</span><small id="phaseTag">phase 0 · S’équiper</small></h1>
-  <button class="sync" id="syncBtn" data-s="local" aria-label="Synchronisation et réglages"><i></i><span id="syncTxt">local</span></button>
+  <button class="sync" id="syncBtn" data-s="local" aria-label="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span id="syncTxt">Réglages</span><i></i></button>
 </header>
 
 <main>
@@ -128,45 +129,69 @@ main{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) calc(112px + env(s
 .vprev a:first-of-type{border-top:0}
 .vprev a small{display:block;font:500 12.5px var(--mono);color:var(--mute)}
 </style>
+<style>
+.today .cnt{float:right;font:500 13px var(--mono);color:var(--mute)}
+.today .cnt.all{color:var(--acc)}
+.tday{margin:0 0 4px;font-size:15px;color:var(--mute)}
+.tdl{list-style:none;margin:0;padding:0}
+.tdl li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.tdl li:first-child{border-top:0}
+.tdl .sb{font:700 15px/1.4 var(--mono);color:var(--mute)}
+.tdl li.done .sb{color:var(--acc)}
+.tdl b{display:block;font:700 15px/1.4 var(--mono)}
+.tdl li.done b{color:var(--mute)}
+.tdl p{margin:4px 0 0;font-size:15.5px}
+.tdl li.done p{color:var(--mute)}
+.sa{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gatebox small{display:block;margin-top:6px;font-size:13.5px;color:var(--mute)}
+.bfw form{margin-top:12px}
+.tour{position:fixed;inset:0;z-index:30;background:rgba(3,6,4,.72)}
+.tour[hidden]{display:none}
+.tbox{position:absolute;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:18px}
+.tbox.top{bottom:auto;top:calc(76px + env(safe-area-inset-top))}
+.tbox h2{font:700 20px/1.25 var(--mono);margin:4px 0 8px}
+.tbox p{margin:0 0 12px;font-size:16px}
+.tbox .meta{font:500 13px var(--mono);color:var(--mute);margin:0}
+.tdots{display:flex;gap:6px;margin:0 0 14px}
+.tdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tdots i.on{background:var(--acc)}
+.tabs a.tourhl{color:var(--y);background:var(--yd);border-radius:8px;position:relative;z-index:31}
+.sync.tourhl{border-color:var(--y);color:var(--y);position:relative;z-index:31}
+</style>
 <section class="view on" id="v-accueil">
-  <div class="card hero">
-    <p class="kick" id="heroNum"><span class="pr">$</span> phase 0 --status</p><h2 id="heroName">S’équiper</h2>
-    <div class="pbar" aria-label="Progression de la phase"><span id="pbar">[░░░░░░░░░░░░░░░░░░░░]</span><b id="ringPct">0 %</b></div>
-    <p class="when" id="heroWhen"></p>
-    <div class="gatebox"><b>Test de passage</b> · <span id="heroGate"></span></div>
+  <div class="card today" id="todayCard">
+    <h3><span>aujourd’hui</span><span class="cnt" id="tdCnt"></span></h3>
+    <p class="tday" id="tdHead"></p>
+    <ul class="tdl" id="tdSteps"></ul>
   </div>
 
   <div class="card mentor" id="mentorCard" hidden></div>
 
   <div class="card timer" id="timerCard">
-    <h3>séance</h3>
+    <h3>chrono de séance</h3>
     <div class="clock" id="clock">00:00</div>
     <p class="mute" id="tMsg">50 min de travail, 10 min de pause</p>
     <div class="row"><button class="btn primary" id="tStart">Démarrer</button><button class="btn" id="tStop">Terminer et noter</button></div>
   </div>
 
-  <div class="card"><h3>prochaines actions</h3><ul class="checks" id="nextList"></ul></div>
-
-  <div class="card duo">
-    <div><h3>réviser</h3><p class="big" id="hDue">0</p><p class="mute" id="hDueTxt">fiche à revoir aujourd’hui</p><a class="btn full" href="#reviser">Réviser</a></div>
-    <div><h3>exercice</h3><p class="big" id="hExo">ex1</p><p class="mute" id="hExoTxt"></p><button class="btn full" id="hExoBtn">Voir l’énoncé</button></div>
+  <div class="card hero">
+    <p class="kick" id="heroNum"><span class="pr">$</span> phase 0 --status</p><h2 id="heroName">S’équiper</h2>
+    <div class="pbar" aria-label="Progression de la phase"><span id="pbar">[░░░░░░░░░░░░░░░░░░░░]</span><b id="ringPct">0 %</b></div>
+    <p class="when" id="heroWhen"></p>
+    <div class="gatebox"><b>Test de passage</b> · <span id="heroGate"></span><small>Quand tu le réussis sans aide, coche-le dans Parcours : tu passes à la phase suivante.</small></div>
+    <a class="btn full" href="#parcours" style="margin-top:12px">Voir toutes les étapes</a>
   </div>
 
-  <div class="card"><h3>programme du jour</h3><p class="plan" id="todayPlan"></p>
-    <div class="seg"><button data-mode="cours">Semaine de cours</button><button data-mode="vacances">Vacances</button></div></div>
-
   <div class="card stats">
-    <h3>stats de la semaine</h3>
+    <h3>ta semaine</h3>
     <div class="stat"><b id="hWeek">0 h</b><span>cette semaine, objectif <span id="hGoal">10</span> h</span><div class="bar"><i id="hBar"></i></div></div>
     <div class="stat"><b id="streak">0</b><span>jours d’affilée</span></div>
     <div class="dots" id="dots"></div>
   </div>
 
-  <div class="card vprev"><h3>veille</h3><div id="vPrev"><p class="mute" style="margin:0">Chargement des actus…</p></div><a class="btn full" href="#veille">Ouvrir la veille</a></div>
-
   <div class="card"><h3>dates à ne pas manquer</h3><ul class="dates" id="dates"></ul></div>
 
-  <div class="card"><h3>ressources</h3><p class="mute" style="margin:0 0 4px">Cours, plateformes, compétitions et références.</p><a class="btn full" href="#liens">Ouvrir les liens</a></div>
+  <div class="card vprev"><h3>veille</h3><div id="vPrev"><p class="mute" style="margin:0">Chargement des actus…</p></div><a class="btn full" href="#veille">Ouvrir la veille</a></div>
 </section>
 
 <style>
@@ -264,16 +289,17 @@ main{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) calc(112px + env(s
     <label>Ce que j’ai appris<textarea id="jl"></textarea></label>
     <div class="row"><button class="btn primary" id="jfS">Enregistrer</button><button type="button" class="btn" id="jfC" hidden>Annuler la modification</button></div>
   </form>
-  <form class="card f" id="bf">
-    <h3>bilan du dimanche</h3>
+  <details class="card bfw" id="bfw"><summary><span class="sumt">bilan du dimanche<small>4 questions sur ta semaine · ton mentor le lit le dimanche soir</small></span></summary>
+  <form class="f" id="bf">
     <label>Qu’est-ce que j’ai terminé cette semaine ?<textarea id="b1"></textarea></label>
     <label>Qu’est-ce qui m’a bloqué, et pourquoi ?<textarea id="b2"></textarea></label>
     <label>Test à froid : un exercice de la semaine dernière refait sans aide<select id="b3"><option value="">Choisir</option><option>Réussi</option><option>À moitié</option><option>Raté, à revoir</option></select></label>
     <label>Objectif précis de la semaine prochaine<textarea id="b4"></textarea></label>
     <div class="row"><button class="btn primary">Enregistrer le bilan</button></div>
-  </form>
-  <div class="card"><h3>montrer ta semaine à Claude</h3><p class="mute" style="margin:0 0 12px">Copie un résumé de ta semaine et colle-le dans une conversation : je t’aide à ajuster la suivante.</p><button class="btn" id="copyWeek">Copier ma semaine</button></div>
+  </form></details>
+  <h2 class="h2" style="margin-top:26px">historique</h2>
   <div id="jlist"></div>
+  <div class="card"><h3>montrer ta semaine à Claude</h3><p class="mute" style="margin:0 0 12px">Copie un résumé de ta semaine et colle-le dans une conversation : je t’aide à ajuster la suivante.</p><button class="btn" id="copyWeek">Copier ma semaine</button></div>
 </section>
 
 <style>
@@ -620,6 +646,9 @@ pre.nl{margin:8px 0}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ovT">
     <div class="row" style="justify-content:space-between"><h2 id="ovT">réglages</h2><button class="btn" id="ovClose">Fermer</button></div>
     <div id="ovSettings">
+      <h3>aide</h3>
+      <p class="small">Un tour rapide des onglets, en 30 secondes.</p>
+      <div class="row"><button class="btn" id="tourAgain">Revoir la visite guidée</button></div>
       <h3>synchronisation</h3>
       <div id="syncBox"></div>
       <h3>notifications</h3>
@@ -646,6 +675,10 @@ pre.nl{margin:8px 0}
       <textarea id="copyOut" readonly aria-label="Texte à copier"></textarea>
     </div>
   </div>
+</div>
+<div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourT">
+  <div class="tbox"><p class="meta" id="tourN"></p><h2 id="tourT"></h2><p id="tourP"></p><div class="tdots" id="tourD" aria-hidden="true"></div>
+    <div class="two"><button class="btn" id="tourSkip">Passer</button><button class="btn primary" id="tourNext">Suivant</button></div></div>
 </div>
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" hidden>Annuler</button></div>
 
@@ -1049,7 +1082,7 @@ const MISSIONS=[
 const QUIZ=[{"id": "q1", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tchar\tc;\n\n\tc = 'a';\n\twhile (c <= 'e')\n\t{\n\t\twrite(1, &c, 1);\n\t\tc = c + 2;\n\t}\n\treturn (0);\n}\n", "opts": ["abcde", "ace", "acegi", "bdf"], "a": 1, "why": "`c` part de 'a' et avance de 2 à chaque tour : a, c, e. Après 'e', `c` vaut 'g', qui est plus grand que 'e' : la boucle s'arrête."}, {"id": "q2", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tint\ta;\n\tint\tb;\n\n\ta = 17;\n\tb = 5;\n\tprintf(\"%d %d\", a / b, a % b);\n\treturn (0);\n}\n", "opts": ["3.4 2", "3 2", "3 3", "2 3"], "a": 1, "why": "Entre deux `int`, `/` donne le quotient entier : 17 / 5 = 3 (la partie après la virgule est perdue). `%` donne le reste : 17 = 5 × 3 + 2."}, {"id": "q3", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tchar\tc;\n\n\tc = '0' + 7;\n\twrite(1, &c, 1);\n\treturn (0);\n}\n", "opts": ["7", "55", "0", "07"], "a": 0, "why": "Les chiffres '0' à '9' se suivent dans la table ASCII. '0' + 7 donne donc le caractère '7'. C'est l'astuce de base pour afficher un chiffre avec `write`."}, {"id": "q4", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tint\ti;\n\n\ti = 0;\n\twhile (i++ < 3)\n\t\tprintf(\"%d\", i);\n\treturn (0);\n}\n", "opts": ["012", "123", "0123", "1234"], "a": 1, "why": "`i++ < 3` compare d'abord l'ancienne valeur de `i`, puis l'augmente. Au premier tour, on compare 0 < 3 et `i` vaut déjà 1 quand on l'affiche. Au dernier test, 3 < 3 est faux."}, {"id": "q5", "code": "#include <stdio.h>\n\nvoid\tchange(int n)\n{\n\tn = 42;\n\tprintf(\"%d \", n);\n}\n\nint\tmain(void)\n{\n\tint\tx;\n\n\tx = 1;\n\tchange(x);\n\tprintf(\"%d\", x);\n\treturn (0);\n}\n", "opts": ["42 42", "42 1", "1 1", "1 42"], "a": 1, "why": "En C, une fonction reçoit une copie de la valeur. `change` modifie et affiche sa copie `n` (42), mais le `x` du `main` vaut toujours 1. Pour modifier `x`, il faut passer son adresse (question suivante)."}, {"id": "q6", "code": "#include <stdio.h>\n\nvoid\tchange(int *n)\n{\n\t*n = 42;\n}\n\nint\tmain(void)\n{\n\tint\tx;\n\n\tx = 1;\n\tchange(&x);\n\tprintf(\"%d\", x);\n\treturn (0);\n}\n", "opts": ["1", "42", "L’adresse de x", "Erreur de compilation"], "a": 1, "why": "`&x` donne l'adresse de `x`. Dans `change`, `*n` désigne la case à cette adresse, donc `*n = 42` modifie directement `x`. C'est tout le principe de ft_swap ou ft_div_mod."}, {"id": "q7", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tchar\t*s;\n\tint\t\ti;\n\n\ts = \"Piscine\";\n\ti = 0;\n\twhile (s[i] != '\\0')\n\t\ti++;\n\tprintf(\"%d\", i);\n\treturn (0);\n}\n", "opts": ["6", "7", "8", "Piscine"], "a": 1, "why": "La boucle compte les caractères jusqu'au `'\\0'` final, sans le compter. « Piscine » a 7 lettres. C'est exactement ft_strlen."}, {"id": "q8", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tchar\t*s;\n\tint\t\ti;\n\n\ts = \"abc\";\n\ti = 2;\n\twhile (i >= 0)\n\t{\n\t\twrite(1, &s[i], 1);\n\t\ti--;\n\t}\n\treturn (0);\n}\n", "opts": ["abc", "cba", "cb", "ba"], "a": 1, "why": "Les indices commencent à 0 : s[0] = 'a', s[1] = 'b', s[2] = 'c'. On part de 2 et on descend jusqu'à 0 compris, donc c, b, a."}, {"id": "q9", "code": "#include <stdio.h>\n\nvoid\tft_swap(int *a, int *b)\n{\n\tint\ttmp;\n\n\ttmp = *a;\n\t*a = *b;\n\t*b = tmp;\n}\n\nint\tmain(void)\n{\n\tint\tx;\n\tint\ty;\n\n\tx = 3;\n\ty = 8;\n\tft_swap(&x, &y);\n\tprintf(\"%d %d\", x, y);\n\treturn (0);\n}\n", "opts": ["3 8", "8 3", "8 8", "3 3"], "a": 1, "why": "`tmp` garde l'ancienne valeur de `x` avant qu'on l'écrase. Sans `tmp`, on perdrait le 3 et on obtiendrait 8 8."}, {"id": "q10", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tchar\tc;\n\n\tc = 'g';\n\tif (c >= 'a' && c <= 'z')\n\t\tc = c - 32;\n\twrite(1, &c, 1);\n\treturn (0);\n}\n", "opts": ["g", "G", "F", "H"], "a": 1, "why": "Dans la table ASCII, chaque minuscule est 32 places après sa majuscule ('a' = 97, 'A' = 65). Retirer 32 met donc en majuscule. C'est le cœur de ft_strupcase."}, {"id": "q11", "code": "#include <stdio.h>\n\nvoid\tf(int n)\n{\n\tif (n == 0)\n\t\treturn ;\n\tf(n - 1);\n\tprintf(\"%d\", n);\n}\n\nint\tmain(void)\n{\n\tf(3);\n\treturn (0);\n}\n", "opts": ["321", "123", "0123", "3210"], "a": 1, "why": "`f(3)` appelle `f(2)` avant d'afficher, qui appelle `f(1)`, puis `f(0)` qui s'arrête. Les affichages se font au retour, dans l'ordre inverse des appels : 1, puis 2, puis 3."}, {"id": "q12", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tint\ti;\n\tint\tj;\n\n\ti = 0;\n\twhile (i < 3)\n\t{\n\t\tj = 0;\n\t\twhile (j < i)\n\t\t{\n\t\t\twrite(1, \"*\", 1);\n\t\t\tj++;\n\t\t}\n\t\twrite(1, \"|\", 1);\n\t\ti++;\n\t}\n\treturn (0);\n}\n", "opts": ["***|***|***|", "|*|**|", "*|**|***|", "|*|**|***"], "a": 1, "why": "La boucle intérieure fait `i` tours. Pour i = 0 : aucune étoile puis « | ». Pour i = 1 : une étoile. Pour i = 2 : deux étoiles. On s'arrête avant i = 3."}, {"id": "q13", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tint\ttab[4];\n\tint\t*p;\n\n\ttab[0] = 10;\n\ttab[1] = 20;\n\ttab[2] = 30;\n\ttab[3] = 40;\n\tp = tab;\n\tp++;\n\tprintf(\"%d %d\", *p, *(p + 2));\n\treturn (0);\n}\n", "opts": ["10 30", "20 40", "11 12", "20 30"], "a": 1, "why": "`p = tab` pointe sur tab[0]. `p++` avance d'une case (pas d'un octet) : p pointe sur tab[1] = 20. `p + 2` pointe deux cases plus loin, sur tab[3] = 40."}, {"id": "q14", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tprintf(\"%d\", 'A' + 1);\n\treturn (0);\n}\n", "opts": ["B", "66", "A1", "65"], "a": 1, "why": "Un caractère est un petit nombre : 'A' vaut 65. 'A' + 1 vaut 66, et `%d` l'affiche comme un nombre. Avec `%c`, on aurait vu B."}, {"id": "q15", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tchar\t*s;\n\tint\t\tn;\n\tint\t\ti;\n\n\ts = \"42abc\";\n\tn = 0;\n\ti = 0;\n\twhile (s[i] >= '0' && s[i] <= '9')\n\t{\n\t\tn = n * 10 + (s[i] - '0');\n\t\ti++;\n\t}\n\tprintf(\"%d\", n + 1);\n\treturn (0);\n}\n", "opts": ["43", "421", "5", "42abc1"], "a": 0, "why": "`s[i] - '0'` transforme le caractère '4' en nombre 4. À chaque chiffre, on décale vers la gauche (× 10) et on ajoute : 0 → 4 → 42. La boucle s'arrête sur 'a'. 42 + 1 = 43 : c'est le principe de ft_atoi."}, {"id": "q16", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tint\tx;\n\n\tx = 0;\n\tif (x != 0 && 10 / x > 1)\n\t\twrite(1, \"A\", 1);\n\telse\n\t\twrite(1, \"B\", 1);\n\treturn (0);\n}\n", "opts": ["A", "B", "Le programme plante", "AB"], "a": 1, "why": "Avec `&&`, si la première condition est fausse, la deuxième n'est jamais évaluée. Ici `x != 0` est faux : la division par zéro n'a pas lieu et on passe dans le `else`."}, {"id": "q17", "code": "#include <unistd.h>\n\nvoid\tft_putnbr(int n)\n{\n\tchar\tc;\n\n\tif (n >= 10)\n\t\tft_putnbr(n / 10);\n\tc = n % 10 + '0';\n\twrite(1, &c, 1);\n}\n\nint\tmain(void)\n{\n\tft_putnbr(305);\n\treturn (0);\n}\n", "opts": ["503", "305", "35", "3005"], "a": 1, "why": "`n / 10` enlève le dernier chiffre, `n % 10` le récupère. La récursion affiche d'abord 30 (donc 3 puis 0), puis le dernier chiffre 5. Le 0 du milieu n'est pas perdu."}, {"id": "q18", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tprintf(\"%zu %zu\", sizeof(char), sizeof(\"abc\"));\n\treturn (0);\n}\n", "opts": ["1 3", "1 4", "4 3", "1 8"], "a": 1, "why": "Un `char` occupe toujours 1 octet. La chaîne \"abc\" en occupe 4 : les 3 lettres plus le `'\\0'` qui marque la fin. N'oublie jamais ce `'\\0'` quand tu réserves de la place pour une chaîne."}, {"id": "q19", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tprintf(\"%d %d\", -7 / 2, -7 % 3);\n\treturn (0);\n}\n", "opts": ["-4 2", "-3 -1", "-3 2", "-4 -1"], "a": 1, "why": "En C, la division entière tronque vers zéro : -7 / 2 = -3 (et non -4). Le reste garde le signe du nombre de gauche : -7 = 3 × (-2) - 1, donc -7 % 3 = -1. Pense aux nombres négatifs dans ft_putnbr et ft_atoi."}, {"id": "q20", "code": "#include <unistd.h>\n\nint\tmain(int argc, char **argv)\n{\n\tint\ti;\n\n\t(void)argv;\n\ti = argc;\n\twhile (i > 0)\n\t{\n\t\twrite(1, \"#\", 1);\n\t\ti--;\n\t}\n\treturn (0);\n}\n", "opts": ["Rien", "#", "###", "##"], "a": 2, "why": "On lance ici `./a.out salut 42`. `argc` compte aussi le nom du programme : ./a.out, salut et 42 font 3. La boucle affiche donc trois #."}];
 
 /* ---------- guide du widget ---------- */
-GUIDES.unshift({"t": "Installer le widget Labo 42 (iPhone)", "w": "Le widget affiche sur ton écran d’accueil ta série de jours, tes heures de la semaine par rapport à ton objectif, les fiches à revoir et l’exercice en cours. iOS ne permet pas aux applis web d’avoir un widget : on passe par **Scriptable**, une appli gratuite qui fait tourner de petits scripts. Il faut que la synchronisation soit activée.", "s": [["Installe l’appli gratuite **Scriptable** depuis l’App Store (éditeur : Simon B. Støvring).", ""], ["Copie le script ci-dessous (bouton Copier). Il est aussi dans Réglages › Widget. Il ne contient rien de personnel : il télécharge le widget depuis Labo 42, qui se met ainsi à jour tout seul.", "// Labo 42 · widget d’écran d’accueil\n// Ce petit script télécharge la dernière version du widget depuis ton appli, puis la lance.\nconst fm = module.filename.indexOf(\"Mobile Documents\") >= 0 ? FileManager.iCloud() : FileManager.local();\nconst dir = fm.joinPath(fm.documentsDirectory(), \"labo42\");\nif (!fm.fileExists(dir)) fm.createDirectory(dir, true);\nconst path = fm.joinPath(dir, \"module.js\");\ntry {\n  const r = new Request(\"https://diiriix.github.io/labo42/widget/labo42-widget.js?t=\" + Date.now());\n  r.timeoutInterval = 10;\n  const code = await r.loadString();\n  if (r.response.statusCode === 200 && code.indexOf(\"LABO42_WIDGET\") >= 0) fm.writeString(path, code);\n} catch (e) {}\ntry { if (!fm.isFileDownloaded(path)) await fm.downloadFileFromiCloud(path); } catch (e) {}\nif (!fm.fileExists(path)) throw new Error(\"Première utilisation : il faut une connexion à internet.\");\nawait importModule(\"labo42/module\")();\n"], ["Ouvre Scriptable, touche **+** en haut à droite et colle le script. Touche le titre « Untitled Script » en haut pour le renommer **Labo 42**, puis touche **Done**.", ""], ["Dans Labo 42, ouvre les Réglages (bouton « sync » en haut à droite) › **Widget** › **Copier mon code**. Ce code relie le widget à ta synchronisation.", ""], ["Dans Scriptable, touche le script **Labo 42** pour le lancer : colle ton code et touche **Relier**. Un menu s’ouvre : choisis « Aperçu moyen » pour vérifier.", ""], ["Sur l’écran d’accueil, fais un appui long sur un espace vide › **Modifier** › **Ajouter un widget**, cherche **Scriptable**, choisis la taille (petit, moyen ou grand) et touche **Ajouter le widget**.", ""], ["Fais un appui long sur le nouveau widget › **Modifier le widget** › **Script** : choisis **Labo 42**. Laisse « When Interacting » sur « Run Script ».", ""], ["En option, ajoute aussi un widget Scriptable sur l’écran verrouillé (rond, rectangulaire ou en ligne) avec le même script.", ""]], "tip": "iOS met le widget à jour tout seul, environ toutes les 30 minutes (c’est lui qui choisit le moment exact). Ton code contient ta clé de synchronisation : ne le partage avec personne. Si un jour le widget affiche « code refusé », copie à nouveau ton code et relance le script."});
+GUIDES.unshift({"t": "Installer le widget Labo 42 (iPhone)", "w": "Le widget affiche sur ton écran d’accueil ta série de jours, tes heures de la semaine par rapport à ton objectif, les fiches à revoir et l’exercice en cours. iOS ne permet pas aux applis web d’avoir un widget : on passe par **Scriptable**, une appli gratuite qui fait tourner de petits scripts. Il faut que la synchronisation soit activée.", "s": [["Installe l’appli gratuite **Scriptable** depuis l’App Store (éditeur : Simon B. Støvring).", ""], ["Copie le script ci-dessous (bouton Copier). Il est aussi dans Réglages › Widget. Il ne contient rien de personnel : il télécharge le widget depuis Labo 42, qui se met ainsi à jour tout seul.", "// Labo 42 · widget d’écran d’accueil\n// Ce petit script télécharge la dernière version du widget depuis ton appli, puis la lance.\nconst fm = module.filename.indexOf(\"Mobile Documents\") >= 0 ? FileManager.iCloud() : FileManager.local();\nconst dir = fm.joinPath(fm.documentsDirectory(), \"labo42\");\nif (!fm.fileExists(dir)) fm.createDirectory(dir, true);\nconst path = fm.joinPath(dir, \"module.js\");\ntry {\n  const r = new Request(\"https://diiriix.github.io/labo42/widget/labo42-widget.js?t=\" + Date.now());\n  r.timeoutInterval = 10;\n  const code = await r.loadString();\n  if (r.response.statusCode === 200 && code.indexOf(\"LABO42_WIDGET\") >= 0) fm.writeString(path, code);\n} catch (e) {}\ntry { if (!fm.isFileDownloaded(path)) await fm.downloadFileFromiCloud(path); } catch (e) {}\nif (!fm.fileExists(path)) throw new Error(\"Première utilisation : il faut une connexion à internet.\");\nawait importModule(\"labo42/module\")();\n"], ["Ouvre Scriptable, touche **+** en haut à droite et colle le script. Touche le titre « Untitled Script » en haut pour le renommer **Labo 42**, puis touche **Done**.", ""], ["Dans Labo 42, ouvre les Réglages (bouton en haut à droite) › **Widget** › **Copier mon code**. Ce code relie le widget à ta synchronisation.", ""], ["Dans Scriptable, touche le script **Labo 42** pour le lancer : colle ton code et touche **Relier**. Un menu s’ouvre : choisis « Aperçu moyen » pour vérifier.", ""], ["Sur l’écran d’accueil, fais un appui long sur un espace vide › **Modifier** › **Ajouter un widget**, cherche **Scriptable**, choisis la taille (petit, moyen ou grand) et touche **Ajouter le widget**.", ""], ["Fais un appui long sur le nouveau widget › **Modifier le widget** › **Script** : choisis **Labo 42**. Laisse « When Interacting » sur « Run Script ».", ""], ["En option, ajoute aussi un widget Scriptable sur l’écran verrouillé (rond, rectangulaire ou en ligne) avec le même script.", ""]], "tip": "iOS met le widget à jour tout seul, environ toutes les 30 minutes (c’est lui qui choisit le moment exact). Ton code contient ta clé de synchronisation : ne le partage avec personne. Si un jour le widget affiche « code refusé », copie à nouveau ton code et relance le script."});
 
 
 /* ---------- état local ---------- */
@@ -1077,7 +1110,7 @@ const head=tok=>({'Authorization':'Bearer '+tok,'Accept':'application/vnd.github
 const gh=(file,method,body)=>fetch(API+cfg.repo+'/contents/'+file,{method:method||'GET',cache:'no-store',headers:Object.assign(head(cfg.token),body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined});
 const httpMsg=s=>s===401?'Le jeton n’est plus valide (il a peut-être expiré) : crée-en un nouveau et colle-le ici.':s===403?'Le jeton n’a pas le droit d’écrire : il lui faut la permission « Contents : Read and write » sur ce dépôt.':s===404?'Dépôt introuvable : vérifie son nom, et que le jeton y a bien accès.':'GitHub a répondu une erreur ('+s+'). La synchro réessaiera toute seule.';
 const ago=t=>{const s=(Date.now()-t)/1000;return s<60?'à l’instant':s<3600?'il y a '+Math.floor(s/60)+' min':s<86400?'il y a '+Math.floor(s/3600)+' h':'le '+new Date(t).toLocaleDateString('fr-FR')};
-function paintSync(){const st=!on()?'local':sstate==='run'?'wait':sstate==='err'?'err':'ok';$('#syncBtn').dataset.s=st;$('#syncTxt').textContent=st==='local'?'local':st==='wait'?'sync…':st==='err'?'erreur':'sync';renderSyncBox()}
+function paintSync(){const st=!on()?'local':sstate==='run'?'wait':sstate==='err'?'err':'ok';$('#syncBtn').dataset.s=st;$('#syncBtn').setAttribute('aria-label','Réglages · synchronisation : '+(st==='local'?'désactivée':st==='wait'?'en cours':st==='err'?'en erreur':'à jour'));$('#syncBtn').title=$('#syncBtn').getAttribute('aria-label');renderSyncBox()}
 function mergeRemote(d){let ch=false;const rs=norm(d.state);if(rs.updated>S.updated){S=rs;ch=true}const rj=normJ(d.journal);for(const k in rj)if(!J[k]||rj[k].u>J[k].u){J[k]=rj[k];ch=true}if(ch){saveLocal();render()}return ch}
 async function sync(why){
   if(!on())return;
@@ -1162,14 +1195,9 @@ function taskLi(t,gateIdx){const g=gateIdx!=null,id=g?'gate'+gateIdx:t[0],done=g
   return (t&&t[3]?'<li class="grp">'+esc(t[3])+'</li>':'')+'<li><button class="ck'+(g?' gate':'')+'" data-ck="'+esc(id)+'" aria-pressed="'+done+'"><span class="box"></span><span class="t">'+(g?'<b>Test de passage</b> · ':'')+esc(g?PHASES[gateIdx].gate:t[1])+'</span></button>'+(t&&t[2]?'<a class="go" href="'+esc(t[2])+'" target="_blank" rel="noopener">Ouvrir</a>':'')+(t&&/^ex\d+$/.test(t[0])?'<button class="go" style="background:none;border:0;cursor:pointer" data-goex="'+t[0]+'">Énoncé</button>':'')+'</li>'}
 function renderHome(){const i=curPhase(),p=PHASES[i],s=pstat(i);
   $('#phaseTag').textContent='phase '+i+' · '+p.n;
-  $('#heroNum').innerHTML='<span class="pr">$</span> phase '+i+' --status <span class="mute">('+i+'/'+(PHASES.length-1)+')</span>';$('#heroName').textContent=p.n;$('#heroWhen').textContent=p.w+' · '+s.d+' étape'+(s.d>1?'s':'')+' sur '+s.n;
+  $('#heroNum').innerHTML='<span class="pr">$</span> ta phase · '+i+' sur '+(PHASES.length-1);$('#heroName').textContent=p.n;$('#heroWhen').textContent=p.w+' · '+s.d+' étape'+(s.d>1?'s':'')+' sur '+s.n;
   $('#heroGate').textContent=p.gate;$('#ringPct').textContent=s.pct+' %';const nb=Math.round(s.pct/5);$('#pbar').textContent='['+'█'.repeat(nb)+'░'.repeat(20-nb)+']';
-  const todo=p.tasks.filter(t=>!isDone(t)).slice(0,3).map(t=>[t[0],t[1],t[2]]);
-  $('#nextList').innerHTML=todo.length?todo.map(t=>taskLi(t)).join(''):taskLi(null,i);
-  const pl=PLAN[S.settings.mode][new Date().getDay()];
-  $('#todayPlan').innerHTML='<b>'+esc(pl[0])+'</b>'+esc(pl[1]);
-  const nd=srsDue().length;$('#hDue').textContent=nd;$('#hDueTxt').textContent=nd>1?'fiches à revoir aujourd’hui':nd===1?'fiche à revoir aujourd’hui':'rien à revoir : apprends-en de nouvelles';
-  const xo=EXOS.find(q=>!S.checks[q.id]);$('#hExo').textContent=xo?xo.id:'fini';$('#hExoTxt').textContent=xo?xo.f:'Les dix exercices sont réussis.';
+  renderToday();
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.settings.mode)));
   const x=stats(),g=S.settings.goal;
   $('#hWeek').textContent=hm(x.min);$('#hGoal').textContent=g;$('#hBar').style.width=Math.min(100,x.min/(g*60)*100)+'%';$('#streak').textContent=x.st;
@@ -1195,7 +1223,8 @@ function renderProjects(){const a=document.activeElement;if(a&&a.closest&&a.clos
       return '<div class="pj s-'+s+(o?' open':'')+'"><div class="pjh"><button class="pjo" data-pj="'+p[0]+'" aria-expanded="'+o+'"><span class="pid">'+p[0]+'</span><span><span class="ttl">'+esc(p[1])+'</span><small>'+esc(p[4]+' · '+p[3]+' · '+p[5]+'/5 · '+p[6])+'</small></span></button><button class="st" data-st="'+p[0]+'" data-s="'+s+'">'+ST[s]+'</button></div>'+
       '<div class="pjb"><dl><dt>Objectif</dt><dd>'+esc(p[7])+'</dd><dt>Fonctionnalités</dt><dd>'+esc(p[8])+'</dd><dt>Tu apprends</dt><dd>'+esc(p[9])+'</dd><dt>Prérequis</dt><dd>'+esc(p[10])+'</dd><dt>Pour aller plus loin</dt><dd>'+esc(p[11])+'</dd></dl><label><span class="nl">Lien GitHub ou notes</span><input data-note="'+p[0]+'" value="'+esc(pr.note||'')+'" placeholder="https://github.com/…"></label></div></div>'}).join('')}
   $('#projects').innerHTML=h||'<p class="empty">Aucun projet dans ce filtre.</p>'}
-function renderJournal(){const es=allE().slice().sort((a,b)=>a.d===b.d?(a.id<b.id?1:-1):(a.d<b.d?1:-1));
+function renderJournal(){const bw=$('#bfw');if(bw&&!bw.dataset.touched){const dw=new Date().getDay();bw.open=dw===0||dw===6||dw===1}
+const es=allE().slice().sort((a,b)=>a.d===b.d?(a.id<b.id?1:-1):(a.d<b.d?1:-1));
   if(!es.length){$('#jlist').innerHTML='<p class="empty">Aucune séance notée pour l’instant. Lance le chrono depuis l’accueil, ou note ta première séance ci-dessus.</p>';return}
   const groups=new Map();for(const e of es){const k=ymd(monday(parse(e.d)));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e)}
   let h='';for(const [k,list] of groups){const tot=list.filter(e=>e.kind!=='bilan').reduce((s,e)=>s+(Number(e.min)||0),0);
@@ -1619,6 +1648,50 @@ $('#gIn').addEventListener('input',renderGloss);
 $('#wScript').addEventListener('click',()=>copy(WIDGET_LOADER,'Script copié : colle-le dans un nouveau script Scriptable.'));
 $('#wCode').addEventListener('click',()=>{if(!cfg.token||!cfg.repo){toast('Active d’abord la synchronisation (juste au-dessus) : le widget en a besoin.');return}copy('L42SYNC-'+enc(JSON.stringify({r:cfg.repo,k:cfg.token})),'Code copié : colle-le dans Scriptable quand le widget le demande. Ne le partage pas.')});
 
+
+/* ---------- accueil : aujourd’hui ---------- */
+function weekBilan(){const m0=monday(new Date()),a=ymd(m0),b=ymd(addDays(m0,6));return allE().some(e=>e.kind==='bilan'&&e.d>=a&&e.d<=b)}
+function renderToday(){const box=$('#tdSteps');if(!box)return;
+  const t=new Date(),tk=ymd(t),dow=t.getDay(),pl=PLAN[S.settings.mode][dow],rest=/repos/i.test(pl[0]);
+  const tMin=allE().filter(e=>e.kind!=='bilan'&&e.d===tk).reduce((s,e)=>s+(Number(e.min)||0),0),ms=elapsed();
+  const i=curPhase(),p=PHASES[i],next=p.tasks.find(x=>!isDone(x)),due=srsDue().length,J2=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  $('#tdHead').textContent=J2[dow].replace(/^./,c=>c.toUpperCase())+' · '+(S.settings.mode==='vacances'?'vacances':'semaine de cours')+(rest?' · jour de repos':' · '+pl[0]+' prévues');
+  const L=[];
+  let a1='';if(tMin<=0){if(T.run)a1='<button class="btn" data-td="timer">Chrono en cours · '+Math.floor(ms/60000)+' min</button>';else if(ms>=60000)a1='<button class="btn primary" data-td="note">Terminer et noter ('+Math.round(ms/60000)+' min)</button><button class="btn" data-td="timer">Reprendre</button>';else if(!rest)a1='<button class="btn primary" data-td="start">Démarrer le chrono</button><a class="btn" href="#journal">Déjà faite ? La noter</a>'}
+  L.push({done:tMin>0,t:rest?'Te reposer':'Faire ta séance',d:tMin>0?'Fait : '+hm(tMin)+' aujourd’hui.':rest?'Pas de séance prévue aujourd’hui. Si tu en as envie, 10 minutes de fiches suffisent.':pl[1]+'. Le chrono te rappelle de faire une pause toutes les 50 minutes ; à la fin, il remplit la durée dans ton journal.',a:a1});
+  if(next)L.push({done:false,t:'Avancer dans ton parcours',d:next[1],a:(next[2]?'<a class="btn" href="'+esc(next[2])+'" target="_blank" rel="noopener">Ouvrir</a>':'')+(/^ex\d+$/.test(next[0])?'<button class="btn" data-goex="'+next[0]+'">Voir l’énoncé</button>':'')+'<button class="btn" data-ck="'+next[0]+'">C’est fait</button>'});
+  else L.push({done:!!S.checks['gate'+i],t:'Réussir le test de passage',d:p.gate+'. Fais-le sans aide, puis coche-le dans Parcours.',a:'<a class="btn" href="#parcours">Voir le test</a>'});
+  L.push({done:due===0,t:'Réviser tes fiches',d:due?due+' fiche'+(due>1?'s':'')+' à revoir'+(due>25?'. Une séance en prend 25 : fais-en une, le reste attendra demain.':', environ '+Math.max(1,Math.round(due/3))+' min.'):'Rien à revoir aujourd’hui. Tu peux apprendre de nouvelles fiches si tu veux.',a:due?'<a class="btn" href="#reviser">Réviser</a>':''});
+  if(dow===0){const wb=weekBilan();L.push({done:wb,t:'Remplir ton bilan du dimanche',d:wb?'Fait. Ton mentor le lira ce soir.':'4 questions sur ta semaine, 5 minutes. Ton mentor le lit ce soir et t’écrit son bilan.',a:wb?'':'<button class="btn" data-td="bilan">Remplir</button>'})}
+  const n=L.filter(x=>x.done).length,c=$('#tdCnt');c.textContent=n===L.length?'tout est fait ✓':n+'/'+L.length;c.classList.toggle('all',n===L.length);
+  box.innerHTML=L.map(x=>'<li class="'+(x.done?'done':'')+'"><span class="sb">'+(x.done?'[x]':'[ ]')+'</span><div><b>'+esc(x.t)+'</b><p>'+inline(x.d)+'</p>'+(x.a?'<div class="sa">'+x.a+'</div>':'')+'</div></li>').join('')}
+function tdAct(a){
+  if(a==='start'||a==='timer'){if(!T.run&&(a==='start'||elapsed()>=1000)){T.start=Date.now();T.run=true;lsSet('timer',T);tick()}$('#timerCard').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(a==='note'){$('#tStop').click();return}
+  if(a==='bilan'){location.hash='journal';setTimeout(()=>{const d=$('#bfw');d.open=true;d.dataset.touched='1';d.scrollIntoView({block:'start'});$('#b1').focus({preventScroll:true})},150)}}
+
+/* ---------- visite guidée ---------- */
+const TOUR=[
+ ['Bienvenue dans Labo 42','Ton appli pour préparer la Piscine de 42. Elle te dit quoi faire chaque jour, garde ta progression et t’explique chaque outil. Voici les onglets, en 30 secondes.',null],
+ ['Accueil','La carte « Aujourd’hui » liste tes actions du jour : ta séance, la prochaine étape de ton parcours, tes fiches. Quand tout est coché, ta journée est faite.','accueil'],
+ ['Parcours','Les 6 phases, jusqu’à la Piscine et après. Coche chaque étape quand elle est faite. Tu passes à la phase suivante en réussissant son test de passage.','parcours'],
+ ['Apprendre','Tous tes outils, rangés par usage : exercices, terminal, fiches, examen blanc, décodeur d’erreurs, guides… Chacun explique comment s’en servir.','apprendre'],
+ ['Journal','Après chaque séance, note trois lignes. Le chrono de l’accueil remplit la durée pour toi. Le dimanche, ajoute ton bilan : ton mentor le lit le soir même.','journal'],
+ ['Profil','Tes jours travaillés façon GitHub, tes statistiques, ta progression et tous tes bilans.','profil'],
+ ['Réglages','Le bouton en haut à droite : synchronisation entre tes appareils, notifications, widget, objectif d’heures et rythme (cours ou vacances). Tu peux y relancer cette visite.','reglages']];
+let tourI=0;
+function tourShow(i){tourI=i;const t=TOUR[i];$('#tour').hidden=false;$('#tourN').textContent=(i+1)+'/'+TOUR.length;$('#tourT').textContent=t[0];$('#tourP').textContent=t[1];
+  $('#tourD').innerHTML=TOUR.map((x,k)=>'<i class="'+(k===i?'on':'')+'"></i>').join('');$('#tourNext').textContent=i===TOUR.length-1?'C’est parti':'Suivant';
+  document.querySelectorAll('.tourhl').forEach(e=>e.classList.remove('tourhl'));
+  if(t[2]==='reglages'){$('#syncBtn').classList.add('tourhl');$('.tbox').classList.add('top')}else{$('.tbox').classList.remove('top');const a=t[2]&&document.querySelector('.tabs a[data-t="'+t[2]+'"]');if(a)a.classList.add('tourhl')}
+  $('#tourNext').focus()}
+function tourEnd(){$('#tour').hidden=true;document.querySelectorAll('.tourhl').forEach(e=>e.classList.remove('tourhl'));lsSet('tour',1)}
+$('#tourNext').addEventListener('click',()=>{if(tourI<TOUR.length-1)tourShow(tourI+1);else tourEnd()});
+$('#tourSkip').addEventListener('click',tourEnd);
+$('#tour').addEventListener('click',e=>{if(e.target.id==='tour')tourEnd()});
+$('#tourAgain').addEventListener('click',()=>{$('#ovClose').click();location.hash='accueil';setTimeout(()=>tourShow(0),150)});
+document.querySelectorAll('.tabs a').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href')||(!location.hash&&a.dataset.t==='accueil'))window.scrollTo({top:0,behavior:'smooth'})}));
+
 /* ---------- actions ---------- */
 let toastT=null,undoFn=null;
 function toast(msg,undo){$('#toastT').textContent=msg;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:3500)}
@@ -1630,7 +1703,8 @@ function toggle(id){
   else if(S.checks[id])delete S.checks[id];
   else{S.checks[id]=true;const m=/^gate(\d)$/.exec(id);if(m)toast(Number(m[1])<PHASES.length-1?'Phase '+m[1]+' validée. Place à la phase '+(Number(m[1])+1)+' !':'Dernier test validé. Bravo !')}
   touchState()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-nt],[data-st],[data-pj],[data-ph],[data-mode],[data-flt],[data-ed],[data-del],[data-sy],[data-goex],[data-hint],[data-srs],[data-cp],[data-hd],[data-copyweek],[data-thint],[data-tk],[data-treset],[data-quiz],[data-qa],[data-xs],[data-xc],[data-xk],[data-xv],[data-xe],[data-xj],[data-xr]');if(!b)return;const D=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-nt],[data-st],[data-pj],[data-ph],[data-mode],[data-flt],[data-ed],[data-del],[data-sy],[data-goex],[data-hint],[data-srs],[data-cp],[data-hd],[data-copyweek],[data-thint],[data-tk],[data-treset],[data-quiz],[data-qa],[data-xs],[data-xc],[data-xk],[data-xv],[data-xe],[data-xj],[data-xr],[data-td]');if(!b)return;const D=b.dataset;
+  if(D.td){tdAct(D.td);return}
   if(D.thint){tHintOn=true;renderTermMission();return}
   if(D.tk){tKey(D.tk);return}
   if(D.treset){TM=tFresh();tSave();$('#tOut').innerHTML='';if(D.treset==='all'){S.term={done:{}};touchState()}renderTerm();toast(D.treset==='all'?'Missions et fichiers remis à zéro.':'Fichiers remis à zéro : tes missions réussies sont gardées.');return}
@@ -1698,7 +1772,7 @@ function weekText(){const x=stats(),a=ymd(x.m),b=ymd(addDays(x.m,6)),i=curPhase(
   const lv=NOTIONS.flatMap(g=>g[1]).filter(n=>(Number(S.levels[n[0]])||0)>0).map(n=>n[1]+' : '+LV[Number(S.levels[n[0]])]);if(lv.length)t+='\nNotions : '+lv.join(' ; ');
   return t}
 $('#copyWeek').addEventListener('click',()=>copy(weekText(),'Copié : colle-le dans ta conversation avec Claude.'));
-$('#hExoBtn').addEventListener('click',()=>{const x=EXOS.find(q=>!S.checks[q.id]);goEx(x?x.id:EXOS[0].id)});
+
 $('#bkCopy').addEventListener('click',()=>copy(JSON.stringify({app:'parcours42',state:S,journal:J}),'Sauvegarde copiée.'));
 $('#bkLoad').addEventListener('click',()=>{let o;try{o=JSON.parse($('#bkIn').value)}catch(e){toast('Ce texte n’est pas une sauvegarde valide.');return}
   if(!o||o.app!=='parcours42'){toast('Ce texte n’est pas une sauvegarde de cette app.');return}
@@ -1740,7 +1814,9 @@ const elapsed=()=>Math.max(0,(Number(T.acc)||0)+(T.run?Date.now()-Number(T.start
 function tick(){const ms=elapsed(),m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60,c=m%60;
   $('#clock').textContent=pad(m)+':'+pad(s);$('#timerCard').classList.toggle('run',!!T.run);
   $('#tMsg').textContent=T.run?(c<50?'Concentration · pause dans '+(50-c)+' min':'Pause de 10 min · reprise dans '+(60-c)+' min'):(ms>=1000?'En pause':'50 min de travail, 10 min de pause');
-  $('#tStart').textContent=T.run?'Pause':(ms>=1000?'Reprendre':'Démarrer')}
+  $('#tStart').textContent=T.run?'Pause':(ms>=1000?'Reprendre':'Démarrer');
+  const tk2=(T.run?'r':'p')+Math.floor(ms/60000);if(tk2!==lastTk){lastTk=tk2;if(window.__l42ready)renderToday()}}
+let lastTk='';
 $('#tStart').addEventListener('click',()=>{if(T.run){T.acc=elapsed();T.run=false}else{T.start=Date.now();T.run=true}lsSet('timer',T);tick()});
 $('#tStop').addEventListener('click',()=>{const ms=elapsed();if(ms<60000){T={run:false,start:0,acc:0};lsSet('timer',T);tick();toast(ms>0?'Séance de moins d’une minute : rien à noter.':'Lance d’abord le chrono.');return}
   const m=Math.round(ms/60000);T={run:false,start:0,acc:0};lsSet('timer',T);tick();resetForm();$('#jm').value=m;location.hash='journal';setTimeout(()=>$('#jw').focus(),80);toast(m+' min de travail. Note ce que tu as fait.')});
@@ -1769,7 +1845,9 @@ addEventListener('hashchange',route);
 
 /* ---------- démarrage ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='refresh'){loadActus();if(on())sync('wake')}})}
-resetForm();renderRes();renderGuides();renderMemo();renderErrAll();renderGloss();render();renderMentor();route();tick();paintSync();loadActus();
+window.__l42ready=true;resetForm();renderRes();renderGuides();renderMemo();renderErrAll();renderGloss();render();
+if(!lsGet('tour'))setTimeout(()=>{if(location.hash===''||location.hash==='#accueil')tourShow(0)},600);
+$('#bfw').querySelector('summary').addEventListener('click',()=>{$('#bfw').dataset.touched='1'});renderMentor();route();tick();paintSync();loadActus();
 if(on())setTimeout(()=>sync('start'),600);
 }
 </script>
