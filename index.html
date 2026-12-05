@@ -487,6 +487,64 @@ textarea.mcode{min-height:180px;margin-top:8px}
 .mtrace pre{font-size:11.5px;max-height:360px}
 #login42{margin-bottom:6px}
 </style>
+<style>
+body.wide main{max-width:1440px}
+.mvtop{display:flex;align-items:center;gap:12px;margin-bottom:12px}.mvt{flex:1;min-width:0}
+.mvq{font:500 12.5px var(--mono);color:var(--mute);white-space:nowrap}
+.mvbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mvws{display:flex;align-items:center;gap:6px;font:500 13px var(--mono);color:var(--mute);cursor:pointer;min-height:36px}
+.ed{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--line);border-radius:8px;background:#070a08;overflow:hidden}
+.ed.ro{grid-template-columns:minmax(0,1fr)}
+.gut{padding:12px 0;min-width:40px;text-align:right;color:#4a5f52;font:13.5px/1.6 var(--mono);overflow:hidden;user-select:none;background:#0a0f0b;border-right:1px solid var(--line)}
+.gut span{display:block;padding:0 8px 0 6px}.gut span.err{color:var(--r);background:var(--rd);font-weight:700}
+.edw{position:relative;min-width:0}
+.edhl,#mvTa{margin:0;padding:12px 14px;font:13.5px/1.6 var(--mono);letter-spacing:0;tab-size:4;-moz-tab-size:4;white-space:pre;word-wrap:normal;overflow-wrap:normal}
+.edhl{position:absolute;inset:0;overflow:hidden;color:var(--ink);pointer-events:none}
+.edhl.static{position:static;overflow:auto;max-height:420px;pointer-events:auto}
+#mvTa{position:relative;display:block;width:100%;min-height:52vh;border:0;outline:none;resize:vertical;background:transparent;color:transparent;caret-color:var(--acc);overflow:auto}
+#mvTa::selection{background:rgba(74,222,128,.25);color:transparent}
+#mvTa::placeholder{color:var(--mute)}
+.wt,.ws{position:relative}
+.wt::before{content:"→";position:absolute;left:1px;top:0;color:#3d5446}
+.ws::before{content:"·";position:absolute;left:0;width:1ch;text-align:center;top:0;color:#4d6656}
+.ed.nows .wt::before,.ed.nows .ws::before{content:none}
+.trl{background:rgba(240,113,120,.22)}
+.bad{background:var(--r);color:#0b0e0c;border-radius:2px}
+.mvwarn{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--yd);border:1px solid color-mix(in srgb,var(--y) 40%,transparent);font-size:14.5px}.mvwarn p{margin:0 0 6px}.mvwarn p:last-child{margin:0}
+.mvbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mvbtns .primary{margin-left:auto}
+.mvpre{padding-bottom:10px;margin-bottom:10px;border-bottom:1px dashed var(--line)}.mvpre .lab{display:block;font:700 12.5px var(--mono);color:var(--acc);margin:0 0 4px}
+.mopen{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.msum{display:inline-flex;gap:8px;align-items:baseline;font:700 14px var(--mono)}.msum.ok{color:var(--acc)}.msum.ko{color:var(--r)}
+@media (min-width:1000px){.mvgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}.mvright{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto}#mvTa{min-height:62vh}}
+@media (max-width:640px){.edhl,#mvTa,.gut{font-size:16px}.mvbtns .primary{margin-left:0;width:100%}.mvtop{flex-wrap:wrap}.mvt{order:3;flex-basis:100%}.mvq{margin-left:auto}#mvTitle{font-size:21px}}
+</style>
+<section class="view" id="v-moulinette">
+  <div class="mvtop"><a class="btn" href="#exercices">‹ Exercices</a><div class="mvt"><h2 class="h2" id="mvTitle" style="margin:0">moulinette</h2><p class="small" id="mvSub" style="margin:2px 0 0"></p></div><span class="mvq" id="mvQuota"></span></div>
+  <details class="card howto" id="mvHow"><summary><span class="sumt">Comment rendre ton exercice<small>3 étapes, à lire la première fois</small></span></summary>
+    <ol class="howl">
+      <li><b>Mets ton fichier dans la zone de code.</b> Exactement ce que contiendrait <code id="mvFile"></code> : l’en-tête 42 tout en haut (bouton « En-tête 42 »), puis <code>#include &lt;unistd.h&gt;</code>, puis ta fonction. <b>Pas de main</b>, pas de test, pas d’autre commentaire.</li>
+      <li><b>Regarde les espaces.</b> Dans la zone de code, une tabulation apparaît comme une petite flèche grise, un espace comme un petit point. En début de ligne, la Norme veut des flèches, jamais des points. Les flèches et les points sont seulement affichés : ils ne font pas partie de ton code. « Réparer les espaces » convertit tout seul les espaces de début de ligne, et « Vérifier la Norme » repère les erreurs tout de suite, sans utiliser d’essai.</li>
+      <li><b>Lance la moulinette.</b> Comme à 42 : norminette officielle, fonctions interdites, compilation avec <code>-Wall -Wextra -Werror</code>, puis tests cachés. En général, le résultat arrive en moins d’une minute. Une seule erreur, et c’est 0 : lis l’explication, corrige, relance. À 100/100, l’exercice est validé.</li>
+    </ol>
+    <p class="small">Sur ton PC, tu peux aussi écrire directement ici : la touche Tab insère une vraie tabulation.</p>
+  </details>
+  <div class="mvgrid">
+    <div class="mvleft">
+      <div class="card">
+        <div class="mvbar"><span class="lab" style="margin:0">ton fichier</span><label class="mvws"><input type="checkbox" id="mvWs" checked> voir les espaces</label></div>
+        <p class="small" id="mvProto" style="margin:6px 0 10px"></p>
+        <div class="ed" id="mvEd"><div class="gut" id="mvGut" aria-hidden="true"></div><div class="edw"><pre class="edhl" id="mvHl" aria-hidden="true"></pre><textarea id="mvTa" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code du fichier à rendre" placeholder="Colle ou écris ici tout le contenu de ton fichier"></textarea></div></div>
+        <div class="mvwarn" id="mvWarn" hidden></div>
+        <div class="mvbtns"><button class="btn" id="mvHead">En-tête 42</button><button class="btn" id="mvFix">Réparer les espaces</button><button class="btn" id="mvCheck">Vérifier la Norme</button><button class="btn primary" id="mvRun">Lancer la moulinette</button></div>
+      </div>
+      <details class="card" data-k="mvex"><summary><span class="sumt">Exemple de fichier valide<small>un autre exercice, ft_putchar, pour voir la forme attendue</small></span></summary>
+        <div class="ed ro"><div class="edw"><pre class="edhl static" id="mvExCode"></pre></div></div>
+        <div class="row" style="margin-top:10px"><button class="btn" id="mvExCopy">Copier l’exemple</button></div></details>
+    </div>
+    <div class="mvright"><div class="card"><h3>résultat</h3><div id="mvRes"></div></div></div>
+  </div>
+</section>
+
 <section class="view" id="v-exercices">
   <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
   <h2 class="h2">exercices</h2>
@@ -498,7 +556,7 @@ textarea.mcode{min-height:180px;margin-top:8px}
       <li><b>Copie le squelette de départ</b> dans un fichier sur ton PC (avec le nom indiqué). Il contient ta fonction, vide, et un <code>main</code> qui l’appelle pour la tester.</li>
       <li><b>Avance par petits pas.</b> Écris quelques lignes, compile avec la commande donnée, lance, regarde le résultat, recommence. Une erreur ? Colle-la dans le décodeur d’erreurs.</li>
       <li><b>Bloqué depuis 30 minutes ?</b> Prends l’indice 1. Encore bloqué, l’indice 2, puis le 3. Ou montre ton code à Claude : il te guide sans te donner la réponse.</li>
-      <li><b>Ça marche ?</b> Supprime le <code>main</code> et les commentaires, colle ton fichier dans la <b>moulinette</b> sous l’énoncé et lance-la. Comme à 42, elle vérifie la Norme, compile et passe des tests cachés. À 100/100, l’exercice est validé tout seul.</li>
+      <li><b>Ça marche ?</b> Supprime le <code>main</code> et les commentaires, ouvre la <b>moulinette</b> sous l’énoncé, colle ton fichier et lance-la. Comme à 42, elle vérifie la Norme, compile et passe des tests cachés. À 100/100, l’exercice est validé tout seul.</li>
     </ol>
     <p class="small">À la Piscine, tu rends seulement la fonction : le <code>main</code> sert à tester, chez toi.</p>
   </details>
@@ -1005,6 +1063,7 @@ const ERRS=[
 ['eof','compilation',"expected declaration or statement at end of input|expected '}'","Accolade fermante manquante","Le fichier se termine alors qu’un bloc `{` n’a jamais été fermé. L’erreur est signalée à la fin du fichier, mais l’oubli est souvent bien plus haut.","Compte tes `{` et tes `}`. Une bonne indentation (une tabulation par niveau) rend l’oubli visible tout de suite.","error: expected '}'"],
 ['undeclared','compilation',"undeclared \\(first use|use of undeclared identifier","Nom inconnu","Tu utilises une variable (ou une constante) qui n’a jamais été déclarée, ou qui est déclarée dans une autre fonction, ou mal orthographiée.","Déclare la variable en haut de la fonction (`int\ti;`) et vérifie l’orthographe. Une variable n’existe que dans la fonction où elle est déclarée.","error: use of undeclared identifier 'i'"],
 ['returntype','compilation',"control reaches end of non-void function|does not return a value in all control paths","Fonction qui ne renvoie pas toujours une valeur","Ta fonction annonce un type de retour (`int`, `char *`…), mais il existe un chemin où elle se termine sans `return`. Souvent : un `return` dans un `if`, mais rien après.","Ajoute un `return (...)` à la fin de la fonction, qui couvre tous les cas restants.","error: non-void function does not return a value in all control paths"],
+['unicode','compilation',"not allowed in an identifier|stray '\\\\[0-9]{3}'|non-ASCII characters are not allowed","Caractère spécial dans le code","Ton code contient un caractère que le C ne comprend pas, souvent copié depuis une explication : une flèche → à la place d’une tabulation, des guillemets typographiques “ ” ou ’, un espace insécable.","Repère la ligne et la colonne indiquées, efface le caractère et retape-le au clavier (touche Tab, guillemet droit). Dans la moulinette, « Réparer les espaces » remplace les flèches.","error: character <U+2192> not allowed in an identifier"],
 ['sameout','compilation',"is the same as output file","Commande de compilation mal écrite","Tout ce qui suit `gcc` (ou `cc`) est pris comme un fichier à compiler. Si tu colles la commande pour lancer le programme sur la même ligne, gcc croit que l’exécutable est un fichier d’entrée, et il porte le même nom que le fichier de sortie donné avec `-o`.","Lance deux commandes séparées : d’abord la compilation, puis `./ft_print_alphabet.exe`. Ou relie-les avec `&&`, qui veut dire « puis, si ça a marché » : `gcc … -o prog.exe && ./prog.exe`.","gcc.exe: fatal error: input file 'ft_print_alphabet.exe' is the same as output file"],
 ['winmain',"édition de liens","undefined reference to `WinMain'|undefined reference to .WinMain","Pas de fonction main (Windows)","Sous Windows avec MinGW (MSYS2, Git Bash), c’est le message quand ton programme n’a pas de `main` : l’éditeur de liens cherche alors un autre point de départ, WinMain, et ne le trouve pas.","Ajoute un `main` de test qui appelle ta fonction (le squelette de l’exercice en contient un), ou compile ta fonction avec un fichier `main.c` à part.","undefined reference to `WinMain'"],
 ['nomain',"édition de liens","undefined reference to `main'|undefined reference to .main.|symbol.*_main","Pas de fonction main","Le compilateur a tout compilé, mais l’éditeur de liens (ld) ne trouve pas de `main`, le point de départ du programme. À la Piscine, tu rends souvent des fichiers sans main : c’est normal, mais pour tester il en faut un.","Écris un fichier de test à part, par exemple `main.c`, et compile les deux ensemble : `cc -Wall -Wextra -Werror ft_putchar.c main.c`.","undefined reference to `main'"],
@@ -1040,6 +1099,7 @@ const ERRS=[
 
 /* Norminette : codes les plus fréquents (source : 42School/norminette, norm_error.py, Norme 4.1) */
 const NORMFR={
+BAD_LEXEME:["Caractère inconnu dans le code","Le fichier contient un caractère que le C ne connaît pas, souvent copié par erreur : une flèche →, un point ·, des guillemets typographiques “ ” ou ’. Remplace-le par le bon caractère : une vraie tabulation, un espace, un guillemet droit."],
 INVALID_HEADER:["En-tête 42 manquant ou abîmé","Chaque fichier .c et .h doit commencer par l’en-tête 42. Sous vim : `:Stdheader` (ou F1) ; sous VS Code : extension « 42 Header ». Vérifie que ton login est configuré."],
 TOO_MANY_LINES:["Fonction de plus de 25 lignes","Le corps d’une fonction (entre ses accolades) ne doit pas dépasser 25 lignes. Découpe-la : sors une partie du travail dans une petite fonction à part."],
 LINE_TOO_LONG:["Ligne de plus de 80 colonnes","Une tabulation compte pour 4 colonnes. Coupe la ligne en deux (la suite indentée), ou simplifie avec une variable intermédiaire."],
@@ -1917,7 +1977,7 @@ async function moulPoll(ex){const p=MPEND[ex];if(!p)return;
     if(r.ok){const res=await r.json();delete MPEND[ex];lsSet('moulPend',MPEND);moulDone(ex,res);return}}catch(e){}
   if(!MOUL[ex]||MOUL[ex].st!=='wait')MOUL[ex]={st:'wait',id:p.id,t0:p.t0};
   setTimeout(()=>moulPoll(ex),4000)}
-function moulDone(ex,res){MOUL[ex]={st:'done',res};lsSet('mres-'+ex,res);
+function moulDone(ex,res){res.code=mCode(ex);MOUL[ex]={st:'done',res};lsSet('mres-'+ex,res);if(ex===MV_EX&&curView==='moulinette')mvPaint();
   const h=Array.isArray(S.moul[ex])?S.moul[ex]:[];h.push([todayS(),res.note||0]);S.moul[ex]=h.slice(-20);markAct();
   if(res.ok&&!S.checks[ex]){S.checks[ex]=true;toast(ex+' validé par la moulinette : 100/100 !')}
   else toast(res.ok?ex+' : 100/100, encore !':ex+' : 0/100. Lis les erreurs : tout est expliqué.');
@@ -1941,13 +2001,55 @@ function moulHTML(ex){const m=MOUL[ex]||(lsGet('mres-'+ex)?{st:'done',res:lsGet(
     row(c.ok&&T.length&&tok===T.length,'Tests cachés <span class="mute">'+(c.ok?tok+'/'+T.length:'non lancés')+'</span>',tBody)+
     (r.ok?'':'<p class="small">Comme à 42, une seule erreur suffit pour avoir 0. Corrige, puis relance.</p>')+
     (r.trace?'<details class="mtrace"><summary>Trace complète de la moulinette</summary><pre><code>'+esc(r.trace)+'</code></pre></details>':'')+'</div>'}
-function renderMoul(ex){const el=document.getElementById('mr-'+ex);if(el)el.innerHTML=moulHTML(ex);const b=document.querySelector('[data-mrun="'+ex+'"]');if(b){const busy=MOUL[ex]&&(MOUL[ex].st==='send'||MOUL[ex].st==='wait');b.disabled=!!busy;b.textContent=busy?'Correction…':'Lancer la moulinette'}}
-function moulBlock(x){return '<div class="moul"><p class="lab">moulinette</p><p class="small">Colle le contenu de <code>'+esc(x.file)+'</code> tel que tu le rendrais : en-tête 42, ta fonction, <b>sans main</b>. Comme à 42 : norminette, fonctions interdites, compilation avec <code>-Wall -Wextra -Werror</code> et tests cachés. Une seule erreur, et c’est 0.</p>'+
-  '<textarea class="code mcode" data-mcode="'+x.id+'" spellcheck="false" autocapitalize="off" aria-label="Code de '+esc(x.file)+'" placeholder="/* en-tête 42 */\n#include &lt;unistd.h&gt;\n\n'+esc(x.proto.replace(';',''))+'\n{\n\t…\n}">'+esc(mCode(x.id))+'</textarea>'+
-  '<div class="row mbtns"><button class="btn" data-mhead="'+x.id+'">Ajouter l’en-tête 42</button><button class="btn primary" data-mrun="'+x.id+'">Lancer la moulinette</button></div><div id="mr-'+x.id+'" aria-live="polite">'+moulHTML(x.id)+'</div></div>'}
+function renderMoul(ex){if(ex===MV_EX&&curView==='moulinette')renderMvRes();if(['send','done','err'].includes((MOUL[ex]||{}).st))renderExos();const el=null;if(el)el.innerHTML=moulHTML(ex);const b=document.querySelector('[data-mrun="'+ex+'"]');if(b){const busy=MOUL[ex]&&(MOUL[ex].st==='send'||MOUL[ex].st==='wait');b.disabled=!!busy;b.textContent=busy?'Correction…':'Lancer la moulinette'}}
+function moulBlock(x){const r=lsGet('mres-'+x.id),m=MOUL[x.id],busy=m&&(m.st==='send'||m.st==='wait');return '<div class="moul"><p class="lab">moulinette</p><p class="small">Quand ta fonction marche, fais-la corriger comme à 42 : norminette, fonctions interdites, compilation et tests cachés. La moulinette s’ouvre en grand, avec un éditeur qui montre les tabulations et une explication pas à pas.</p><div class="mopen"><a class="btn primary" href="#moulinette?ex='+x.id+'">'+(busy?'Correction en cours…':'Ouvrir la moulinette')+'</a>'+(r&&!r.erreur?'<span class="msum '+(r.ok?'ok':'ko')+'">'+(r.ok?'OK':'KO')+' · '+(r.note||0)+'/100</span>':'')+'</div><div id="mr-'+x.id+'" hidden></div></div>'}
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.mcode)lsSet('mcode-'+t.dataset.mcode,t.value)});
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Tab'&&t.dataset&&t.dataset.mcode){e.preventDefault();const a=t.selectionStart,b=t.selectionEnd;t.value=t.value.slice(0,a)+'\t'+t.value.slice(b);t.setSelectionRange(a+1,a+1);lsSet('mcode-'+t.dataset.mcode,t.value)}});
 setInterval(()=>{document.querySelectorAll('[data-mclock]').forEach(el=>{const m=MOUL[el.dataset.mclock];if(m&&m.t0){const s=Math.floor((Date.now()-m.t0)/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}})},1000);
+
+
+/* ---------- moulinette en grand (vue dédiée) ---------- */
+let MV_EX='ex1',mvLocal=null;
+const MV_EXAMPLE='/* ************************************************************************** */\n/*                                                                            */\n/*                                                        :::      ::::::::   */\n/*   ft_putchar.c                                       :+:      :+:    :+:   */\n/*                                                    +:+ +:+         +:+     */\n/*   By: DiriX <DiriX@student.42lyon.fr>            +#+  +:+       +#+        */\n/*                                                +#+#+#+#+#+   +#+           */\n/*   Created: 2026/12/05 22:00:00 by DiriX             #+#    #+#             */\n/*   Updated: 2026/12/05 22:00:00 by DiriX            ###   ########.fr       */\n/*                                                                            */\n/* ************************************************************************** */\n\n#include <unistd.h>\n\nvoid\tft_putchar(char c)\n{\n\tchar\tcopie;\n\n\tcopie = c;\n\tif (copie != \'\\0\')\n\t{\n\t\twrite(1, &copie, 1);\n\t}\n}\n';
+function hlCode(src,marks){const L=String(src).split('\n');return L.map((l,i)=>{const tr=/[ \t]+$/.exec(l),cut=tr?tr.index:l.length;if(/^\/\*.*\*\/$/.test(l))return esc(l);let h='';
+    for(let k=0;k<l.length;k++){const c=l[k],t=k>=cut;if(c==='\t')h+='<span class="wt'+(t?' trl':'')+'">\t</span>';else if(c===' ')h+='<span class="ws'+(t?' trl':'')+'"> </span>';else if(c==='→'||c==='·'||c==='’'||c==='“'||c==='”')h+='<span class="bad">'+esc(c)+'</span>';else h+=esc(c)}
+    return h}).join('\n')+'\n'}
+function mvGutter(n,marks){let h='';for(let i=1;i<=n;i++){const m=marks&&marks.get(i);h+='<span'+(m?' class="err" title="'+esc(m.join(', '))+'"':'')+'>'+i+'</span>'}return h}
+function mvMarks(){const m=new Map(),add=(l,c)=>{if(!m.has(l))m.set(l,[]);if(!m.get(l).includes(c))m.get(l).push(c)};
+  if(mvLocal)for(const e of mvLocal)add(e.l,e.code);
+  const r=lsGet('mres-'+MV_EX);if(r&&r.norme&&r.norme.erreurs&&r.code===mCode(MV_EX))for(const e of r.norme.erreurs)add(e.ligne,e.code);
+  return m}
+function mvPaint(){const ta=$('#mvTa');if(!ta)return;const v=ta.value,marks=mvMarks();$('#mvHl').innerHTML=hlCode(v);$('#mvGut').innerHTML=mvGutter(v.split('\n').length,marks);mvSync();
+  const w=[];if(/[→·]/.test(v))w.push('Ton code contient « → » ou « · ». Dans les explications, ces symboles montrent une tabulation ou un espace : ce ne sont pas de vrais caractères. Touche « Réparer les espaces » pour les remplacer.');
+  if(/[’“”]/.test(v))w.push('Ton code contient des guillemets typographiques (’ “ ”). En C, il faut les guillemets droits \' et ".');
+  if(/\bmain\s*\(/.test(v))w.push('Ton code contient un main : enlève-le avant de rendre. La moulinette ajoute son propre main de test.');
+  const lead=v.split('\n').filter(l=>/^ +\S/.test(l)).length;if(lead)w.push(lead+' ligne'+(lead>1?'s commencent':' commence')+' par des espaces au lieu de tabulations (les petits points en début de ligne). « Réparer les espaces » les convertit.');
+  const wb=$('#mvWarn');wb.hidden=!w.length;wb.innerHTML=w.map(x=>'<p>'+esc(x)+'</p>').join('')}
+function mvSync(){const ta=$('#mvTa');$('#mvHl').scrollTop=ta.scrollTop;$('#mvHl').scrollLeft=ta.scrollLeft;$('#mvGut').scrollTop=ta.scrollTop}
+function mvFix(v){return v.replace(/\r\n?/g,'\n').replace(/→ */g,'\t').replace(/·/g,' ').replace(/[’]/g,"'").replace(/[“”]/g,'"').split('\n').map(l=>{const m=/^( +)/.exec(l);if(m&&!/^ \*/.test(l))l='\t'.repeat(Math.ceil(m[1].length/4))+l.slice(m[1].length);return l.replace(/[ \t]+$/,'')}).join('\n').replace(/\n+$/,'')+'\n'}
+function renderMv(){const x=EXOS.find(e=>e.id===MV_EX)||EXOS[0];MV_EX=x.id;
+  $('#mvTitle').textContent='moulinette · '+x.id;$('#mvSub').innerHTML='<code>'+esc(x.file)+'</code> · '+esc(x.f);$('#mvFile').textContent=x.file;
+  $('#mvQuota').textContent=moulDay()+'/'+MOUL_MAX+' aujourd’hui';
+  $('#mvProto').innerHTML='Prototype attendu : <code>'+esc(x.proto)+'</code> · fonctions autorisées : '+esc(x.auth);
+  const ta=$('#mvTa');if(document.activeElement!==ta)ta.value=mCode(x.id);
+  const how=$('#mvHow');if(!how.dataset.set){how.dataset.set='1';how.open=!lsGet('mvSeen')}
+  $('#mvExCode').innerHTML=hlCode(MV_EXAMPLE);
+  mvPaint();renderMvRes()}
+function renderMvRes(){const el=$('#mvRes');if(!el)return;const h=moulHTML(MV_EX);
+  el.innerHTML=(mvLocal?'<div class="mvpre"><p class="lab">vérification rapide</p>'+(mvLocal.length?'<p class="small">'+mvLocal.length+' erreur'+(mvLocal.length>1?'s':'')+' repérée'+(mvLocal.length>1?'s':'')+' (numéros en rouge dans la marge). C’est une estimation : la moulinette utilise la vraie norminette.</p>'+groupNorm(mvLocal).map(g=>{const k=NORMFR[g[0].code]||[g[0].code,''];return '<p class="small"><code>'+esc(g[0].code)+'</code> ligne'+(g.length>1?'s ':' ')+g.map(e=>e.l).slice(0,8).join(', ')+' · '+esc(k[0])+'<br><span class="mute">'+inline(k[1])+'</span></p>'}).join(''):'<p class="small">Aucune erreur repérée : tu peux lancer la moulinette.</p>')+'</div>':'')+
+    (h||(!mvLocal?'<p class="mute small" style="margin:0">Le résultat de la moulinette s’affichera ici : la note, puis chaque erreur expliquée.</p>':''));
+  const b=$('#mvRun'),busy=MOUL[MV_EX]&&(MOUL[MV_EX].st==='send'||MOUL[MV_EX].st==='wait');b.disabled=!!busy;b.textContent=busy?'Correction en cours…':'Lancer la moulinette';$('#mvQuota').textContent=moulDay()+'/'+MOUL_MAX+' aujourd’hui'}
+function mvSetup(){const ta=$('#mvTa');
+  ta.addEventListener('input',()=>{lsSet('mcode-'+MV_EX,ta.value);mvLocal=null;mvPaint();renderMvRes()});
+  ta.addEventListener('scroll',mvSync);
+  ta.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=ta.selectionStart,b=ta.selectionEnd;ta.value=ta.value.slice(0,a)+'\t'+ta.value.slice(b);ta.setSelectionRange(a+1,a+1);ta.dispatchEvent(new Event('input'))}});
+  $('#mvWs').addEventListener('change',e=>{$('#mvEd').classList.toggle('nows',!e.target.checked)});
+  $('#mvHead').addEventListener('click',()=>{const x=EXOS.find(e=>e.id===MV_EX);ta.value=header42(x.file,ta.value);ta.dispatchEvent(new Event('input'));toast('En-tête 42 ajouté avec ton login ('+(S.settings.login||'DiriX')+').')});
+  $('#mvFix').addEventListener('click',()=>{const before=ta.value;ta.value=mvFix(ta.value);ta.dispatchEvent(new Event('input'));toast(before===ta.value?'Rien à réparer dans les espaces.':'Espaces de début de ligne convertis en tabulations, espaces de fin de ligne supprimés.')});
+  $('#mvCheck').addEventListener('click',()=>{mvLocal=normCheck(ta.value.endsWith('\n')?ta.value:ta.value+'\n');mvPaint();renderMvRes();if(innerWidth<1000)$('#mvRes').scrollIntoView({behavior:'smooth',block:'start'})});
+  $('#mvRun').addEventListener('click',()=>{mvLocal=null;moulRun(MV_EX);setTimeout(()=>{if(innerWidth<1000)$('#mvRes').scrollIntoView({behavior:'smooth',block:'start'})},200)});
+  $('#mvExCopy').addEventListener('click',()=>copy(MV_EXAMPLE,'Exemple copié, avec de vraies tabulations.'));
+  $('#mvHow').addEventListener('toggle',e=>{if(!e.target.open)lsSet('mvSeen',1)})}
 
 /* ---------- actions ---------- */
 let toastT=null,undoFn=null;
@@ -2087,17 +2189,19 @@ $('#tStop').addEventListener('click',()=>{const ms=elapsed();if(ms<60000){T={run
 setInterval(tick,1000);
 
 /* ---------- navigation ---------- */
-const VIEWS=['accueil','parcours','notions','projets','apprendre','defi','exercices','reviser','terminal','lire','examen','erreurs','norme','guides','memo','glossaire','veille','liens','journal','profil'];
-const GROUP={accueil:'accueil',parcours:'parcours',notions:'parcours',projets:'parcours',apprendre:'apprendre',defi:'apprendre',exercices:'apprendre',reviser:'apprendre',terminal:'apprendre',lire:'apprendre',examen:'apprendre',erreurs:'apprendre',norme:'apprendre',guides:'apprendre',memo:'apprendre',glossaire:'apprendre',veille:'apprendre',liens:'apprendre',journal:'journal',profil:'profil'};
+const VIEWS=['accueil','parcours','notions','projets','apprendre','defi','moulinette','exercices','reviser','terminal','lire','examen','erreurs','norme','guides','memo','glossaire','veille','liens','journal','profil'];
+const GROUP={accueil:'accueil',parcours:'parcours',notions:'parcours',projets:'parcours',apprendre:'apprendre',defi:'apprendre',moulinette:'apprendre',exercices:'apprendre',reviser:'apprendre',terminal:'apprendre',lire:'apprendre',examen:'apprendre',erreurs:'apprendre',norme:'apprendre',guides:'apprendre',memo:'apprendre',glossaire:'apprendre',veille:'apprendre',liens:'apprendre',journal:'journal',profil:'profil'};
 const SUBS={parcours:[['parcours','Phases'],['notions','Notions'],['projets','Projets']],apprendre:[['apprendre','☰ Tout'],['defi','⚡ Défi 42'],['exercices','Exercices'],['reviser','Réviser'],['terminal','Terminal'],['lire','Lire du code'],['examen','Examen'],['erreurs','Erreurs'],['norme','Norme'],['guides','Guides'],['memo','Aide-mémoire'],['glossaire','Glossaire'],['veille','Veille'],['liens','Liens']]};
 function paintSubs(){const unr=A.some(x=>!lus[x.id]);document.querySelectorAll('nav.sub').forEach(n=>{n.innerHTML=SUBS[n.dataset.g].map(x=>'<a href="#'+x[0]+'"'+(x[0]===curView?' aria-current="page"':'')+'>'+x[1]+(x[0]==='veille'&&unr&&curView!=='veille'?'<span class="u"></span>':'')+(x[0]==='reviser'&&srsDue().length?'<span class="u"></span>':'')+'</a>').join('');const c=n.querySelector('[aria-current=page]');if(c&&n.closest('.view.on'))n.scrollLeft=Math.max(0,c.offsetLeft-n.clientWidth/2+c.clientWidth/2)})}
-function route(){const hq=location.hash.slice(1).split('?'),h=hq[0];if(hq[1]){const m=hq[1].match(/(?:^|&)t=(\d+)/);if(m)defiUrlT=+m[1]}const v=VIEWS.indexOf(h)>-1?h:'accueil';const was=curView;curView=v;
+function route(){const hq=location.hash.slice(1).split('?'),h=hq[0];if(hq[1]){const m=hq[1].match(/(?:^|&)t=(\d+)/);if(m)defiUrlT=+m[1];const e=hq[1].match(/(?:^|&)ex=(ex\d+)/);if(e)MV_EX=e[1]}const v=VIEWS.indexOf(h)>-1?h:'accueil';const was=curView;curView=v;
   for(const x of VIEWS)$('#v-'+x).classList.toggle('on',x===v);
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===GROUP[v]?'page':'false'));
   paintSubs();
   if(v==='reviser'&&!Q.length)srsStart();
   if(v==='apprendre')renderHub();
   if(v==='defi'){renderDefi();loadDefiSent()}
+  document.body.classList.toggle('wide',v==='moulinette');
+  if(v==='moulinette')renderMv();
   if(v==='accueil'&&window.__l42ready){renderToday();renderMiniCal()}
   if(v==='terminal'){renderTerm();setTimeout(()=>{const t=$('#term');t.scrollTop=t.scrollHeight},0)}
   if(v==='lire'&&!qCur)renderQuiz();
@@ -2111,7 +2215,7 @@ addEventListener('hashchange',route);
 
 /* ---------- démarrage ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='refresh'){loadActus();if(on())sync('wake')}})}
-window.__l42ready=true;setTimeout(()=>{for(const ex in MPEND){MOUL[ex]={st:'wait',id:MPEND[ex].id,t0:MPEND[ex].t0};moulPoll(ex)}},1500);$('#login42').addEventListener('change',e=>{S.settings.login=e.target.value.replace(/[^a-z0-9_-]/gi,'').slice(0,12);e.target.value=S.settings.login;touchState()});loadDefiSent();resetForm();renderRes();renderGuides();renderMemo();renderErrAll();renderGloss();render();
+window.__l42ready=true;mvSetup();setTimeout(()=>{for(const ex in MPEND){MOUL[ex]={st:'wait',id:MPEND[ex].id,t0:MPEND[ex].t0};moulPoll(ex)}},1500);$('#login42').addEventListener('change',e=>{S.settings.login=e.target.value.replace(/[^a-z0-9_-]/gi,'').slice(0,12);e.target.value=S.settings.login;touchState()});loadDefiSent();resetForm();renderRes();renderGuides();renderMemo();renderErrAll();renderGloss();render();
 if(!lsGet('tour'))setTimeout(()=>{if(location.hash===''||location.hash==='#accueil')tourShow(0)},600);
 setTimeout(maintainGel,900);
 $('#celeOk').addEventListener('click',()=>{$('#cele').hidden=true});$('#cele').addEventListener('click',e=>{if(e.target.id==='cele')$('#cele').hidden=true});
