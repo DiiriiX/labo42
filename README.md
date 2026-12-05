@@ -20,3 +20,7 @@ Installée depuis https://diiriix.github.io/labo42/ (Safari : Partager → Sur l
 - `verif.yml` vérifie toutes les 2 heures que `SYNC_TOKEN` fonctionne et l'écrit dans `push/etat.json`.
 
 Rien de personnel n'est écrit dans ce dépôt public ni dans les journaux des workflows : les messages personnalisés partent directement vers le téléphone.
+
+## Moulinette
+
+Sous chaque exercice, l’appli envoie le code collé dans le dépôt privé `labo42-sync` (`moulinette/inbox`). Un workflow de ce dépôt le corrige comme à 42 : norminette officielle, fonctions interdites, compilation `-Wall -Wextra -Werror` avec un main de test caché, puis tests comparés aux sorties attendues. Le résultat (`moulinette/results`) s’affiche sous l’exercice ; à 100/100, l’exercice est coché.

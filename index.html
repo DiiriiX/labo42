@@ -455,6 +455,38 @@ details.card[open]>summary::after{content:"−"}
 ol.howl{margin:10px 0 4px;padding-left:22px}ol.howl li{margin-bottom:10px;font-size:15.5px}
 .start{margin-top:16px;padding-top:4px;border-top:1px dashed var(--line)}
 </style>
+<style>
+.moul{margin-top:18px;padding-top:6px;border-top:1px dashed var(--line)}
+.moul .lab,.mres2 .lab{display:block;font:700 12.5px var(--mono);color:var(--acc);margin:12px 0 2px}
+textarea.mcode{min-height:180px;margin-top:8px}
+.mbtns{flex-wrap:wrap;margin-top:10px}
+.mbox{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:8px;font-size:15px}
+.mbox.err{background:var(--rd);border:1px solid color-mix(in srgb,var(--r) 40%,transparent)}
+.mbox.err b{font-family:var(--mono);color:var(--r)}
+.mbox.run{background:var(--soft);border:1px solid var(--line)}
+.mbox.run b{display:block;font:700 14px var(--mono)}.mbox.run span{font-size:14px;color:var(--mute)}
+.mspin{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--acc);animation:msp 0.9s linear infinite}
+@keyframes msp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mspin{animation:none}}
+.mres2{margin-top:12px;padding:14px;border-radius:10px;background:#070a08;border:1px solid var(--line)}
+.mres2.ok{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}.mres2.ko{border-color:color-mix(in srgb,var(--r) 55%,var(--line))}
+.mhead{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.mhead b{font:800 30px var(--mono)}.mres2.ok .mhead b{color:var(--acc)}.mres2.ko .mhead b{color:var(--r)}
+.mhead span{font:700 18px var(--mono)}.mhead em{margin-left:auto;font:700 16px var(--mono);font-style:normal;color:var(--mute)}
+.mrow2{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.mrow2 b{font:700 14px var(--mono)}.mrow2 b .mute{font-weight:400}
+.mic{font:700 15px var(--mono)}.mrow2.ok .mic{color:var(--acc)}.mrow2.ko .mic{color:var(--r)}
+.mrow2 p{margin:6px 0 0}
+.mpre{font-size:12px;max-height:220px}
+.mtest{margin-top:8px}.kot{color:var(--r)}
+.mdiff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.mdiff span{font:600 11.5px var(--mono);color:var(--mute)}
+.mdiff pre{margin:2px 0 0;padding:8px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mdiff .nl{color:var(--y)}
+.mtrace{margin-top:10px}.mtrace summary{cursor:pointer;font:600 13px var(--mono);color:var(--mute);min-height:40px;display:flex;align-items:center}
+.mtrace pre{font-size:11.5px;max-height:360px}
+#login42{margin-bottom:6px}
+</style>
 <section class="view" id="v-exercices">
   <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
   <h2 class="h2">exercices</h2>
@@ -466,7 +498,7 @@ ol.howl{margin:10px 0 4px;padding-left:22px}ol.howl li{margin-bottom:10px;font-s
       <li><b>Copie le squelette de départ</b> dans un fichier sur ton PC (avec le nom indiqué). Il contient ta fonction, vide, et un <code>main</code> qui l’appelle pour la tester.</li>
       <li><b>Avance par petits pas.</b> Écris quelques lignes, compile avec la commande donnée, lance, regarde le résultat, recommence. Une erreur ? Colle-la dans le décodeur d’erreurs.</li>
       <li><b>Bloqué depuis 30 minutes ?</b> Prends l’indice 1. Encore bloqué, l’indice 2, puis le 3. Ou montre ton code à Claude : il te guide sans te donner la réponse.</li>
-      <li><b>Ça marche ?</b> Teste les cas limites, supprime le <code>main</code> et les commentaires, passe <code>norminette</code>, puis touche « Marquer comme réussi ».</li>
+      <li><b>Ça marche ?</b> Supprime le <code>main</code> et les commentaires, colle ton fichier dans la <b>moulinette</b> sous l’énoncé et lance-la. Comme à 42, elle vérifie la Norme, compile et passe des tests cachés. À 100/100, l’exercice est validé tout seul.</li>
     </ol>
     <p class="small">À la Piscine, tu rends seulement la fonction : le <code>main</code> sert à tester, chez toi.</p>
   </details>
@@ -713,6 +745,9 @@ pre.nl{margin:8px 0}
       <h3>widget</h3>
       <p class="small">Un widget pour ton écran d’accueil d’iPhone : série, heures de la semaine, fiches à revoir, exercice en cours. Il passe par l’appli gratuite Scriptable. Le guide « Installer le widget » (Apprendre › Guides) détaille chaque étape.</p>
       <div class="row" style="flex-wrap:wrap"><button class="btn" id="wScript">Copier le script</button><button class="btn" id="wCode">Copier mon code</button></div>
+      <h3>en-tête 42</h3>
+      <p class="small">Le login écrit dans l’en-tête que la moulinette ajoute à tes fichiers.</p>
+      <input id="login42" maxlength="12" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="eliott" aria-label="Login pour l’en-tête 42">
       <h3>objectif hebdomadaire</h3>
       <div class="row"><input type="number" id="goal" min="1" max="60" inputmode="numeric"><span>heures par semaine</span></div>
       <h3>rythme</h3>
@@ -1151,8 +1186,8 @@ const STARTS={"ex1": {"q": ["Quelle fonction autorisée affiche quelque chose ? 
 
 
 /* ---------- état local ---------- */
-const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours',notif:{}},act:{},defi:{},gel:{n:1,used:[],last:''},srs:{},hints:{},quiz:{},term:{},exams:[],old:[],updated:''});
-function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours',notif:obj(s.notif)},act:obj(o.act),defi:obj(o.defi),gel:(()=>{const g=o.gel&&typeof o.gel==='object'?o.gel:{n:1,used:[],last:''};return {n:Math.max(0,Math.min(2,Number(g.n)||0)),used:Array.isArray(g.used)?g.used.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],last:String(g.last||'')}})(),srs:obj(o.srs),hints:obj(o.hints),quiz:obj(o.quiz),term:obj(o.term),exams:Array.isArray(o.exams)?o.exams.filter(x=>x&&typeof x==='object'):[],old:Array.isArray(o.old)?o.old.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],updated:String(o.updated||'')}}
+const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours',notif:{},login:''},moul:{},act:{},defi:{},gel:{n:1,used:[],last:''},srs:{},hints:{},quiz:{},term:{},exams:[],old:[],updated:''});
+function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours',notif:obj(s.notif),login:String(s.login||'').slice(0,12)},moul:obj(o.moul),act:obj(o.act),defi:obj(o.defi),gel:(()=>{const g=o.gel&&typeof o.gel==='object'?o.gel:{n:1,used:[],last:''};return {n:Math.max(0,Math.min(2,Number(g.n)||0)),used:Array.isArray(g.used)?g.used.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],last:String(g.last||'')}})(),srs:obj(o.srs),hints:obj(o.hints),quiz:obj(o.quiz),term:obj(o.term),exams:Array.isArray(o.exams)?o.exams.filter(x=>x&&typeof x==='object'):[],old:Array.isArray(o.old)?o.old.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],updated:String(o.updated||'')}}
 function normJ(o){o=obj(o);const r={};for(const k in o){if(!/^\d{4}-\d{2}$/.test(k))continue;const m=obj(o[k]);r[k]={entries:Array.isArray(m.entries)?m.entries.filter(e=>e&&typeof e==='object'&&e.id&&e.d):[],u:String(m.u||'')}}return r}
 const LS='labo42.parcours.';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch(e){return null}};
@@ -1305,12 +1340,13 @@ const openEx=new Set(),closedK=new Set();let pendingEx=null;
 function goEx(id){openEx.add(id);pendingEx=id;renderExos();if(location.hash==='#exercices')route();else location.hash='exercices'}
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.k)return;const k=d.dataset.k;if(d.open){openEx.add(k);closedK.delete(k)}else{openEx.delete(k);closedK.add(k)}},true);
 const pre=t=>'<pre><code>'+esc(t)+'</code></pre>';
-function renderExos(){const hw=$('#exHow');if(hw&&!hw.dataset.set){hw.dataset.set='1';hw.open=!EXOS.some(x=>S.checks[x.id])}
+function renderExos(){if(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.mcode)return;
+const hw=$('#exHow');if(hw&&!hw.dataset.set){hw.dataset.set='1';hw.open=!EXOS.some(x=>S.checks[x.id])}
 $('#exos').innerHTML=EXOS.map(x=>{const ok=!!S.checks[x.id],n=Number(S.hints[x.id])||0;
   return '<details class="card exo'+(ok?' ok':'')+'" id="x-'+x.id+'" data-k="'+x.id+'"'+(openEx.has(x.id)?' open':'')+'><summary><span class="st2">'+(ok?'[x]':'[ ]')+'</span><span class="sumt">'+x.id+' · '+esc(x.f)+'<small>'+esc(x.file)+(n?' · '+n+' indice'+(n>1?'s':'')+' utilisé'+(n>1?'s':''):'')+'</small></span></summary>'+
   '<dl><dt>Objectif</dt><dd>'+inline(x.but)+'</dd><dt>Prototype</dt><dd>'+pre(x.proto)+'</dd><dt>Fichier à rendre</dt><dd><code>'+esc(x.file)+'</code></dd><dt>Fonctions autorisées</dt><dd>'+esc(x.auth)+'</dd><dt>Exemple</dt><dd>'+pre(x.ex)+'</dd><dt>Cas limites à tester</dt><dd>'+inline(x.lim)+'</dd><dt>Pièges fréquents</dt><dd>'+inline(x.pieges)+'</dd></dl>'+(STARTS[x.id]?'<div class="start"><p class="lab">pour démarrer : réponds à ces questions</p><ol class="howl">'+STARTS[x.id].q.map(q=>'<li>'+inline(q)+'</li>').join('')+'</ol><p class="lab">squelette de départ · à copier dans <code>'+esc(x.file)+'</code></p><div class="codebox">'+pre(STARTS[x.id].code)+'<button class="cp" data-cpx="'+x.id+'">Copier</button></div>'+(STARTS[x.id].void?'<p class="small">Les lignes <code>(void)</code> évitent une erreur de compilation tant que ta fonction n’utilise pas ses paramètres : enlève-les dès que tu t’en sers.</p>':'')+'<p class="lab">compiler et lancer</p><div class="codebox">'+pre(STARTS[x.id].run)+'<button class="cp" data-cpr="'+x.id+'">Copier</button></div></div>':'')+
   '<div class="hints">'+x.ind.slice(0,n).map((h,i)=>'<div class="hint"><b>indice '+(i+1)+'/3</b>'+inline(h)+'</div>').join('')+(n<3?'<button class="btn full" data-hint="'+x.id+'">'+(n?'Indice suivant ('+(n+1)+'/3)':'Prendre un indice (1/3)')+'</button>':'')+'</div>'+
-  '<button class="btn '+(ok?'':'primary ')+'full" data-ck="'+x.id+'">'+(ok?'Réussi · annuler':'Marquer comme réussi')+'</button></details>'}).join('')}
+  moulBlock(x)+'<button class="btn '+(ok?'':'primary ')+'full" data-ck="'+x.id+'">'+(ok?'Réussi · annuler':'Marquer comme réussi')+'</button></details>'}).join('')}
 
 /* ---------- fiches de révision ---------- */
 const todayS=()=>ymd(new Date());
@@ -1849,6 +1885,70 @@ function renderMiniCal(){const box=$('#mHeat');if(!box)return;const w=$('#mCal')
 $('#mCal').addEventListener('click',e=>{const i=e.target.closest('i[title]');location.hash='profil';if(i)setTimeout(()=>showDay(i.title),150)});
 let mcW=0;addEventListener('resize',()=>{const w=$('#mCal').clientWidth;if(w&&w!==mcW){mcW=w;renderMiniCal()}});
 
+
+/* ---------- moulinette (correction automatique, comme à 42) ---------- */
+const MOUL_MAX=30;
+const MOUL={};
+let MPEND=lsGet('moulPend')||{};
+const mCode=ex=>lsGet('mcode-'+ex)||'';
+async function ghApi(path,opt){const r=await fetch('https://api.github.com/repos/'+cfg.repo+'/contents/'+path,Object.assign({cache:'no-store'},opt||{},{headers:Object.assign({Authorization:'Bearer '+cfg.token,'X-GitHub-Api-Version':'2022-11-28'},(opt&&opt.headers)||{})}));return r}
+function header42(file,code){const login=(S.settings.login||'eliott').replace(/[^a-z0-9_-]/gi,'').slice(0,12)||'eliott',mail=login+'@student.42lyon.fr';
+  const d=new Date(),p=n=>String(n).padStart(2,'0'),dt=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  const L=(txt,col,art)=>{let s='/*   '+txt;if(s.length>col-1)s=s.slice(0,col-1);return s.padEnd(col,' ')+art},E='/*'+' '.repeat(76)+'*/',B='/* '+'*'.repeat(74)+' */';
+  const h=[B,E,L('',58,':::      ::::::::   */'),L(file,56,':+:      :+:    :+:   */'),L('',54,'+:+ +:+         +:+     */'),L('By: '+login+' <'+mail+'>',52,'+#+  +:+       +#+        */'),L('',50,'+#+#+#+#+#+   +#+           */'),L('Created: '+dt+' by '+login,55,'#+#    #+#             */'),L('Updated: '+dt+' by '+login,54,'###   ########.fr       */'),E,B].join('\n');
+  const lines=code.replace(/\r\n?/g,'\n').split('\n');let rest=code;
+  if(/^\/\* \*{10,}/.test(lines[0]||'')&&lines.length>=11&&/^\/\* \*{10,}/.test(lines[10]||''))rest=lines.slice(11).join('\n').replace(/^\n+/,'');
+  return h+'\n\n'+rest.replace(/^\n+/,'')}
+function moulDay(){const d=lsGet('moulDay')||{};return d.d===todayS()?d.n:0}
+async function moulRun(ex){const x=EXOS.find(e=>e.id===ex),code=mCode(ex);
+  if(!cfg.token||!cfg.repo){MOUL[ex]={st:'err',msg:'La moulinette passe par ta synchronisation : active-la d’abord dans les Réglages (bouton en haut à droite).'};renderMoul(ex);return}
+  if(!code.trim()){MOUL[ex]={st:'err',msg:'Colle d’abord le contenu de ton fichier '+x.file+'.'};renderMoul(ex);return}
+  if(moulDay()>=MOUL_MAX){MOUL[ex]={st:'err',msg:'Tu as lancé la moulinette '+MOUL_MAX+' fois aujourd’hui. Relis ton code avec les erreurs déjà affichées, et réessaie demain.'};renderMoul(ex);return}
+  const id=ex+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  MOUL[ex]={st:'send',t0:Date.now()};renderMoul(ex);
+  try{const body={message:'Rendu '+ex+' ('+x.file+')',content:enc(JSON.stringify({id,exo:ex,code,t:Date.now(),dev:cfg.dev||''}))};
+    const r=await ghApi('moulinette/inbox/'+id+'.json',{method:'PUT',body:JSON.stringify(body),headers:{'Content-Type':'application/json'}});
+    if(!r.ok)throw new Error(r.status===401||r.status===403?'Ton jeton de synchronisation est refusé : vérifie-le dans les Réglages.':'GitHub a répondu '+r.status+'.');
+    lsSet('moulDay',{d:todayS(),n:moulDay()+1});MPEND[ex]={id,t0:Date.now()};lsSet('moulPend',MPEND);MOUL[ex]={st:'wait',id,t0:Date.now()};renderMoul(ex);moulPoll(ex)}
+  catch(e){MOUL[ex]={st:'err',msg:'Envoi impossible : '+(e.message||e)};renderMoul(ex)}}
+async function moulPoll(ex){const p=MPEND[ex];if(!p)return;
+  if(Date.now()-p.t0>6*60000){delete MPEND[ex];lsSet('moulPend',MPEND);MOUL[ex]={st:'err',msg:'La moulinette n’a pas répondu en 6 minutes. GitHub est peut-être lent : relance-la dans un moment.'};renderMoul(ex);return}
+  try{const r=await ghApi('moulinette/results/'+p.id+'.json',{headers:{Accept:'application/vnd.github.raw+json'}});
+    if(r.ok){const res=await r.json();delete MPEND[ex];lsSet('moulPend',MPEND);moulDone(ex,res);return}}catch(e){}
+  if(!MOUL[ex]||MOUL[ex].st!=='wait')MOUL[ex]={st:'wait',id:p.id,t0:p.t0};
+  setTimeout(()=>moulPoll(ex),4000)}
+function moulDone(ex,res){MOUL[ex]={st:'done',res};lsSet('mres-'+ex,res);
+  const h=Array.isArray(S.moul[ex])?S.moul[ex]:[];h.push([todayS(),res.note||0]);S.moul[ex]=h.slice(-20);markAct();
+  if(res.ok&&!S.checks[ex]){S.checks[ex]=true;toast(ex+' validé par la moulinette : 100/100 !')}
+  else toast(res.ok?ex+' : 100/100, encore !':ex+' : 0/100. Lis les erreurs : tout est expliqué.');
+  touchState();renderMoul(ex)}
+const vis=s=>esc(String(s)).replace(/\n/g,'<span class="nl">$</span>\n')||'<span class="mute">(rien)</span>';
+function moulHTML(ex){const m=MOUL[ex]||(lsGet('mres-'+ex)?{st:'done',res:lsGet('mres-'+ex),old:true}:{st:'idle'});
+  if(m.st==='idle')return '';
+  if(m.st==='err')return '<div class="mbox err"><b>[•︵•]</b> '+esc(m.msg)+'</div>';
+  if(m.st==='send'||m.st==='wait'){const s=Math.floor((Date.now()-(m.t0||Date.now()))/1000);return '<div class="mbox run"><div class="mspin" aria-hidden="true"></div><div><b>'+(m.st==='send'?'Envoi du rendu…':'Correction en cours · <span data-mclock="'+ex+'">'+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</span>')+'</b><span>Norminette, compilation, puis tests cachés. En général moins d’une minute. Tu peux quitter cette page : le résultat t’attendra.</span></div></div>'}
+  const r=m.res||{};if(r.erreur)return '<div class="mbox err"><b>[•︵•]</b> '+esc(r.erreur)+'</div>';
+  const n=r.norme||{},f=r.fonctions||{},c=r.compilation||{},T=r.tests||[],tok=T.filter(t=>t.ok).length;
+  const row=(ok,title,body)=>'<div class="mrow2 '+(ok?'ok':'ko')+'"><span class="mic">'+(ok?'✓':'✗')+'</span><div><b>'+title+'</b>'+(body||'')+'</div></div>';
+  let normBody='';if(!n.ok){const G=new Map();for(const e of (n.erreurs||[])){if(!G.has(e.code))G.set(e.code,[]);G.get(e.code).push(e)}normBody=((n.erreurs||[]).length?'<p class="small">'+n.erreurs.length+' erreur'+(n.erreurs.length>1?'s':'')+', '+G.size+' règle'+(G.size>1?'s':'')+' à corriger :</p>':'')+[...G.entries()].map(([code,L])=>{const k=NORMFR[code];return '<p class="small"><code>'+esc(code)+'</code> '+(L.length>1?'lignes '+L.slice(0,6).map(e=>e.ligne).join(', ')+(L.length>6?'…':''):'ligne '+L[0].ligne)+' · '+esc(k?k[0]:L[0].msg)+(k?'<br><span class="mute">'+inline(k[1])+'</span>':'')+'</p>'}).join('')+(!(n.erreurs||[]).length&&n.sortie?'<pre><code>'+esc(n.sortie)+'</code></pre>':'')}
+  let fBody='';if(!f.ok)fBody=(f.main?'<p class="small">Ton fichier contient un <code>main</code>. À la Piscine, on rend seulement la fonction : la moulinette ajoute son propre main de test.</p>':'')+((f.interdites||[]).length?'<p class="small">Fonction'+(f.interdites.length>1?'s':'')+' interdite'+(f.interdites.length>1?'s':'')+' : <code>'+f.interdites.map(esc).join('</code>, <code>')+'</code>. Autorisées ici : '+esc(EXOS.find(e=>e.id===ex).auth)+'.</p>':'');
+  let cBody='';if(!c.ok&&c.sortie){const d=decode(c.sortie).find(z=>z.k==='err');cBody='<pre class="mpre"><code>'+esc(c.sortie.split('\n').slice(0,12).join('\n'))+'</code></pre>'+(d?'<p class="small"><b>'+esc(d.e[3])+'.</b> '+inline(d.e[5])+'</p>':'')}
+  let tBody='';if(c.ok){const bad=T.filter(t=>!t.ok);tBody=bad.slice(0,4).map(t=>'<div class="mtest"><p class="small"><b>Test '+t.n+'</b> · <code>'+esc(t.desc)+'</code> · '+(t.type==='crash'?'<span class="kot">plantage (segmentation fault)</span>':t.type==='timeout'?'<span class="kot">boucle infinie (plus de 5 s)</span>':'<span class="kot">sortie différente</span>')+'</p>'+(t.type==='diff'?'<div class="mdiff"><div><span>attendu</span><pre>'+vis(t.attendu)+'</pre></div><div><span>obtenu</span><pre>'+vis(t.obtenu)+'</pre></div></div>':'')+'</div>').join('')+(bad.length>4?'<p class="small mute">… et '+(bad.length-4)+' autres tests ratés.</p>':'')+(bad.length?'<p class="small mute">Le $ marque un retour à la ligne, comme avec <code>cat -e</code>.</p>':'')}
+  const hist=Array.isArray(S.moul[ex])?S.moul[ex]:[];
+  return '<div class="mres2 '+(r.ok?'ok':'ko')+'"><div class="mhead"><b>'+(r.ok?'OK':'KO')+'</b><span>'+(r.note||0)+'/100</span><em>'+(r.ok?'[^‿^]':'[•︵•]')+'</em></div>'+
+    '<p class="small mute" style="margin:0 0 8px">'+(m.old?'Dernière correction':'Corrigé')+(r.corrige?' le '+esc(fmtD(r.corrige.slice(0,10)))+' à '+esc(r.corrige.slice(11,16)):'')+(hist.length?' · '+hist.length+' rendu'+(hist.length>1?'s':''):'')+'</p>'+
+    row(n.ok,'Norminette',normBody)+row(f.ok,'Fonctions autorisées',fBody)+row(c.ok,'Compilation <span class="mute">-Wall -Wextra -Werror</span>',cBody)+
+    row(c.ok&&T.length&&tok===T.length,'Tests cachés <span class="mute">'+(c.ok?tok+'/'+T.length:'non lancés')+'</span>',tBody)+
+    (r.ok?'':'<p class="small">Comme à 42, une seule erreur suffit pour avoir 0. Corrige, puis relance.</p>')+
+    (r.trace?'<details class="mtrace"><summary>Trace complète de la moulinette</summary><pre><code>'+esc(r.trace)+'</code></pre></details>':'')+'</div>'}
+function renderMoul(ex){const el=document.getElementById('mr-'+ex);if(el)el.innerHTML=moulHTML(ex);const b=document.querySelector('[data-mrun="'+ex+'"]');if(b){const busy=MOUL[ex]&&(MOUL[ex].st==='send'||MOUL[ex].st==='wait');b.disabled=!!busy;b.textContent=busy?'Correction…':'Lancer la moulinette'}}
+function moulBlock(x){return '<div class="moul"><p class="lab">moulinette</p><p class="small">Colle le contenu de <code>'+esc(x.file)+'</code> tel que tu le rendrais : en-tête 42, ta fonction, <b>sans main</b>. Comme à 42 : norminette, fonctions interdites, compilation avec <code>-Wall -Wextra -Werror</code> et tests cachés. Une seule erreur, et c’est 0.</p>'+
+  '<textarea class="code mcode" data-mcode="'+x.id+'" spellcheck="false" autocapitalize="off" aria-label="Code de '+esc(x.file)+'" placeholder="/* en-tête 42 */\n#include &lt;unistd.h&gt;\n\n'+esc(x.proto.replace(';',''))+'\n{\n\t…\n}">'+esc(mCode(x.id))+'</textarea>'+
+  '<div class="row mbtns"><button class="btn" data-mhead="'+x.id+'">Ajouter l’en-tête 42</button><button class="btn primary" data-mrun="'+x.id+'">Lancer la moulinette</button></div><div id="mr-'+x.id+'" aria-live="polite">'+moulHTML(x.id)+'</div></div>'}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.mcode)lsSet('mcode-'+t.dataset.mcode,t.value)});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Tab'&&t.dataset&&t.dataset.mcode){e.preventDefault();const a=t.selectionStart,b=t.selectionEnd;t.value=t.value.slice(0,a)+'\t'+t.value.slice(b);t.setSelectionRange(a+1,a+1);lsSet('mcode-'+t.dataset.mcode,t.value)}});
+setInterval(()=>{document.querySelectorAll('[data-mclock]').forEach(el=>{const m=MOUL[el.dataset.mclock];if(m&&m.t0){const s=Math.floor((Date.now()-m.t0)/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}})},1000);
+
 /* ---------- actions ---------- */
 let toastT=null,undoFn=null;
 function toast(msg,undo){$('#toastT').textContent=msg;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:3500)}
@@ -1860,7 +1960,9 @@ function toggle(id){
   else if(S.checks[id])delete S.checks[id];
   else{S.checks[id]=true;markAct();const m=/^gate(\d)$/.exec(id);if(m)toast(Number(m[1])<PHASES.length-1?'Phase '+m[1]+' validée. Place à la phase '+(Number(m[1])+1)+' !':'Dernier test validé. Bravo !')}
   touchState()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-nt],[data-st],[data-pj],[data-ph],[data-mode],[data-flt],[data-ed],[data-del],[data-sy],[data-goex],[data-hint],[data-srs],[data-cp],[data-hd],[data-copyweek],[data-thint],[data-tk],[data-treset],[data-quiz],[data-qa],[data-xs],[data-xc],[data-xk],[data-xv],[data-xe],[data-xj],[data-xr],[data-td],[data-da],[data-np],[data-sm],[data-cpx],[data-cpr]');if(!b)return;const D=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-nt],[data-st],[data-pj],[data-ph],[data-mode],[data-flt],[data-ed],[data-del],[data-sy],[data-goex],[data-hint],[data-srs],[data-cp],[data-hd],[data-copyweek],[data-thint],[data-tk],[data-treset],[data-quiz],[data-qa],[data-xs],[data-xc],[data-xk],[data-xv],[data-xe],[data-xj],[data-xr],[data-td],[data-da],[data-np],[data-sm],[data-cpx],[data-cpr],[data-mrun],[data-mhead]');if(!b)return;const D=b.dataset;
+  if(D.mrun){moulRun(D.mrun);return}
+  if(D.mhead){const x=EXOS.find(e=>e.id===D.mhead),t=document.querySelector('[data-mcode="'+D.mhead+'"]');t.value=header42(x.file,t.value);lsSet('mcode-'+D.mhead,t.value);toast('En-tête 42 ajouté. Ton login se règle dans les Réglages.');return}
   if(D.cpx){copy(STARTS[D.cpx].code,'Squelette copié : colle-le dans ton fichier, sur ton PC.');return}
   if(D.cpr){copy(STARTS[D.cpr].run,'Commande copiée : colle-la dans ton terminal.');return}
   if(D.td){tdAct(D.td);return}
@@ -1964,7 +2066,7 @@ const standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)'
 
 /* ---------- réglages ---------- */
 function closeOv(){$('#ov').classList.remove('on')}
-$('#syncBtn').addEventListener('click',()=>{$('#ovT').textContent='réglages';$('#ovSettings').hidden=false;$('#ovCopy').hidden=true;renderSyncBox();renderNotif();renderNotifPrefs();SMART=null;renderSmart();
+$('#syncBtn').addEventListener('click',()=>{$('#login42').value=S.settings.login||'';$('#ovT').textContent='réglages';$('#ovSettings').hidden=false;$('#ovCopy').hidden=true;renderSyncBox();renderNotif();renderNotifPrefs();SMART=null;renderSmart();
   $('#installTxt').textContent=standalone()?'Labo 42 est installée sur cet appareil.':'Installe Labo 42 sur ton écran d’accueil. Safari : Partager, puis « Sur l’écran d’accueil ». Chrome : menu ⋮, puis « Installer l’application ».';$('#ov').classList.add('on')});
 $('#ovClose').addEventListener('click',closeOv);
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
@@ -2009,7 +2111,7 @@ addEventListener('hashchange',route);
 
 /* ---------- démarrage ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='refresh'){loadActus();if(on())sync('wake')}})}
-window.__l42ready=true;loadDefiSent();resetForm();renderRes();renderGuides();renderMemo();renderErrAll();renderGloss();render();
+window.__l42ready=true;setTimeout(()=>{for(const ex in MPEND){MOUL[ex]={st:'wait',id:MPEND[ex].id,t0:MPEND[ex].t0};moulPoll(ex)}},1500);$('#login42').addEventListener('change',e=>{S.settings.login=e.target.value.replace(/[^a-z0-9_-]/gi,'').slice(0,12);e.target.value=S.settings.login;touchState()});loadDefiSent();resetForm();renderRes();renderGuides();renderMemo();renderErrAll();renderGloss();render();
 if(!lsGet('tour'))setTimeout(()=>{if(location.hash===''||location.hash==='#accueil')tourShow(0)},600);
 setTimeout(maintainGel,900);
 $('#celeOk').addEventListener('click',()=>{$('#cele').hidden=true});$('#cele').addEventListener('click',e=>{if(e.target.id==='cele')$('#cele').hidden=true});
