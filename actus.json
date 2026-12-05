@@ -1,5 +1,120 @@
 [
   {
+    "id": "2026-12-05-cryptographie-ia",
+    "date": "2026-12-05",
+    "ts": "2026-12-05T22:44:22+01:00",
+    "cat": "Cyber",
+    "theme": "ia",
+    "importance": 3,
+    "titre": "Des IA trouvent des failles dans le chiffrement",
+    "resume": "Le 5 décembre 2026, OpenAI et Anthropic ont publié une déclaration commune. En testant des modèles d'IA pas encore sortis, leurs chercheurs ont trouvé, chacun de leur côté, des faiblesses dans une partie de la cryptographie qui protège Internet. Elles sont dans les mathématiques mêmes de ces algorithmes et ont toujours existé, mais les entreprises ne disent pas lesquels sont touchés.\n\nLes deux entreprises ont prévenu le gouvernement américain, et la NSA demande d'accélérer le passage à la cryptographie « post-quantique ». Selon elles, ce n'est pas une menace immédiate pour le public et les nouvelles normes post-quantiques du NIST ne sont pas touchées. Elles avancent leur propre migration au premier semestre 2027.",
+    "pourquoi": "Le chiffrement protège tout ce que tu utiliseras en réseau (HTTPS, SSH, clés de Git) : apprendre comment il marche et comment on change d'algorithme devient une compétence clé en cybersécurité. C'est aussi un exemple concret de la place que prend l'IA dans la recherche de failles, le métier que tu vises.",
+    "cours": "",
+    "source": "OpenAI (déclaration commune avec Anthropic)",
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
+    "schemas": [
+      {
+        "type": "chaine",
+        "titre": "Comment l'info est arrivée",
+        "etapes": [
+          {
+            "t": "Tests de nouvelles IA",
+            "d": "Modèles pas encore sortis",
+            "ton": "neutre"
+          },
+          {
+            "t": "Faiblesses trouvées",
+            "d": "Dans des maths du chiffrement",
+            "ton": "attaque"
+          },
+          {
+            "t": "Alerte au gouvernement US",
+            "d": "Méthodes gardées secrètes",
+            "ton": "neutre"
+          },
+          {
+            "t": "Passage au post-quantique",
+            "d": "Visé au 1er semestre 2027",
+            "ton": "defense"
+          }
+        ]
+      },
+      {
+        "type": "dates",
+        "titre": "Les étapes de la semaine",
+        "items": [
+          {
+            "date": "2 décembre",
+            "t": "Annonce de la NSA",
+            "ton": "neutre"
+          },
+          {
+            "date": "5 décembre",
+            "t": "Déclaration OpenAI-Anthropic",
+            "ton": "attaque"
+          },
+          {
+            "date": "Début 2027",
+            "t": "Migration (1er semestre)",
+            "ton": "defense"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-05-gskill",
+    "date": "2026-12-05",
+    "ts": "2026-12-05T22:44:22+01:00",
+    "cat": "Cyber",
+    "theme": "intrusion",
+    "importance": 2,
+    "titre": "G.SKILL : un faux logiciel sur le site officiel",
+    "resume": "G.SKILL fabrique des barrettes de mémoire RAM pour PC. Selon BleepingComputer, les liens de téléchargement de son logiciel d'éclairage RGB, Trident Z Lighting Control, renvoyaient vers un faux site, gskill[.]cfd, créé le 1er décembre. Un lecteur l'a repéré parce que son bloqueur uBlock Origin a bloqué ce domaine.\n\nL'installateur cache un programme espion : il se lance à chaque démarrage de Windows, envoie le nom du PC et de l'utilisateur, et attend des ordres toutes les trois minutes. Il peut ensuite télécharger d'autres logiciels malveillants. G.SKILL n'a pas encore répondu, et on ne sait pas combien de personnes l'ont installé.",
+    "pourquoi": "Même un site officiel peut être piraté : vérifier le domaine d'un lien et la signature d'un fichier avant de l'installer est un vrai réflexe de sécurité. C'est aussi une attaque de la « chaîne d'approvisionnement », un sujet que tu retrouveras quand tu installeras des outils dans le terminal.",
+    "cours": "",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+    "schemas": [
+      {
+        "type": "chaine",
+        "titre": "Du site officiel au PC infecté",
+        "etapes": [
+          {
+            "t": "Site G.SKILL modifié",
+            "d": "Liens vers gskill[.]cfd",
+            "ton": "attaque"
+          },
+          {
+            "t": "Faux installateur",
+            "d": "Se fait passer pour l'appli RGB",
+            "ton": "attaque"
+          },
+          {
+            "t": "Lancement au démarrage",
+            "d": "Envoie nom du PC et utilisateur",
+            "ton": "cible"
+          },
+          {
+            "t": "Ordres toutes les 3 min",
+            "d": "Peut installer d'autres virus",
+            "ton": "attaque"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Si tu as installé ce logiciel",
+        "items": [
+          "Évite les téléchargements sur le site de G.SKILL pour l'instant.",
+          "Débranche le PC du réseau et lance une analyse antivirus.",
+          "Change tes mots de passe depuis un autre appareil sain.",
+          "Le plus sûr : réinstaller Windows proprement."
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-05-gironde-numerique",
     "date": "2026-12-05",
     "ts": "2026-12-05T19:48:51+01:00",
