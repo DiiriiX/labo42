@@ -747,7 +747,7 @@ pre.nl{margin:8px 0}
       <div class="row" style="flex-wrap:wrap"><button class="btn" id="wScript">Copier le script</button><button class="btn" id="wCode">Copier mon code</button></div>
       <h3>en-tête 42</h3>
       <p class="small">Le login écrit dans l’en-tête que la moulinette ajoute à tes fichiers.</p>
-      <input id="login42" maxlength="12" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="eliott" aria-label="Login pour l’en-tête 42">
+      <input id="login42" maxlength="12" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="DiriX" aria-label="Login pour l’en-tête 42">
       <h3>objectif hebdomadaire</h3>
       <div class="row"><input type="number" id="goal" min="1" max="60" inputmode="numeric"><span>heures par semaine</span></div>
       <h3>rythme</h3>
@@ -1892,7 +1892,7 @@ const MOUL={};
 let MPEND=lsGet('moulPend')||{};
 const mCode=ex=>lsGet('mcode-'+ex)||'';
 async function ghApi(path,opt){const r=await fetch('https://api.github.com/repos/'+cfg.repo+'/contents/'+path,Object.assign({cache:'no-store'},opt||{},{headers:Object.assign({Authorization:'Bearer '+cfg.token,'X-GitHub-Api-Version':'2022-11-28'},(opt&&opt.headers)||{})}));return r}
-function header42(file,code){const login=(S.settings.login||'eliott').replace(/[^a-z0-9_-]/gi,'').slice(0,12)||'eliott',mail=login+'@student.42lyon.fr';
+function header42(file,code){const login=(S.settings.login||'DiriX').replace(/[^a-z0-9_-]/gi,'').slice(0,12)||'DiriX',mail=login+'@student.42lyon.fr';
   const d=new Date(),p=n=>String(n).padStart(2,'0'),dt=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
   const L=(txt,col,art)=>{let s='/*   '+txt;if(s.length>col-1)s=s.slice(0,col-1);return s.padEnd(col,' ')+art},E='/*'+' '.repeat(76)+'*/',B='/* '+'*'.repeat(74)+' */';
   const h=[B,E,L('',58,':::      ::::::::   */'),L(file,56,':+:      :+:    :+:   */'),L('',54,'+:+ +:+         +:+     */'),L('By: '+login+' <'+mail+'>',52,'+#+  +:+       +#+        */'),L('',50,'+#+#+#+#+#+   +#+           */'),L('Created: '+dt+' by '+login,55,'#+#    #+#             */'),L('Updated: '+dt+' by '+login,54,'###   ########.fr       */'),E,B].join('\n');
