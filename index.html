@@ -1900,7 +1900,7 @@ function header42(file,code){const login=(S.settings.login||'DiriX').replace(/[^
   if(/^\/\* \*{10,}/.test(lines[0]||'')&&lines.length>=11&&/^\/\* \*{10,}/.test(lines[10]||''))rest=lines.slice(11).join('\n').replace(/^\n+/,'');
   return h+'\n\n'+rest.replace(/^\n+/,'')}
 function moulDay(){const d=lsGet('moulDay')||{};return d.d===todayS()?d.n:0}
-async function moulRun(ex){const x=EXOS.find(e=>e.id===ex),code=mCode(ex);
+async function moulRun(ex){const x=EXOS.find(e=>e.id===ex);let code=mCode(ex);if(code.trim()&&!code.endsWith('\n'))code+='\n';
   if(!cfg.token||!cfg.repo){MOUL[ex]={st:'err',msg:'La moulinette passe par ta synchronisation : active-la d’abord dans les Réglages (bouton en haut à droite).'};renderMoul(ex);return}
   if(!code.trim()){MOUL[ex]={st:'err',msg:'Colle d’abord le contenu de ton fichier '+x.file+'.'};renderMoul(ex);return}
   if(moulDay()>=MOUL_MAX){MOUL[ex]={st:'err',msg:'Tu as lancé la moulinette '+MOUL_MAX+' fois aujourd’hui. Relis ton code avec les erreurs déjà affichées, et réessaie demain.'};renderMoul(ex);return}
