@@ -201,6 +201,13 @@ ol.setup{margin:10px 0;padding-left:20px}ol.setup li{margin-bottom:12px;font-siz
     <span id="streak" hidden></span>
   </div>
 
+  <div class="card timer" id="timerCard">
+    <h3>chrono de séance</h3>
+    <div class="clock" id="clock">00:00</div>
+    <p class="mute" id="tMsg">50 min de travail, 10 min de pause</p>
+    <div class="row"><button class="btn primary" id="tStart">Démarrer</button><button class="btn" id="tStop">Terminer et noter</button></div>
+  </div>
+
   <div class="card today" id="todayCard">
     <h3><span>aujourd’hui</span><span class="cnt" id="tdCnt"></span></h3>
     <p class="tday" id="tdHead"></p>
@@ -209,12 +216,6 @@ ol.setup{margin:10px 0;padding-left:20px}ol.setup li{margin-bottom:12px;font-siz
 
   <div class="card mentor" id="mentorCard" hidden></div>
 
-  <div class="card timer" id="timerCard">
-    <h3>chrono de séance</h3>
-    <div class="clock" id="clock">00:00</div>
-    <p class="mute" id="tMsg">50 min de travail, 10 min de pause</p>
-    <div class="row"><button class="btn primary" id="tStart">Démarrer</button><button class="btn" id="tStop">Terminer et noter</button></div>
-  </div>
 
 
   <div class="card"><h3>dates à ne pas manquer</h3><ul class="dates" id="dates"></ul></div>
@@ -449,10 +450,26 @@ details.card[open]>summary::after{content:"−"}
 .bil .lab{display:block;font:700 12.5px var(--mono);color:var(--b)}
 .bil.d .lab{color:var(--y)}
 </style>
+<style>
+.howto{border-color:color-mix(in srgb,var(--b) 45%,var(--line))}
+ol.howl{margin:10px 0 4px;padding-left:22px}ol.howl li{margin-bottom:10px;font-size:15.5px}
+.start{margin-top:16px;padding-top:4px;border-top:1px dashed var(--line)}
+</style>
 <section class="view" id="v-exercices">
   <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
   <h2 class="h2">exercices</h2>
-  <p class="lead">Les dix premiers exercices, avec leur énoncé complet. Cherche seul au moins 30 minutes avant de prendre un indice : ils se dévoilent un par un.</p>
+  <p class="lead">Les dix premiers exercices de C, du plus simple au plus dur. Tu codes sur ton PC ; ici tu trouves l’énoncé, de quoi démarrer et des indices.</p>
+  <details class="card howto" id="exHow" data-k="exhow"><summary><span class="sumt">Comment ça marche<small>à lire avant ton premier exercice</small></span></summary>
+    <ol class="howl">
+      <li><b>Lis l’énoncé.</b> Ce que la fonction doit faire, son prototype (sa première ligne), le nom du fichier à rendre et les seules fonctions que tu as le droit d’utiliser.</li>
+      <li><b>Réponds aux questions « pour démarrer »</b>, sur papier. Elles découpent le problème en petits morceaux : c’est comme ça qu’on trouve une idée quand on n’en a aucune.</li>
+      <li><b>Copie le squelette de départ</b> dans un fichier sur ton PC (avec le nom indiqué). Il contient ta fonction, vide, et un <code>main</code> qui l’appelle pour la tester.</li>
+      <li><b>Avance par petits pas.</b> Écris quelques lignes, compile avec la commande donnée, lance, regarde le résultat, recommence. Une erreur ? Colle-la dans le décodeur d’erreurs.</li>
+      <li><b>Bloqué depuis 30 minutes ?</b> Prends l’indice 1. Encore bloqué, l’indice 2, puis le 3. Ou montre ton code à Claude : il te guide sans te donner la réponse.</li>
+      <li><b>Ça marche ?</b> Teste les cas limites, supprime le <code>main</code> et les commentaires, passe <code>norminette</code>, puis touche « Marquer comme réussi ».</li>
+    </ol>
+    <p class="small">À la Piscine, tu rends seulement la fonction : le <code>main</code> sert à tester, chez toi.</p>
+  </details>
   <div id="exos"></div>
 </section>
 
@@ -523,7 +540,7 @@ a.tool:active{border-color:var(--acc)}
 .mlist{list-style:none;margin:0;padding:0;font:13.5px/1.9 var(--mono);color:var(--mute)}
 .mlist li span{margin-right:8px}.mlist li.ok{color:var(--ink)}.mlist li.ok span{color:var(--acc)}
 textarea.code{width:100%;display:block;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:13px/1.5 var(--mono);min-height:200px;tab-size:4;white-space:pre;overflow-x:auto}
-.dec .lab,.erow .lab,#xCard .lab{display:block;font:700 12.5px var(--mono);color:var(--acc);margin:12px 0 2px}
+.dec .lab,.erow .lab,#xCard .lab,.start .lab{display:block;font:700 12.5px var(--mono);color:var(--acc);margin:12px 0 2px}
 .dec.n{border-color:color-mix(in srgb,var(--y) 40%,var(--line))}
 .dec p{margin:6px 0 0}
 .erow{padding:12px 0;border-top:1px solid var(--line)}
@@ -1127,6 +1144,9 @@ const QUIZ=[{"id": "q1", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tc
 /* ---------- guide du widget ---------- */
 GUIDES.unshift({"t": "Installer le widget Labo 42 (iPhone)", "w": "Le widget affiche sur ton écran d’accueil ta série de jours, tes heures de la semaine par rapport à ton objectif, les fiches à revoir et l’exercice en cours. iOS ne permet pas aux applis web d’avoir un widget : on passe par **Scriptable**, une appli gratuite qui fait tourner de petits scripts. Il faut que la synchronisation soit activée.", "s": [["Installe l’appli gratuite **Scriptable** depuis l’App Store (éditeur : Simon B. Støvring).", ""], ["Copie le script ci-dessous (bouton Copier). Il est aussi dans Réglages › Widget. Il ne contient rien de personnel : il télécharge le widget depuis Labo 42, qui se met ainsi à jour tout seul.", "// Labo 42 · widget d’écran d’accueil\n// Ce petit script télécharge la dernière version du widget depuis ton appli, puis la lance.\nconst fm = module.filename.indexOf(\"Mobile Documents\") >= 0 ? FileManager.iCloud() : FileManager.local();\nconst dir = fm.joinPath(fm.documentsDirectory(), \"labo42\");\nif (!fm.fileExists(dir)) fm.createDirectory(dir, true);\nconst path = fm.joinPath(dir, \"module.js\");\ntry {\n  const r = new Request(\"https://diiriix.github.io/labo42/widget/labo42-widget.js?t=\" + Date.now());\n  r.timeoutInterval = 10;\n  const code = await r.loadString();\n  if (r.response.statusCode === 200 && code.indexOf(\"LABO42_WIDGET\") >= 0) fm.writeString(path, code);\n} catch (e) {}\ntry { if (!fm.isFileDownloaded(path)) await fm.downloadFileFromiCloud(path); } catch (e) {}\nif (!fm.fileExists(path)) throw new Error(\"Première utilisation : il faut une connexion à internet.\");\nawait importModule(\"labo42/module\")();\n"], ["Ouvre Scriptable, touche **+** en haut à droite et colle le script. Touche le titre « Untitled Script » en haut pour le renommer **Labo 42**, puis touche **Done**.", ""], ["Dans Labo 42, ouvre les Réglages (bouton en haut à droite) › **Widget** › **Copier mon code**. Ce code relie le widget à ta synchronisation.", ""], ["Dans Scriptable, touche le script **Labo 42** pour le lancer : colle ton code et touche **Relier**. Un menu s’ouvre : choisis « Aperçu moyen » pour vérifier.", ""], ["Sur l’écran d’accueil, fais un appui long sur un espace vide › **Modifier** › **Ajouter un widget**, cherche **Scriptable**, choisis la taille (petit, moyen ou grand) et touche **Ajouter le widget**.", ""], ["Fais un appui long sur le nouveau widget › **Modifier le widget** › **Script** : choisis **Labo 42**. Laisse « When Interacting » sur « Run Script ».", ""], ["En option, ajoute aussi un widget Scriptable sur l’écran verrouillé (rond, rectangulaire ou en ligne) avec le même script.", ""]], "tip": "iOS met le widget à jour tout seul, environ toutes les 30 minutes (c’est lui qui choisit le moment exact). Ton code contient ta clé de synchronisation : ne le partage avec personne. Si un jour le widget affiche « code refusé », copie à nouveau ton code et relance le script."});
 
+/* ---------- exercices : questions pour démarrer et squelettes (compilés avec gcc et clang, -Wall -Wextra -Werror) ---------- */
+const STARTS={"ex1": {"q": ["Quelle fonction autorisée affiche quelque chose ? Tape `man 2 write` : que veulent dire ses trois paramètres ?", "Commence petit : comment afficher **une seule** lettre, `a` ? Écris-le, compile et regarde le résultat avant d’aller plus loin.", "Pour afficher les 26 lettres sans écrire 26 lignes, il faut répéter : quelle boucle as-tu le droit d’utiliser, et quand doit-elle s’arrêter ?"], "code": "#include <unistd.h>\n\nvoid\tft_print_alphabet(void)\n{\n\t/* Ton code ici */\n}\n\n/* Test : à supprimer avant de rendre */\nint\tmain(void)\n{\n\tft_print_alphabet();\n\treturn (0);\n}\n", "void": false, "run": "cc -Wall -Wextra -Werror ft_print_alphabet.c && ./a.out | cat -e"}, "ex2": {"q": ["En quoi cet exercice ressemble-t-il à l’alphabet ? Qu’est-ce qui change ?", "Quelle différence entre le nombre `0` et le caractère `'0'` ? (`man ascii` t’aide)", "Où commence ta boucle et où s’arrête-t-elle ?"], "code": "#include <unistd.h>\n\nvoid\tft_print_numbers(void)\n{\n\t/* Ton code ici */\n}\n\n/* Test : à supprimer avant de rendre */\nint\tmain(void)\n{\n\tft_print_numbers();\n\treturn (0);\n}\n", "void": false, "run": "cc -Wall -Wextra -Werror ft_print_numbers.c && ./a.out | cat -e"}, "ex3": {"q": ["Quand un nombre est-il négatif ? Et zéro, il est quoi ?", "Quelle instruction permet de faire une chose ou une autre selon une condition ?", "Comment afficher la lettre N avec `write`, sans passer par une variable ?"], "code": "#include <unistd.h>\n\nvoid\tft_is_negative(int n)\n{\n\t/* Ton code ici */\n\t(void)n;\n}\n\n/* Test : à supprimer avant de rendre */\nint\tmain(void)\n{\n\tft_is_negative(-4);\n\tft_is_negative(0);\n\tft_is_negative(42);\n\twrite(1, \"\\n\", 1);\n\treturn (0);\n}\n", "void": true, "run": "cc -Wall -Wextra -Werror ft_is_negative.c && ./a.out"}, "ex4": {"q": ["Tu reçois des adresses, pas des valeurs : comment lire la valeur rangée à l’adresse `a` ?", "Si tu écris directement `*a = *b`, que devient l’ancienne valeur de `*a` ?", "Imagine deux verres à échanger : de quoi as-tu besoin en plus ?"], "code": "#include <unistd.h>\n#include <stdio.h>\n\nvoid\tft_swap(int *a, int *b)\n{\n\t/* Ton code ici */\n\t(void)a;\n\t(void)b;\n}\n\n/* Test : à supprimer avant de rendre */\nint\tmain(void)\n{\n\tint\tx;\n\tint\ty;\n\n\tx = 1;\n\ty = 2;\n\tft_swap(&x, &y);\n\tprintf(\"x = %d, y = %d\\n\", x, y);\n\treturn (0);\n}\n", "void": true, "run": "cc -Wall -Wextra -Werror ft_swap.c && ./a.out"}, "ex5": {"q": ["Comment sait-on où se termine une chaîne en C ?", "Comment parcourir une chaîne caractère par caractère, avec un compteur ?", "Que doit renvoyer la fonction pour une chaîne vide `\"\"` ?"], "code": "#include <unistd.h>\n#include <stdio.h>\n\nint\tft_strlen(char *str)\n{\n\t/* Ton code ici */\n\t(void)str;\n\treturn (0);\n}\n\n/* Test : à supprimer avant de rendre */\nint\tmain(void)\n{\n\tprintf(\"%d\\n\", ft_strlen(\"42 Lyon\"));\n\tprintf(\"%d\\n\", ft_strlen(\"\"));\n\treturn (0);\n}\n", "void": true, "run": "cc -Wall -Wextra -Werror ft_strlen.c && ./a.out"}, "ex6": {"q": ["Tu sais afficher un caractère avec `write` : comment afficher le caractère numéro `i` de la chaîne ?", "Jusqu’où faut-il avancer dans la chaîne ?", "Quel exercice précédent fait presque le même parcours ?"], "code": "#include <unistd.h>\n\nvoid\tft_putstr(char *str)\n{\n\t/* Ton code ici */\n\t(void)str;\n}\n\n/* Test : à supprimer avant de rendre */\nint\tmain(void)\n{\n\tft_putstr(\"Bonjour\");\n\tft_putstr(\"\");\n\twrite(1, \"\\n\", 1);\n\treturn (0);\n}\n", "void": true, "run": "cc -Wall -Wextra -Werror ft_putstr.c && ./a.out"}, "ex7": {"q": ["Sur papier, avec {1, 2, 3, 4, 5} : quelles cases échanges-tu, et dans quel ordre ?", "Quel est l’indice de la dernière case d’un tableau de taille `size` ?", "Quand faut-il s’arrêter pour ne pas tout remettre dans l’ordre de départ ?"], "code": "#include <unistd.h>\n#include <stdio.h>\n\nvoid\tft_rev_int_tab(int *tab, int size)\n{\n\t/* Ton code ici */\n\t(void)tab;\n\t(void)size;\n}\n\n/* Test : à supprimer avant de rendre */\nint\tmain(void)\n{\n\tint\ttab[5];\n\tint\ti;\n\n\ti = 0;\n\twhile (i < 5)\n\t{\n\t\ttab[i] = i + 1;\n\t\ti++;\n\t}\n\tft_rev_int_tab(tab, 5);\n\ti = 0;\n\twhile (i < 5)\n\t{\n\t\tprintf(\"%d \", tab[i]);\n\t\ti++;\n\t}\n\tprintf(\"\\n\");\n\treturn (0);\n}\n", "void": true, "run": "cc -Wall -Wextra -Werror ft_rev_int_tab.c && ./a.out"}, "ex8": {"q": ["Compare \"abc\" et \"abd\" lettre par lettre sur papier : à quel moment sais-tu laquelle vient avant ?", "Que se passe-t-il quand une chaîne est plus courte que l’autre (\"ab\" et \"abc\") ?", "La fonction renvoie une différence : la différence entre quoi et quoi ?"], "code": "#include <unistd.h>\n#include <stdio.h>\n\nint\tft_strcmp(char *s1, char *s2)\n{\n\t/* Ton code ici */\n\t(void)s1;\n\t(void)s2;\n\treturn (0);\n}\n\n/* Test : à supprimer avant de rendre */\nint\tmain(void)\n{\n\tprintf(\"%d\\n\", ft_strcmp(\"abc\", \"abd\"));\n\tprintf(\"%d\\n\", ft_strcmp(\"abc\", \"abc\"));\n\tprintf(\"%d\\n\", ft_strcmp(\"abc\", \"ab\"));\n\treturn (0);\n}\n", "void": true, "run": "cc -Wall -Wextra -Werror ft_strcmp.c && ./a.out"}, "ex9": {"q": ["Comment obtenir le dernier chiffre d’un nombre ? Et le nombre sans son dernier chiffre ?", "Si tu affiches les chiffres dans l’ordre où tu les trouves, dans quel sens sortent-ils ?", "Que se passe-t-il si tu calcules `-nb` quand nb vaut -2147483648 ?"], "code": "#include <unistd.h>\n\nvoid\tft_putnbr(int nb)\n{\n\t/* Ton code ici */\n\t(void)nb;\n}\n\n/* Test : à supprimer avant de rendre */\nint\tmain(void)\n{\n\tft_putnbr(42);\n\twrite(1, \"\\n\", 1);\n\tft_putnbr(0);\n\twrite(1, \"\\n\", 1);\n\tft_putnbr(-2147483648);\n\twrite(1, \"\\n\", 1);\n\treturn (0);\n}\n", "void": true, "run": "cc -Wall -Wextra -Werror ft_putnbr.c && ./a.out"}, "ex10": {"q": ["L’énoncé décrit trois étapes dans la chaîne : lesquelles ?", "Comment transformer le caractère `'7'` en nombre 7 ?", "Comment construire 1234 à partir de 1, 2, 3 et 4 lus un par un ?"], "code": "#include <unistd.h>\n#include <stdio.h>\n\nint\tft_atoi(char *str)\n{\n\t/* Ton code ici */\n\t(void)str;\n\treturn (0);\n}\n\n/* Test : à supprimer avant de rendre */\nint\tmain(void)\n{\n\tprintf(\"%d\\n\", ft_atoi(\"  ---+--+1234ab567\"));\n\tprintf(\"%d\\n\", ft_atoi(\"42\"));\n\treturn (0);\n}\n", "void": true, "run": "cc -Wall -Wextra -Werror ft_atoi.c && ./a.out"}};
+
 
 /* ---------- état local ---------- */
 const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours',notif:{}},act:{},defi:{},gel:{n:1,used:[],last:''},srs:{},hints:{},quiz:{},term:{},exams:[],old:[],updated:''});
@@ -1283,9 +1303,10 @@ const openEx=new Set(),closedK=new Set();let pendingEx=null;
 function goEx(id){openEx.add(id);pendingEx=id;renderExos();if(location.hash==='#exercices')route();else location.hash='exercices'}
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.dataset||!d.dataset.k)return;const k=d.dataset.k;if(d.open){openEx.add(k);closedK.delete(k)}else{openEx.delete(k);closedK.add(k)}},true);
 const pre=t=>'<pre><code>'+esc(t)+'</code></pre>';
-function renderExos(){$('#exos').innerHTML=EXOS.map(x=>{const ok=!!S.checks[x.id],n=Number(S.hints[x.id])||0;
+function renderExos(){const hw=$('#exHow');if(hw&&!hw.dataset.set){hw.dataset.set='1';hw.open=!EXOS.some(x=>S.checks[x.id])}
+$('#exos').innerHTML=EXOS.map(x=>{const ok=!!S.checks[x.id],n=Number(S.hints[x.id])||0;
   return '<details class="card exo'+(ok?' ok':'')+'" id="x-'+x.id+'" data-k="'+x.id+'"'+(openEx.has(x.id)?' open':'')+'><summary><span class="st2">'+(ok?'[x]':'[ ]')+'</span><span class="sumt">'+x.id+' · '+esc(x.f)+'<small>'+esc(x.file)+(n?' · '+n+' indice'+(n>1?'s':'')+' utilisé'+(n>1?'s':''):'')+'</small></span></summary>'+
-  '<dl><dt>Objectif</dt><dd>'+inline(x.but)+'</dd><dt>Prototype</dt><dd>'+pre(x.proto)+'</dd><dt>Fichier à rendre</dt><dd><code>'+esc(x.file)+'</code></dd><dt>Fonctions autorisées</dt><dd>'+esc(x.auth)+'</dd><dt>Exemple</dt><dd>'+pre(x.ex)+'</dd><dt>Cas limites à tester</dt><dd>'+inline(x.lim)+'</dd><dt>Pièges fréquents</dt><dd>'+inline(x.pieges)+'</dd><dt>Comment tester</dt><dd>Écris un main de test à part (voir le guide « Écrire un main de test »), compile avec <code>cc -Wall -Wextra -Werror</code>, puis passe la Norminette.</dd></dl>'+
+  '<dl><dt>Objectif</dt><dd>'+inline(x.but)+'</dd><dt>Prototype</dt><dd>'+pre(x.proto)+'</dd><dt>Fichier à rendre</dt><dd><code>'+esc(x.file)+'</code></dd><dt>Fonctions autorisées</dt><dd>'+esc(x.auth)+'</dd><dt>Exemple</dt><dd>'+pre(x.ex)+'</dd><dt>Cas limites à tester</dt><dd>'+inline(x.lim)+'</dd><dt>Pièges fréquents</dt><dd>'+inline(x.pieges)+'</dd></dl>'+(STARTS[x.id]?'<div class="start"><p class="lab">pour démarrer : réponds à ces questions</p><ol class="howl">'+STARTS[x.id].q.map(q=>'<li>'+inline(q)+'</li>').join('')+'</ol><p class="lab">squelette de départ · à copier dans <code>'+esc(x.file)+'</code></p><div class="codebox">'+pre(STARTS[x.id].code)+'<button class="cp" data-cpx="'+x.id+'">Copier</button></div>'+(STARTS[x.id].void?'<p class="small">Les lignes <code>(void)</code> évitent une erreur de compilation tant que ta fonction n’utilise pas ses paramètres : enlève-les dès que tu t’en sers.</p>':'')+'<p class="lab">compiler et lancer</p><div class="codebox">'+pre(STARTS[x.id].run)+'<button class="cp" data-cpr="'+x.id+'">Copier</button></div></div>':'')+
   '<div class="hints">'+x.ind.slice(0,n).map((h,i)=>'<div class="hint"><b>indice '+(i+1)+'/3</b>'+inline(h)+'</div>').join('')+(n<3?'<button class="btn full" data-hint="'+x.id+'">'+(n?'Indice suivant ('+(n+1)+'/3)':'Prendre un indice (1/3)')+'</button>':'')+'</div>'+
   '<button class="btn '+(ok?'':'primary ')+'full" data-ck="'+x.id+'">'+(ok?'Réussi · annuler':'Marquer comme réussi')+'</button></details>'}).join('')}
 
@@ -1837,7 +1858,9 @@ function toggle(id){
   else if(S.checks[id])delete S.checks[id];
   else{S.checks[id]=true;markAct();const m=/^gate(\d)$/.exec(id);if(m)toast(Number(m[1])<PHASES.length-1?'Phase '+m[1]+' validée. Place à la phase '+(Number(m[1])+1)+' !':'Dernier test validé. Bravo !')}
   touchState()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-nt],[data-st],[data-pj],[data-ph],[data-mode],[data-flt],[data-ed],[data-del],[data-sy],[data-goex],[data-hint],[data-srs],[data-cp],[data-hd],[data-copyweek],[data-thint],[data-tk],[data-treset],[data-quiz],[data-qa],[data-xs],[data-xc],[data-xk],[data-xv],[data-xe],[data-xj],[data-xr],[data-td],[data-da],[data-np],[data-sm]');if(!b)return;const D=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-nt],[data-st],[data-pj],[data-ph],[data-mode],[data-flt],[data-ed],[data-del],[data-sy],[data-goex],[data-hint],[data-srs],[data-cp],[data-hd],[data-copyweek],[data-thint],[data-tk],[data-treset],[data-quiz],[data-qa],[data-xs],[data-xc],[data-xk],[data-xv],[data-xe],[data-xj],[data-xr],[data-td],[data-da],[data-np],[data-sm],[data-cpx],[data-cpr]');if(!b)return;const D=b.dataset;
+  if(D.cpx){copy(STARTS[D.cpx].code,'Squelette copié : colle-le dans ton fichier, sur ton PC.');return}
+  if(D.cpr){copy(STARTS[D.cpr].run,'Commande copiée : colle-la dans ton terminal.');return}
   if(D.td){tdAct(D.td);return}
   if(D.thint){tHintOn=true;renderTermMission();return}
   if(D.tk){tKey(D.tk);return}
