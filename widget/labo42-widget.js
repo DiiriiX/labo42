@@ -15,6 +15,8 @@ const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.get
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const monday = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); return addDays(x, -((x.getDay() + 6) % 7)); };
 const hm = m => { m = Math.round(m || 0); const h = Math.floor(m / 60), r = m % 60; return h ? h + " h" + (r ? " " + pad(r) : "") : r + " min"; };
+const hashS = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
+const defiMinute = (date, jour) => { const we = jour === 0 || jour === 6; return (we ? 600 : 1020) + hashS("defi42-" + date) % ((we ? 600 : 210) + 1); };
 const fm = FileManager.local();
 const cachePath = fm.joinPath(fm.documentsDirectory(), "labo42-widget-cache.json");
 
@@ -88,9 +90,13 @@ function compute(d) {
   const minDay = new Map();
   for (const e of S) minDay.set(e.d, (minDay.get(e.d) || 0) + (Number(e.min) || 0));
   const days = new Set(E.map(e => e.d).concat(Array.isArray(st.old) ? st.old : []));
-  let streak = 0, cur = new Date(t);
+  for (const k in (st.act || {})) days.add(k);
+  for (const k in (st.defi || {})) days.add(k);
+  const gelUsed = new Set((st.gel && Array.isArray(st.gel.used)) ? st.gel.used : []), gelN = Math.max(0, Number(st.gel && st.gel.n) || 0);
+  let streak = 0, cur = new Date(t), guard = 0;
   if (!days.has(today)) cur = addDays(cur, -1);
-  while (days.has(ymd(cur))) { streak++; cur = addDays(cur, -1); }
+  while (guard++ < 4000) { const k = ymd(cur); if (days.has(k)) streak++; else if (!gelUsed.has(k)) break; cur = addDays(cur, -1); }
+  const nowMin = t.getHours() * 60 + t.getMinutes(), defiOut = nowMin >= defiMinute(today, t.getDay()), defiDone = !!(st.defi || {})[today];
   const week = S.filter(e => e.d >= a && e.d <= b).reduce((s, e) => s + (Number(e.min) || 0), 0);
   const set = st.settings || {}, goal = Math.max(1, Number(set.goal) || 10) * 60, mode = set.mode === "vacances" ? "vacances" : "cours";
   const srs = st.srs || {}, checks = st.checks || {};
@@ -101,7 +107,7 @@ function compute(d) {
   const m = d.mentor[0];
   const mentorNew = m && m.date && (t - new Date(m.date + "T12:00:00")) < 3 * 86400000;
   const lvl = ds => { if (!days.has(ds)) return 0; const n = minDay.get(ds) || 0; return n >= 120 ? 4 : n >= 60 ? 3 : n >= 30 ? 2 : 1; };
-  return {streak, week, goal, due, ex, plan, next, mentor: mentorNew ? m : null, actu: d.actu, lvl, today, workedToday: days.has(today), at: d.at};
+  return {streak, week, goal, due, ex, plan, next, mentor: mentorNew ? m : null, actu: d.actu, lvl, today, workedToday: days.has(today), at: d.at, gelN, defiOut, defiDone, hour: t.getHours()};
 }
 
 function bar(w, h, pct) {
@@ -145,7 +151,8 @@ function left(st, x, small) {
   txt(row, String(x.streak), small ? 34 : 38, x.streak ? C.acc : C.mute, true);
   row.addSpacer(4);
   txt(row, x.streak > 1 ? "jours" : "jour", 12, C.mute);
-  txt(v, x.workedToday ? "d'affilée · fait aujourd'hui" : (x.streak ? "d'affilée · à toi ce soir" : "lance une séance"), 10, x.workedToday ? C.acc : C.mute, false, 1);
+  const ms = x.workedToday ? ["série validée [^‿^]", C.acc] : !x.streak ? ["lance ta série", C.mute] : x.hour >= 21 ? ["série en danger [°o°]", C.r] : x.hour >= 18 ? ["fais une chose ce soir", C.y] : ["d'affilée · à toi de jouer", C.mute];
+  txt(v, ms[0] + (x.gelN ? "  ❄" + x.gelN : ""), 10, ms[1], false, 1);
   v.addSpacer(small ? 8 : 10);
   const img = v.addImage(bar(small ? 124 : 132, 6, x.week / x.goal)); img.imageSize = new Size(small ? 124 : 132, 6);
   v.addSpacer(4);
@@ -175,6 +182,8 @@ function right(st, x, large) {
   v.addSpacer(6);
   const r1 = v.addStack(); r1.layoutHorizontally();
   txt(r1, "fiches ", 11, C.mute); txt(r1, x.due ? String(x.due) + " à revoir" : "à jour", 11, x.due ? C.y : C.acc, true, 1);
+  const r0 = v.addStack(); r0.layoutHorizontally();
+  txt(r0, "défi   ", 11, C.mute); txt(r0, x.defiDone ? "relevé" : x.defiOut ? "⚡ à relever !" : "heure surprise", 11, x.defiDone ? C.acc : x.defiOut ? C.y : C.ink, true, 1);
   const r2 = v.addStack(); r2.layoutHorizontally();
   txt(r2, "exo    ", 11, C.mute); txt(r2, x.ex ? x.ex[0] + " " + x.ex[1] : "tous réussis", 11, C.ink, true, 1);
   v.addSpacer(6);
@@ -193,18 +202,19 @@ function build(x, err, family) {
     const b = v.addText("jours"); b.font = Font.systemFont(9); b.centerAlignText();
     return w;
   }
-  if (family === "accessoryInline") { w.addText("Labo 42 · " + x.streak + " j · " + x.due + " fiche" + (x.due > 1 ? "s" : "")); return w; }
+  if (family === "accessoryInline") { w.addText("Labo 42 · " + x.streak + " j" + (x.defiOut && !x.defiDone ? " · ⚡ défi" : " · " + x.due + " fiche" + (x.due > 1 ? "s" : ""))); return w; }
   if (family === "accessoryRectangular") {
     const t1 = w.addText("Labo 42 · " + x.streak + " j d'affilée"); t1.font = Font.boldSystemFont(13);
     const t2 = w.addText(hm(x.week) + " / " + hm(x.goal) + " cette semaine"); t2.font = Font.systemFont(12);
-    const t3 = w.addText((x.due ? x.due + " fiches · " : "") + (x.ex ? x.ex[0] : "exos finis")); t3.font = Font.systemFont(12);
+    const t3 = w.addText(x.defiOut && !x.defiDone ? "⚡ Défi 42 à relever" : (x.due ? x.due + " fiches · " : "") + (x.ex ? x.ex[0] : "exos finis")); t3.font = Font.systemFont(12);
     return w;
   }
   w.setPadding(14, 14, 12, 14);
   if (family === "small") {
     left(w, x, true);
     w.addSpacer(4);
-    txt(w, (x.due ? x.due + " fiches · " : "") + (x.ex ? x.ex[0] : "exos finis"), 11, x.due ? C.y : C.ink, false, 1);
+    if (x.defiOut && !x.defiDone) txt(w, "⚡ défi à relever", 11, C.y, true, 1);
+    else txt(w, (x.due ? x.due + " fiches · " : "") + (x.ex ? x.ex[0] : "exos finis"), 11, x.due ? C.y : C.ink, false, 1);
   } else {
     const top = w.addStack(); top.layoutHorizontally(); top.topAlignContent();
     left(top, x, false); top.addSpacer(14); right(top, x, family !== "medium");

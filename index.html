@@ -158,9 +158,26 @@ main{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) calc(112px + env(s
 .tabs a.tourhl{color:var(--y);background:var(--yd);border-radius:8px;position:relative;z-index:31}
 .sync.tourhl{border-color:var(--y);color:var(--y);position:relative;z-index:31}
 </style>
+<style>
+.tstreak{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:14.5px}
+.mood{font:700 15px var(--mono);color:var(--acc);white-space:nowrap}
+.mood.big2,.big2{font:700 34px/1.1 var(--mono);color:var(--acc);margin:0 0 6px}
+.dtop{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:10px 12px;border-radius:8px;background:var(--yd);border:1px solid color-mix(in srgb,var(--y) 40%,transparent)}
+.dtop b{font:700 28px var(--mono);color:var(--y)}
+.dtop span{font-size:14px;color:var(--mute)}
+.dtop.late{background:var(--soft);border-color:var(--line)}.dtop.late b{font-size:18px;color:var(--mute)}
+.opts.one{grid-template-columns:1fr}.opts.one .opt{text-align:left;font-size:15px}
+.ck .small{color:var(--mute)}
+.ck.pref[aria-pressed=true] .t,.ck.pref[aria-pressed=true] .t b{text-decoration:none!important;color:var(--ink)!important}
+.ck.pref[aria-pressed=true] .t .small{color:var(--mute)!important}
+.ck.pref[aria-pressed=false] .t{color:var(--mute)}
+ol.setup{margin:10px 0;padding-left:20px}ol.setup li{margin-bottom:12px;font-size:15px}ol.setup .btn{margin-top:6px;display:inline-flex}
+.cbox{text-align:center;bottom:auto;top:18vh}.cnum{font:700 22px var(--mono);margin:0 0 4px}.cnum b{font-size:44px;color:var(--y)}
+</style>
 <section class="view on" id="v-accueil">
   <div class="card today" id="todayCard">
     <h3><span>aujourd’hui</span><span class="cnt" id="tdCnt"></span></h3>
+    <p class="tstreak"><span class="mood" id="tdMood">[•‿•]</span><span id="tdStreak"></span></p>
     <p class="tday" id="tdHead"></p>
     <ul class="tdl" id="tdSteps"></ul>
   </div>
@@ -524,6 +541,14 @@ pre.nl{margin:8px 0}
 .gl{margin-bottom:10px}.gl p{margin:6px 0 0}
 #gIn{margin-bottom:14px}
 </style>
+<section class="view" id="v-defi">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <h2 class="h2">défi 42</h2>
+  <p class="lead">Chaque jour, une notification lance le Défi 42 à une heure surprise, comme BeReal : une question, 2 minutes pour répondre à l’heure. En retard, tu peux quand même répondre. Dans tous les cas, ça compte pour ta série.</p>
+  <div class="card srs defi" id="dCard"></div>
+  <div class="card"><h3>tes défis</h3><div id="dStats"></div></div>
+</section>
+
 <section class="view" id="v-apprendre">
   <h2 class="h2">apprendre</h2>
   <p class="lead">Tous tes outils, rangés par usage. Chacun t’explique à quoi il sert et comment t’en servir.</p>
@@ -653,6 +678,10 @@ pre.nl{margin:8px 0}
       <div id="syncBox"></div>
       <h3>notifications</h3>
       <div id="notifBox"></div>
+      <h3>lesquelles</h3>
+      <div id="notifPrefs"></div>
+      <h3>rappels intelligents</h3>
+      <div id="smartBox"></div>
       <h3>widget</h3>
       <p class="small">Un widget pour ton écran d’accueil d’iPhone : série, heures de la semaine, fiches à revoir, exercice en cours. Il passe par l’appli gratuite Scriptable. Le guide « Installer le widget » (Apprendre › Guides) détaille chaque étape.</p>
       <div class="row" style="flex-wrap:wrap"><button class="btn" id="wScript">Copier le script</button><button class="btn" id="wCode">Copier mon code</button></div>
@@ -675,6 +704,9 @@ pre.nl{margin:8px 0}
       <textarea id="copyOut" readonly aria-label="Texte à copier"></textarea>
     </div>
   </div>
+</div>
+<div class="tour" id="cele" hidden role="dialog" aria-modal="true" aria-labelledby="celeT">
+  <div class="tbox cbox"><p class="mood big2">[^‿^]</p><p class="cnum">🔥 <b id="celeN">7</b></p><h2 id="celeT"></h2><p id="celeP"></p><button class="btn primary full" id="celeOk">Continuer</button></div>
 </div>
 <div class="tour" id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourT">
   <div class="tbox"><p class="meta" id="tourN"></p><h2 id="tourT"></h2><p id="tourP"></p><div class="tdots" id="tourD" aria-hidden="true"></div>
@@ -1086,8 +1118,8 @@ GUIDES.unshift({"t": "Installer le widget Labo 42 (iPhone)", "w": "Le widget aff
 
 
 /* ---------- état local ---------- */
-const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours'},srs:{},hints:{},quiz:{},term:{},exams:[],old:[],updated:''});
-function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours'},srs:obj(o.srs),hints:obj(o.hints),quiz:obj(o.quiz),term:obj(o.term),exams:Array.isArray(o.exams)?o.exams.filter(x=>x&&typeof x==='object'):[],old:Array.isArray(o.old)?o.old.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],updated:String(o.updated||'')}}
+const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours',notif:{}},act:{},defi:{},gel:{n:1,used:[],last:''},srs:{},hints:{},quiz:{},term:{},exams:[],old:[],updated:''});
+function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours',notif:obj(s.notif)},act:obj(o.act),defi:obj(o.defi),gel:(()=>{const g=o.gel&&typeof o.gel==='object'?o.gel:{n:1,used:[],last:''};return {n:Math.max(0,Math.min(2,Number(g.n)||0)),used:Array.isArray(g.used)?g.used.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],last:String(g.last||'')}})(),srs:obj(o.srs),hints:obj(o.hints),quiz:obj(o.quiz),term:obj(o.term),exams:Array.isArray(o.exams)?o.exams.filter(x=>x&&typeof x==='object'):[],old:Array.isArray(o.old)?o.old.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],updated:String(o.updated||'')}}
 function normJ(o){o=obj(o);const r={};for(const k in o){if(!/^\d{4}-\d{2}$/.test(k))continue;const m=obj(o[k]);r[k]={entries:Array.isArray(m.entries)?m.entries.filter(e=>e&&typeof e==='object'&&e.id&&e.d):[],u:String(m.u||'')}}return r}
 const LS='labo42.parcours.';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch(e){return null}};
@@ -1111,7 +1143,7 @@ const gh=(file,method,body)=>fetch(API+cfg.repo+'/contents/'+file,{method:method
 const httpMsg=s=>s===401?'Le jeton n’est plus valide (il a peut-être expiré) : crée-en un nouveau et colle-le ici.':s===403?'Le jeton n’a pas le droit d’écrire : il lui faut la permission « Contents : Read and write » sur ce dépôt.':s===404?'Dépôt introuvable : vérifie son nom, et que le jeton y a bien accès.':'GitHub a répondu une erreur ('+s+'). La synchro réessaiera toute seule.';
 const ago=t=>{const s=(Date.now()-t)/1000;return s<60?'à l’instant':s<3600?'il y a '+Math.floor(s/60)+' min':s<86400?'il y a '+Math.floor(s/3600)+' h':'le '+new Date(t).toLocaleDateString('fr-FR')};
 function paintSync(){const st=!on()?'local':sstate==='run'?'wait':sstate==='err'?'err':'ok';$('#syncBtn').dataset.s=st;$('#syncBtn').setAttribute('aria-label','Réglages · synchronisation : '+(st==='local'?'désactivée':st==='wait'?'en cours':st==='err'?'en erreur':'à jour'));$('#syncBtn').title=$('#syncBtn').getAttribute('aria-label');renderSyncBox()}
-function mergeRemote(d){let ch=false;const rs=norm(d.state);if(rs.updated>S.updated){S=rs;ch=true}const rj=normJ(d.journal);for(const k in rj)if(!J[k]||rj[k].u>J[k].u){J[k]=rj[k];ch=true}if(ch){saveLocal();render()}return ch}
+function mergeRemote(d){let ch=false;const rs=norm(d.state);if(rs.updated>S.updated){S=rs;ch=true}const rj=normJ(d.journal);for(const k in rj)if(!J[k]||rj[k].u>J[k].u){J[k]=rj[k];ch=true}if(ch){saveLocal();render();setTimeout(maintainGel,500)}return ch}
 async function sync(why){
   if(!on())return;
   if(busy){again=true;return}
@@ -1187,7 +1219,7 @@ function curPhase(){const i=PHASES.findIndex((p,k)=>!S.checks['gate'+k]);return 
 const allE=()=>Object.values(J).flatMap(m=>m.entries);
 function stats(){const t=new Date(),m=monday(t),a=ymd(m),b=ymd(addDays(m,6));
   const min=allE().filter(e=>e.kind!=='bilan'&&e.d>=a&&e.d<=b).reduce((s,e)=>s+(Number(e.min)||0),0);
-  const days=new Set(allE().map(e=>e.d).concat(S.old||[]));let st=0,d=new Date(t);if(!days.has(ymd(d)))d=addDays(d,-1);while(days.has(ymd(d))){st++;d=addDays(d,-1)}
+  const days=actSet(true);const st=streakNow();
   return{min,m,days,st}}
 
 /* ---------- rendu ---------- */
@@ -1259,7 +1291,7 @@ function srsAct(a){
   if(a==='show'){shown=true;renderSrs();return}
   const id=Q[qi];if(!id)return;const r=Array.isArray(S.srs[id])?S.srs[id]:[0,''];let b=Number(r[0])||0;
   if(a==='1'){b=Math.min(6,b+1);qOk++}else b=1;
-  S.srs[id]=[b,ymd(addDays(new Date(),BOXI[b]||1))];qDone++;qi++;shown=false;touchState()}
+  S.srs[id]=[b,ymd(addDays(new Date(),BOXI[b]||1))];markAct();qDone++;qi++;shown=false;touchState()}
 const cardById=id=>CARDS.find(c=>c[0]===id);
 function renderSrs(){const box=$('#srsCard');const all=CARDS.length,mast=CARDS.filter(c=>(Number((S.srs[c[0]]||[])[0])||0)>=5).length,nw=srsNew().length,due=srsDue().length;
   const st='<div class="srsst"><span><b>'+due+'</b> à revoir</span><span><b>'+mast+'</b> maîtrisée'+(mast>1?'s':'')+'</span><span><b>'+(all-nw)+'</b> commencée'+(all-nw>1?'s':'')+'</span><span><b>'+nw+'</b> nouvelle'+(nw>1?'s':'')+'</span></div>';
@@ -1276,10 +1308,10 @@ function renderGuides(){$('#guides').innerHTML=GUIDES.map((g,i)=>'<details class
 function renderMemo(){$('#memo').innerHTML=MEMO.map(m=>'<div class="card"><h3>'+esc(m[0].toLowerCase())+'</h3>'+m[1].map(r=>'<div class="mrow"><code>'+esc(r[0])+'</code><span>'+esc(r[1])+'</span></div>').join('')+'</div>').join('')}
 
 /* ---------- profil ---------- */
-function dayMap(){const m=new Map();for(const e of allE()){const x=m.get(e.d)||{min:0,top:new Set(),bilan:false,n:0};if(e.kind==='bilan')x.bilan=true;else{x.min+=Number(e.min)||0;x.n++;if(e.topic)x.top.add(e.topic)}m.set(e.d,x)}for(const d of S.old)if(!m.has(d))m.set(d,{min:0,top:new Set(),bilan:false,n:0,old:true});return m}
-const lvl=x=>!x?0:x.min>=120?4:x.min>=60?3:x.min>=30?2:1;
+function dayMap(){const m=new Map();for(const e of allE()){const x=m.get(e.d)||{min:0,top:new Set(),bilan:false,n:0};if(e.kind==='bilan')x.bilan=true;else{x.min+=Number(e.min)||0;x.n++;if(e.topic)x.top.add(e.topic)}m.set(e.d,x)}for(const d of S.old)if(!m.has(d))m.set(d,{min:0,top:new Set(),bilan:false,n:0,old:true});for(const d of Object.keys(S.act).concat(Object.keys(S.defi)))if(!m.has(d))m.set(d,{min:0,top:new Set(),bilan:false,n:0,act:true});for(const d of S.gel.used)if(!m.has(d))m.set(d,{min:0,top:new Set(),bilan:false,n:0,gel:true});return m}
+const lvl=x=>!x||x.gel?0:x.min>=120?4:x.min>=60?3:x.min>=30?2:1;
 let selDay=null;
-function showDay(d){selDay=d;const x=dayMap().get(d);$('#hDay').innerHTML=esc(fmtD(d)+' '+d.slice(0,4))+' · '+(x?(x.min?hm(x.min)+' de pratique'+(x.top.size?' · '+esc([...x.top].join(', ')):''):'')+(x.bilan?(x.min?' · ':'')+'bilan du dimanche':''):'pas de séance notée')+(x&&x.old?'activité dans la première version de l’appli (durée non notée)':'');document.querySelectorAll('.heat i.sel').forEach(i=>i.classList.remove('sel'));const el=document.querySelector('.heat i[data-hd="'+d+'"]');if(el)el.classList.add('sel')}
+function showDay(d){selDay=d;const x=dayMap().get(d);$('#hDay').innerHTML=esc(fmtD(d)+' '+d.slice(0,4))+' · '+(x?(x.min?hm(x.min)+' de pratique'+(x.top.size?' · '+esc([...x.top].join(', ')):''):'')+(x.bilan?(x.min?' · ':'')+'bilan du dimanche':''):'pas de séance notée')+(x&&x.old?'activité dans la première version de l’appli (durée non notée)':'')+(x&&x.act?'activité dans l’appli (fiches, défi, missions…)':'')+(x&&x.gel?'❄ jour protégé par un gel de série':'');document.querySelectorAll('.heat i.sel').forEach(i=>i.classList.remove('sel'));const el=document.querySelector('.heat i[data-hd="'+d+'"]');if(el)el.classList.add('sel')}
 function bestStreak(days){const ds=[...days].sort();let best=0,cur=0,prev=null;for(const d of ds){if(prev&&ymd(addDays(parse(prev),1))===d)cur++;else cur=1;best=Math.max(best,cur);prev=d}return best}
 function renderProfil(){const dm=dayMap(),t=new Date(),tk=ymd(t),start=addDays(monday(t),-52*7);let cells='',mon='',lastM=-1,act=0,mins=0;
   for(let w=0;w<53;w++){const d0=addDays(start,w*7);const m=d0.getMonth();mon+='<span>'+(m!==lastM&&d0.getDate()<=7?MOIS[m]:'')+'</span>';if(m!==lastM&&d0.getDate()<=7)lastM=m;
@@ -1289,7 +1321,7 @@ function renderProfil(){const dm=dayMap(),t=new Date(),tk=ymd(t),start=addDays(m
   const s=stats(),days=new Set(dm.keys()),allMin=allE().filter(e=>e.kind!=='bilan').reduce((a,e)=>a+(Number(e.min)||0),0),nS=allE().filter(e=>e.kind!=='bilan').length;
   const wk=[];for(let i=7;i>=0;i--){const m0=addDays(monday(t),-7*i),a=ymd(m0),b=ymd(addDays(m0,6));wk.push({m0,min:allE().filter(e=>e.kind!=='bilan'&&e.d>=a&&e.d<=b).reduce((q,e)=>q+(Number(e.min)||0),0)})}
   const last4=wk.slice(4).reduce((a,x)=>a+x.min,0)/4,g=S.settings.goal*60,hit=wk.filter(x=>x.min>=g).length;
-  $('#kpis').innerHTML=[[hm(allMin),'de pratique au total'],[days.size,'jours de travail'],[s.st,'jours d’affilée'],[bestStreak(days),'meilleure série'],[hm(last4),'par semaine (4 dernières)'],[nS?hm(allMin/nS):'0 h','par séance en moyenne'],[hit+'/8','semaines à l’objectif']].map(k=>'<div><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+  $('#kpis').innerHTML=[[hm(allMin),'de pratique au total'],[days.size,'jours de travail'],[s.st,'jours d’affilée'],['❄ '+S.gel.n,'gels de série'],[Object.values(S.defi).filter(r=>r[1]!==1).length+'/'+Object.keys(S.defi).length,'défis à l’heure'],[bestStreak(days),'meilleure série'],[hm(last4),'par semaine (4 dernières)'],[nS?hm(allMin/nS):'0 h','par séance en moyenne'],[hit+'/8','semaines à l’objectif']].map(k=>'<div><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
   const sc=Math.max(g,...wk.map(x=>x.min),1);
   $('#weeks').innerHTML=wk.map(x=>'<div class="hb"><span class="lb">'+esc(x.m0.getDate()+' '+MOIS[x.m0.getMonth()])+'</span><span class="tr"><i class="'+(x.min>=g?'':'miss')+'" style="width:'+(x.min/sc*100)+'%"></i><s style="left:'+(g/sc*100)+'%"></s></span><span class="v">'+hm(x.min)+'</span></div>').join('');
   const tp=new Map();for(const e of allE())if(e.kind!=='bilan'){const k=e.topic||'Autre';tp.set(k,(tp.get(k)||0)+(Number(e.min)||0))}
@@ -1315,6 +1347,7 @@ function renderBilans(){const el=$('#bilans');if(!el)return;const L=[];
 /* ---------- hub Apprendre ---------- */
 const HUB=[
 ['s’entraîner',[
+ ['defi','⚡ Défi 42','Une question par jour, à une heure surprise. 2 minutes pour répondre à l’heure.',()=>{const x=defiToday();return x.res?'fait':x.out?'à relever':'à venir'}],
  ['exercices','Exercices','Les énoncés de ex1 à ex10, avec trois indices chacun.',()=>EXOS.filter(x=>S.checks[x.id]).length+'/'+EXOS.length],
  ['terminal','Terminal','Un faux terminal et 20 missions pour apprendre les commandes, même sur ton téléphone.',()=>MISSIONS.filter(m=>tDone(m[0])).length+'/'+MISSIONS.length],
  ['lire','Lire du code','Devine ce qu’affiche un programme. Chaque réponse est vérifiée et expliquée.',()=>QUIZ.filter(q=>S.quiz[q.id]===1).length+'/'+QUIZ.length],
@@ -1332,7 +1365,7 @@ const HUB=[
  ['veille','Veille','Les actus tech, dev et cyber des trois derniers jours.',()=>A.some(x=>!lus[x.id])?'nouveau':''],
  ['liens','Liens','Cours, plateformes, compétitions et références.',()=>'']]]
 ];
-function renderHub(){$('#hub').innerHTML=HUB.map(g=>'<h3 class="hubh">'+esc(g[0])+'</h3><div class="hub">'+g[1].map(t=>{const m=t[3]();return '<a class="card tool" href="#'+t[0]+'"><span class="tn">'+esc(t[1])+(m?'<em'+(m==='nouveau'||/à revoir/.test(m)?' class="hot"':'')+'>'+esc(m)+'</em>':'')+'</span><span class="td">'+esc(t[2])+'</span></a>'}).join('')+'</div>').join('')}
+function renderHub(){$('#hub').innerHTML=HUB.map(g=>'<h3 class="hubh">'+esc(g[0])+'</h3><div class="hub">'+g[1].map(t=>{const m=t[3]();return '<a class="card tool" href="#'+t[0]+'"><span class="tn">'+esc(t[1])+(m?'<em'+(m==='nouveau'||m==='à relever'||/à revoir/.test(m)?' class="hot"':'')+'>'+esc(m)+'</em>':'')+'</span><span class="td">'+esc(t[2])+'</span></a>'}).join('')+'</div>').join('')}
 
 /* ---------- terminal d'entraînement ---------- */
 const HOME='/home/eliott',PISC=HOME+'/piscine';
@@ -1474,7 +1507,7 @@ function tRun(line){const raw=line;TM.hist.push(raw);hIdx=-1;tPrint(tPs()+esc(ra
     if(res.out){ctx.out=res.out;tPrint(res.html!=null&&res.html!==''?res.html:esc(res.out))}}
   tSave();
   const m=tCur();if(m&&TCHECK[m[0]]&&TCHECK[m[0]](ctx)){if(!S.term||!S.term.done)S.term={done:{}};S.term.done[m[0]]=todayS();tHintOn=false;
-    tPrint('<b>✓ mission réussie : '+esc(m[1])+'</b><br>'+inline(m[3]),'tok');touchState();}
+    markAct();tPrint('<b>✓ mission réussie : '+esc(m[1])+'</b><br>'+inline(m[3]),'tok');touchState();}
   $('#tPs').innerHTML=tPs();renderTermMission()}
 function renderTermMission(){const box=$('#tMission');if(!box)return;const m=tCur(),n=MISSIONS.filter(x=>tDone(x[0])).length;
   box.innerHTML=m?'<p class="meta">mission '+(MISSIONS.indexOf(m)+1)+'/'+MISSIONS.length+'</p><p class="q">'+esc(m[1])+'</p><p>'+inline(m[2])+'</p>'+(tHintOn?'<div class="hint"><b>indice</b>'+inline(m[4])+'</div>':'<button class="btn" data-thint="1">Un indice</button>')+'<div class="mbar"><i style="width:'+(n/MISSIONS.length*100)+'%"></i></div>'
@@ -1598,7 +1631,7 @@ const xSave=()=>lsSet('exam',X);
 const xLeft=()=>X?Math.max(0,X.start+X.dur*60000-Date.now()):0;
 function xPick(lv,tried){const pool=XLV[lv].filter(id=>!tried.includes(id));const p=pool.length?pool:XLV[lv];return p[Math.floor(Math.random()*p.length)]}
 function xStart(dur){X={start:Date.now(),dur,lv:0,cur:xPick(0,[]),tried:[],ok:[],ko:0,chk:[]};xSave();renderExam()}
-function xFinish(){if(!X)return;const min=Math.max(1,Math.round(Math.min(Date.now()-X.start,X.dur*60000)/60000));S.exams.push({d:todayS(),dur:X.dur,lv:X.ok.length,tot:XLV.length,min,ko:X.ko});X.end={min,lv:X.ok.length};X.done=true;xSave();touchState()}
+function xFinish(){if(!X)return;markAct();const min=Math.max(1,Math.round(Math.min(Date.now()-X.start,X.dur*60000)/60000));S.exams.push({d:todayS(),dur:X.dur,lv:X.ok.length,tot:XLV.length,min,ko:X.ko});X.end={min,lv:X.ok.length};X.done=true;xSave();touchState()}
 function renderExam(){const box=$('#xCard');if(!box)return;
   if(X&&!X.done&&xLeft()<=0)xFinish();
   if(!X){box.innerHTML='<p class="q">Comment ça marche</p><ul class="ul"><li>Un exercice par niveau, du plus simple au plus dur : '+XLV.length+' niveaux.</li><li>Pas d’indice, pas d’internet, pas de cours : seulement ton éditeur, le terminal et <code>man</code>.</li><li>Quand ton code marche, coche les vérifications, puis valide pour passer au niveau suivant. Si tu bloques, change d’exercice : tu restes au même niveau.</li><li>Sois honnête : c’est toi que tu entraînes.</li></ul><p class="lab">durée</p><div class="seg3"><button class="btn" data-xs="60">1 h</button><button class="btn" data-xs="120">2 h</button><button class="btn primary" data-xs="240">4 h</button></div>';renderExamHist();return}
@@ -1657,12 +1690,14 @@ function renderToday(){const box=$('#tdSteps');if(!box)return;
   const i=curPhase(),p=PHASES[i],next=p.tasks.find(x=>!isDone(x)),due=srsDue().length,J2=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
   $('#tdHead').textContent=J2[dow].replace(/^./,c=>c.toUpperCase())+' · '+(S.settings.mode==='vacances'?'vacances':'semaine de cours')+(rest?' · jour de repos':' · '+pl[0]+' prévues');
   const L=[];
+  const dx=defiToday();if(dx.out){const left=dx.t+120000-Date.now();L.push({done:!!dx.res,t:'⚡ Relever le Défi 42',d:dx.res?(dx.res[1]?'Relevé en retard':'Relevé à l’heure')+(dx.res[0]?', bonne réponse.':', raté. Lis l’explication.'):left>0?'Il te reste **'+mmss(left)+'** pour répondre à l’heure !':'Tombé il y a '+retard(-left+120000)+'. Réponds quand même : ça compte pour ta série.',a:dx.res?'<a class="btn" href="#defi">Voir</a>':'<a class="btn primary" href="#defi">Répondre</a>'})}
   let a1='';if(tMin<=0){if(T.run)a1='<button class="btn" data-td="timer">Chrono en cours · '+Math.floor(ms/60000)+' min</button>';else if(ms>=60000)a1='<button class="btn primary" data-td="note">Terminer et noter ('+Math.round(ms/60000)+' min)</button><button class="btn" data-td="timer">Reprendre</button>';else if(!rest)a1='<button class="btn primary" data-td="start">Démarrer le chrono</button><a class="btn" href="#journal">Déjà faite ? La noter</a>'}
   L.push({done:tMin>0,t:rest?'Te reposer':'Faire ta séance',d:tMin>0?'Fait : '+hm(tMin)+' aujourd’hui.':rest?'Pas de séance prévue aujourd’hui. Si tu en as envie, 10 minutes de fiches suffisent.':pl[1]+'. Le chrono te rappelle de faire une pause toutes les 50 minutes ; à la fin, il remplit la durée dans ton journal.',a:a1});
   if(next)L.push({done:false,t:'Avancer dans ton parcours',d:next[1],a:(next[2]?'<a class="btn" href="'+esc(next[2])+'" target="_blank" rel="noopener">Ouvrir</a>':'')+(/^ex\d+$/.test(next[0])?'<button class="btn" data-goex="'+next[0]+'">Voir l’énoncé</button>':'')+'<button class="btn" data-ck="'+next[0]+'">C’est fait</button>'});
   else L.push({done:!!S.checks['gate'+i],t:'Réussir le test de passage',d:p.gate+'. Fais-le sans aide, puis coche-le dans Parcours.',a:'<a class="btn" href="#parcours">Voir le test</a>'});
   L.push({done:due===0,t:'Réviser tes fiches',d:due?due+' fiche'+(due>1?'s':'')+' à revoir'+(due>25?'. Une séance en prend 25 : fais-en une, le reste attendra demain.':', environ '+Math.max(1,Math.round(due/3))+' min.'):'Rien à revoir aujourd’hui. Tu peux apprendre de nouvelles fiches si tu veux.',a:due?'<a class="btn" href="#reviser">Réviser</a>':''});
   if(dow===0){const wb=weekBilan();L.push({done:wb,t:'Remplir ton bilan du dimanche',d:wb?'Fait. Ton mentor le lira ce soir.':'4 questions sur ta semaine, 5 minutes. Ton mentor le lit ce soir et t’écrit son bilan.',a:wb?'':'<button class="btn" data-td="bilan">Remplir</button>'})}
+  const sk=streakNow();$('#tdMood').textContent=moodFace();$('#tdStreak').innerHTML=(sk?'🔥 série de <b>'+sk+'</b> jour'+(sk>1?'s':''):'🔥 pas de série en cours')+' · ❄ '+S.gel.n+' gel'+(S.gel.n>1?'s':'')+(actSet(false).has(todayS())?' · validée aujourd’hui':' · fais une chose aujourd’hui pour la garder');
   const n=L.filter(x=>x.done).length,c=$('#tdCnt');c.textContent=n===L.length?'tout est fait ✓':n+'/'+L.length;c.classList.toggle('all',n===L.length);
   box.innerHTML=L.map(x=>'<li class="'+(x.done?'done':'')+'"><span class="sb">'+(x.done?'[x]':'[ ]')+'</span><div><b>'+esc(x.t)+'</b><p>'+inline(x.d)+'</p>'+(x.a?'<div class="sa">'+x.a+'</div>':'')+'</div></li>').join('')}
 function tdAct(a){
@@ -1692,24 +1727,106 @@ $('#tour').addEventListener('click',e=>{if(e.target.id==='tour')tourEnd()});
 $('#tourAgain').addEventListener('click',()=>{$('#ovClose').click();location.hash='accueil';setTimeout(()=>tourShow(0),150)});
 document.querySelectorAll('.tabs a').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href')||(!location.hash&&a.dataset.t==='accueil'))window.scrollTo({top:0,behavior:'smooth'})}));
 
+
+/* ---------- activité, série et gels (comme Duolingo) ---------- */
+const markAct=()=>{S.act[todayS()]=1};
+function actSet(withGel){const s=new Set(allE().map(e=>e.d));for(const d of S.old||[])s.add(d);for(const d in S.act)s.add(d);for(const d in S.defi)s.add(d);if(withGel)for(const d of S.gel.used)s.add(d);return s}
+function streakNow(){const act=actSet(false),gel=new Set(S.gel.used);let st=0,d=new Date();if(!act.has(ymd(d)))d=addDays(d,-1);let guard=0;
+  while(guard++<4000){const k=ymd(d);if(act.has(k))st++;else if(!gel.has(k))break;d=addDays(d,-1)}return st}
+const MILESTONES=[3,7,14,21,30,50,75,100,150,200,250,300,365];
+let gelBusy=false;
+function maintainGel(){if(gelBusy||!S||!S.gel)return;gelBusy=true;
+  try{const g=S.gel,today=todayS(),act=actSet(false),used=new Set(g.used);let ch=false,msg='';
+    const y=ymd(addDays(new Date(),-1));
+    if(!act.has(y)&&!used.has(y)&&g.n>0){const miss=[y];let d=addDays(new Date(),-2),guard=0;
+      while(guard++<3&&!act.has(ymd(d))&&!used.has(ymd(d))){miss.push(ymd(d));d=addDays(d,-1)}
+      const k=ymd(d);if((act.has(k)||used.has(k))&&miss.length<=g.n){g.used=g.used.concat(miss).slice(-120);g.n-=miss.length;ch=true;msg='❄ '+(miss.length>1?miss.length+' gels de série ont sauvé':'Un gel de série a sauvé')+' ta série. Il t’en reste '+g.n+'.'}}
+    const st=streakNow(),actToday=act.has(today);
+    if(actToday&&st>0&&st%7===0&&g.last!==today&&g.n<2){g.n++;g.last=today;ch=true;msg='❄ '+st+' jours d’affilée : tu gagnes un gel de série ('+g.n+'/2). Il protège ta série un jour où tu ne peux pas travailler.'}
+    if(ch){touchState();if(msg)setTimeout(()=>toast(msg),400)}
+    if(actToday&&MILESTONES.includes(st)&&lsGet('cele')!==today+'|'+st)showCele(st)}
+  finally{gelBusy=false}}
+function showCele(st){lsSet('cele',todayS()+'|'+st);const c=$('#cele');$('#celeN').textContent=st;
+  $('#celeT').textContent=st+' jours d’affilée !';
+  $('#celeP').textContent=st>=100?'Trois chiffres. Peu de gens tiennent aussi longtemps : la Piscine ne te fera pas peur.':st>=30?'Un mois sans lâcher. C’est exactement le rythme qu’il faut pour la Piscine.':st>=14?'Deux semaines de suite : l’habitude est en train de s’installer.':st>=7?'Une semaine complète ! Tu gagnes un gel de série au passage.':'Trois jours de suite : le plus dur, c’est de commencer. Continue demain.';
+  c.hidden=false;$('#celeOk').focus()}
+
+/* ---------- Défi 42 (comme BeReal) ---------- */
+const hashS=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h};
+function defiMinute(date,jour){const we=jour===0||jour===6;return (we?600:1020)+hashS('defi42-'+date)%((we?600:210)+1)}
+const DEFI_POOL=(()=>{const P=[];
+  for(const q of QUIZ)P.push({id:'d-'+q.id,q:'Qu’affiche ce programme'+(q.id==='q20'?' lancé avec `./a.out salut 42`':'')+' ?',code:q.code,opts:q.opts,a:q.a,why:q.why});
+  for(const c of CARDS){const same=CARDS.filter(x=>x[1]===c[1]&&x[0]!==c[0]);if(same.length<3)continue;
+    const ds=[];let k=hashS('d'+c[0]),g=0;while(ds.length<3&&g++<50){const x=same[k%same.length];if(!ds.includes(x))ds.push(x);k=(Math.imul(k^0x9e3779b9,16777619)>>>0)+1}
+    if(ds.length<3)continue;const opts=[c[3]].concat(ds.map(x=>x[3])),ord=[0,1,2,3].sort((a,b)=>hashS(c[0]+'#'+a)-hashS(c[0]+'#'+b));
+    P.push({id:'d-'+c[0],q:c[2],opts:ord.map(i=>opts[i]),a:ord.indexOf(0),why:'Bonne réponse : '+c[3],long:true})}
+  const ord=P.map((x,i)=>i).sort((a,b)=>hashS('labo42-defi-'+a)-hashS('labo42-defi-'+b));return ord.map(i=>P[i])})();
+let defiUrlT=null,DEFI_SENT=null;
+function defiToday(){const now=new Date(),d=ymd(now),m=defiMinute(d,now.getDay()),z=new Date(now);z.setHours(0,0,0,0);const tD=z.getTime()+m*60000;
+  let t=null;if(defiUrlT&&ymd(new Date(defiUrlT))===d)t=defiUrlT;else if(DEFI_SENT&&DEFI_SENT.date===d)t=DEFI_SENT.t;
+  const day=Math.floor((z.getTime()-new Date(2026,0,1).getTime())/86400000);
+  return {d,tD,t:t!=null?t:tD,out:t!=null||Date.now()>=tD,res:S.defi[d],item:DEFI_POOL[((day%DEFI_POOL.length)+DEFI_POOL.length)%DEFI_POOL.length]}}
+async function loadDefiSent(){try{const r=await fetch('push/defi.json?t='+Date.now(),{cache:'no-store'});if(r.ok){DEFI_SENT=await r.json();if(curView==='defi')renderDefi();renderToday()}}catch(e){}}
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const retard=ms=>{const m=Math.round(ms/60000);return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')};
+function defiStreak(){let n=0,d=new Date();if(!S.defi[ymd(d)])d=addDays(d,-1);while(S.defi[ymd(d)]){n++;d=addDays(d,-1)}return n}
+function renderDefi(){const box=$('#dCard');if(!box)return;const x=defiToday(),it=x.item;
+  if(x.res){const r=x.res,ok=r[0]===1,late=r[1]===1;
+    box.innerHTML='<p class="mood big2">'+(ok&&!late?'[^‿^]':ok?'[•‿•]':'[•︵•]')+'</p><p class="q">'+(late?'Relevé en retard':'Relevé à l’heure')+(ok?' · bonne réponse':' · raté')+'</p><p class="mute">'+(late?'Réponse '+retard(r[2]*1000)+' après la notification.':'Réponse en '+mmss(r[2]*1000)+'.')+' Ta série est validée pour aujourd’hui.</p>'+
+      '<div class="'+(ok?'a':'hint')+'">'+(it.code?'':'<b>'+inline(it.q)+'</b><br>')+inline(it.why)+'</div><p class="mute small">Prochain défi demain, à une heure surprise.</p>'}
+  else if(!x.out){box.innerHTML='<p class="mood big2">[•_•]</p><p class="q">Le défi d’aujourd’hui n’est pas encore tombé.</p><p>Il arrive à une heure surprise : entre 17 h et 20 h 30 en semaine, entre 10 h et 20 h le week-end. Quand la notification tombe, tu as 2 minutes pour répondre à l’heure.</p>'+(typeof Notification!=='undefined'&&Notification.permission==='granted'?'':'<p class="mute small">Active les notifications dans les Réglages pour ne pas le rater.</p>')}
+  else{const left=x.t+120000-Date.now();
+    box.innerHTML='<div class="dtop '+(left>0?'on':'late')+'"><b id="dClock">'+(left>0?mmss(left):'en retard')+'</b><span>'+(left>0?'pour répondre à l’heure':'de '+retard(-left)+' · réponds quand même : ça compte pour ta série')+'</span></div>'+
+      '<p class="q">'+inline(it.q)+'</p>'+(it.code?'<pre class="qcode"><code>'+esc(it.code.replace(/\t/g,'    '))+'</code></pre>':'')+
+      '<div class="opts'+(it.long?' one':'')+'">'+it.opts.map((o,k)=>'<button class="opt" data-da="'+k+'">'+(it.code?'<code>'+esc(o)+'</code>':inline(o))+'</button>').join('')+'</div>'}
+  const L=Object.entries(S.defi),n=L.length,ontime=L.filter(e=>e[1][1]!==1).length,good=L.filter(e=>e[1][0]===1).length;
+  $('#dStats').innerHTML='<div class="kpis"><div><b>'+defiStreak()+'</b><span>jour'+(defiStreak()>1?'s':'')+' de défi d’affilée</span></div><div><b>'+n+'</b><span>défi'+(n>1?'s':'')+' relevé'+(n>1?'s':'')+'</span></div><div><b>'+ontime+'</b><span>à l’heure</span></div><div><b>'+good+'</b><span>bonne'+(good>1?'s':'')+' réponse'+(good>1?'s':'')+'</span></div></div>'}
+function defiAnswer(k){const x=defiToday();if(x.res||!x.out)return;const it=x.item,ok=k===it.a,dt=Date.now()-x.t,late=dt>120000;
+  S.defi[x.d]=[ok?1:0,late?1:0,Math.max(0,Math.round(dt/1000))];markAct();touchState();renderDefi();
+  toast(late?(ok?'Bonne réponse, en retard. Ta série est validée.':'Raté, mais ta série est validée.'):(ok?'À l’heure et juste ! [^‿^]':'À l’heure, mais raté : lis l’explication.'));setTimeout(maintainGel,300)}
+setInterval(()=>{if(curView==='defi'){const c=$('#dClock'),x=defiToday();if(c&&!x.res){const left=x.t+120000-Date.now();if(left>0)c.textContent=mmss(left);else renderDefi()}else if(!x.res&&x.out&&!c)renderDefi()}
+  else if(curView==='accueil'){const x=defiToday();if(x.out&&!x.res&&x.t+120000>Date.now()-1500)renderToday()}},1000);
+
+/* ---------- réglages des notifications ---------- */
+const NOTIF_TYPES=[['defi','⚡ Défi 42','Une fois par jour, à une heure surprise : une question, 2 minutes pour répondre.'],['serie','🔥 Rappels de série','Le soir (19 h 30, puis 22 h), seulement si tu n’as encore rien fait. Il faut les rappels intelligents.'],['seance','⏰ Rappel de séance','À l’heure de ta séance (18 h en semaine, 17 h le week-end). Avec les rappels intelligents, il ne vient pas si tu as déjà travaillé.']];
+function renderNotifPrefs(){const box=$('#notifPrefs');if(!box)return;const n=S.settings.notif;
+  box.innerHTML=NOTIF_TYPES.map(t=>'<button class="ck pref" data-np="'+t[0]+'" aria-pressed="'+(n[t[0]]!==false)+'"><span class="box"></span><span class="t"><b>'+esc(t[1])+'</b><br><span class="small">'+esc(t[2])+'</span></span></button>').join('')+'<p class="small" style="margin-top:8px">Les alertes importantes de la veille et le bilan du mentor du dimanche restent toujours actifs.</p>'}
+let SMART=null;
+async function renderSmart(){const box=$('#smartBox');if(!box)return;
+  if(SMART==null){box.innerHTML='<p class="small">Vérification…</p>';try{const r=await fetch('push/etat.json?t='+Date.now(),{cache:'no-store'});SMART=r.ok?!!(await r.json()).rappels_intelligents:false}catch(e){SMART=false}}
+  if(SMART){box.innerHTML='<p class="stline">Rappels intelligents actifs : Labo 42 sait quand tu as déjà travaillé et ne te dérange que si ta série est en danger.</p>';return}
+  box.innerHTML='<p class="small">Pour les rappels de série, et pour ne pas te déranger quand tu as déjà travaillé, le système de notifications doit pouvoir lire ta progression. Il faut ajouter ton jeton de synchronisation comme « secret » du dépôt Labo 42. Une seule fois, environ 1 minute :</p>'+
+    '<ol class="setup"><li>Copie ton jeton : <button class="btn" data-sm="tok">Copier mon jeton</button></li>'+
+    '<li>Ouvre la page des secrets (connecte-toi à GitHub si besoin) : <a class="btn" href="https://github.com/DiiriiX/labo42/settings/secrets/actions/new" target="_blank" rel="noopener">Ouvrir GitHub</a></li>'+
+    '<li>Dans <b>Name</b>, écris <code>SYNC_TOKEN</code> <button class="btn" data-sm="name">Copier le nom</button>. Dans <b>Secret</b>, colle ton jeton. Touche <b>Add secret</b>.</li>'+
+    '<li>C’est tout. Dans les 2 heures, une notification te confirme l’activation.</li></ol>'+
+    '<p class="small">Le secret reste chiffré chez GitHub : personne ne peut le lire, même pas dans les journaux du dépôt.</p>'}
+
+/* ---------- humeur de la mascotte ---------- */
+function moodFace(){const h=new Date().getHours(),act=actSet(false).has(todayS()),x=defiToday();
+  if(act&&(!x.out||x.res))return '[^‿^]';if(act)return '[•‿•]';if(h>=21)return '[°o°]';if(h>=18)return '[•_•]';return '[•‿•]'}
+
 /* ---------- actions ---------- */
 let toastT=null,undoFn=null;
 function toast(msg,undo){$('#toastT').textContent=msg;undoFn=undo||null;$('#toastB').hidden=!undo;$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:3500)}
 $('#toastB').addEventListener('click',()=>{if(undoFn)undoFn();undoFn=null;$('#toast').classList.remove('on')});
-function touchState(){S.updated=now();saveLocal();render();syncSoon()}
-function touchMonth(k){J[k].u=now();saveLocal();render();syncSoon()}
+function touchState(){S.updated=now();saveLocal();render();syncSoon();setTimeout(maintainGel,300)}
+function touchMonth(k){J[k].u=now();saveLocal();render();syncSoon();setTimeout(maintainGel,300)}
 function toggle(id){
   if(isProj(id)){const p=Object.assign({},obj(S.projects[id]));p.s=p.s==='done'?'todo':'done';S.projects[id]=p}
   else if(S.checks[id])delete S.checks[id];
-  else{S.checks[id]=true;const m=/^gate(\d)$/.exec(id);if(m)toast(Number(m[1])<PHASES.length-1?'Phase '+m[1]+' validée. Place à la phase '+(Number(m[1])+1)+' !':'Dernier test validé. Bravo !')}
+  else{S.checks[id]=true;markAct();const m=/^gate(\d)$/.exec(id);if(m)toast(Number(m[1])<PHASES.length-1?'Phase '+m[1]+' validée. Place à la phase '+(Number(m[1])+1)+' !':'Dernier test validé. Bravo !')}
   touchState()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-nt],[data-st],[data-pj],[data-ph],[data-mode],[data-flt],[data-ed],[data-del],[data-sy],[data-goex],[data-hint],[data-srs],[data-cp],[data-hd],[data-copyweek],[data-thint],[data-tk],[data-treset],[data-quiz],[data-qa],[data-xs],[data-xc],[data-xk],[data-xv],[data-xe],[data-xj],[data-xr],[data-td]');if(!b)return;const D=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-nt],[data-st],[data-pj],[data-ph],[data-mode],[data-flt],[data-ed],[data-del],[data-sy],[data-goex],[data-hint],[data-srs],[data-cp],[data-hd],[data-copyweek],[data-thint],[data-tk],[data-treset],[data-quiz],[data-qa],[data-xs],[data-xc],[data-xk],[data-xv],[data-xe],[data-xj],[data-xr],[data-td],[data-da],[data-np],[data-sm]');if(!b)return;const D=b.dataset;
   if(D.td){tdAct(D.td);return}
   if(D.thint){tHintOn=true;renderTermMission();return}
   if(D.tk){tKey(D.tk);return}
   if(D.treset){TM=tFresh();tSave();$('#tOut').innerHTML='';if(D.treset==='all'){S.term={done:{}};touchState()}renderTerm();toast(D.treset==='all'?'Missions et fichiers remis à zéro.':'Fichiers remis à zéro : tes missions réussies sont gardées.');return}
   if(D.quiz){if(D.quiz==='reset'){S.quiz={};touchState()}qNext();return}
-  if(D.qa!=null&&qCur&&qPick==null){qPick=+D.qa;S.quiz[qCur.id]=qPick===qCur.a?1:0;touchState();return}
+  if(D.qa!=null&&qCur&&qPick==null){qPick=+D.qa;S.quiz[qCur.id]=qPick===qCur.a?1:0;markAct();touchState();return}
+  if(D.da!=null){defiAnswer(+D.da);return}
+  if(D.np){const n=S.settings.notif;n[D.np]=n[D.np]===false;touchState();renderNotifPrefs();return}
+  if(D.sm){if(D.sm==='name'){copy('SYNC_TOKEN','Nom copié : SYNC_TOKEN.');return}if(!cfg.token){toast('Active d’abord la synchronisation (plus haut dans les réglages).');return}copy(cfg.token,'Jeton copié. Colle-le dans le champ Secret sur GitHub.');return}
   if(D.xs){xStart(+D.xs);return}
   if(D.xc!=null&&X){const k=+D.xc;X.chk=X.chk.includes(k)?X.chk.filter(z=>z!==k):X.chk.concat(k);xSave();renderExam();return}
   if(D.xk&&X){X.tried.push(X.cur);X.ko++;X.cur=xPick(X.lv,X.tried);X.chk=[];xSave();renderExam();return}
@@ -1802,7 +1919,7 @@ const standalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)'
 
 /* ---------- réglages ---------- */
 function closeOv(){$('#ov').classList.remove('on')}
-$('#syncBtn').addEventListener('click',()=>{$('#ovT').textContent='réglages';$('#ovSettings').hidden=false;$('#ovCopy').hidden=true;renderSyncBox();renderNotif();
+$('#syncBtn').addEventListener('click',()=>{$('#ovT').textContent='réglages';$('#ovSettings').hidden=false;$('#ovCopy').hidden=true;renderSyncBox();renderNotif();renderNotifPrefs();SMART=null;renderSmart();
   $('#installTxt').textContent=standalone()?'Labo 42 est installée sur cet appareil.':'Installe Labo 42 sur ton écran d’accueil. Safari : Partager, puis « Sur l’écran d’accueil ». Chrome : menu ⋮, puis « Installer l’application ».';$('#ov').classList.add('on')});
 $('#ovClose').addEventListener('click',closeOv);
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeOv()});
@@ -1823,16 +1940,18 @@ $('#tStop').addEventListener('click',()=>{const ms=elapsed();if(ms<60000){T={run
 setInterval(tick,1000);
 
 /* ---------- navigation ---------- */
-const VIEWS=['accueil','parcours','notions','projets','apprendre','exercices','reviser','terminal','lire','examen','erreurs','norme','guides','memo','glossaire','veille','liens','journal','profil'];
-const GROUP={accueil:'accueil',parcours:'parcours',notions:'parcours',projets:'parcours',apprendre:'apprendre',exercices:'apprendre',reviser:'apprendre',terminal:'apprendre',lire:'apprendre',examen:'apprendre',erreurs:'apprendre',norme:'apprendre',guides:'apprendre',memo:'apprendre',glossaire:'apprendre',veille:'apprendre',liens:'apprendre',journal:'journal',profil:'profil'};
-const SUBS={parcours:[['parcours','Phases'],['notions','Notions'],['projets','Projets']],apprendre:[['apprendre','☰ Tout'],['exercices','Exercices'],['reviser','Réviser'],['terminal','Terminal'],['lire','Lire du code'],['examen','Examen'],['erreurs','Erreurs'],['norme','Norme'],['guides','Guides'],['memo','Aide-mémoire'],['glossaire','Glossaire'],['veille','Veille'],['liens','Liens']]};
+const VIEWS=['accueil','parcours','notions','projets','apprendre','defi','exercices','reviser','terminal','lire','examen','erreurs','norme','guides','memo','glossaire','veille','liens','journal','profil'];
+const GROUP={accueil:'accueil',parcours:'parcours',notions:'parcours',projets:'parcours',apprendre:'apprendre',defi:'apprendre',exercices:'apprendre',reviser:'apprendre',terminal:'apprendre',lire:'apprendre',examen:'apprendre',erreurs:'apprendre',norme:'apprendre',guides:'apprendre',memo:'apprendre',glossaire:'apprendre',veille:'apprendre',liens:'apprendre',journal:'journal',profil:'profil'};
+const SUBS={parcours:[['parcours','Phases'],['notions','Notions'],['projets','Projets']],apprendre:[['apprendre','☰ Tout'],['defi','⚡ Défi 42'],['exercices','Exercices'],['reviser','Réviser'],['terminal','Terminal'],['lire','Lire du code'],['examen','Examen'],['erreurs','Erreurs'],['norme','Norme'],['guides','Guides'],['memo','Aide-mémoire'],['glossaire','Glossaire'],['veille','Veille'],['liens','Liens']]};
 function paintSubs(){const unr=A.some(x=>!lus[x.id]);document.querySelectorAll('nav.sub').forEach(n=>{n.innerHTML=SUBS[n.dataset.g].map(x=>'<a href="#'+x[0]+'"'+(x[0]===curView?' aria-current="page"':'')+'>'+x[1]+(x[0]==='veille'&&unr&&curView!=='veille'?'<span class="u"></span>':'')+(x[0]==='reviser'&&srsDue().length?'<span class="u"></span>':'')+'</a>').join('');const c=n.querySelector('[aria-current=page]');if(c&&n.closest('.view.on'))n.scrollLeft=Math.max(0,c.offsetLeft-n.clientWidth/2+c.clientWidth/2)})}
-function route(){const h=location.hash.slice(1),v=VIEWS.indexOf(h)>-1?h:'accueil';const was=curView;curView=v;
+function route(){const hq=location.hash.slice(1).split('?'),h=hq[0];if(hq[1]){const m=hq[1].match(/(?:^|&)t=(\d+)/);if(m)defiUrlT=+m[1]}const v=VIEWS.indexOf(h)>-1?h:'accueil';const was=curView;curView=v;
   for(const x of VIEWS)$('#v-'+x).classList.toggle('on',x===v);
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===GROUP[v]?'page':'false'));
   paintSubs();
   if(v==='reviser'&&!Q.length)srsStart();
   if(v==='apprendre')renderHub();
+  if(v==='defi'){renderDefi();loadDefiSent()}
+  if(v==='accueil'&&window.__l42ready)renderToday();
   if(v==='terminal'){renderTerm();setTimeout(()=>{const t=$('#term');t.scrollTop=t.scrollHeight},0)}
   if(v==='lire'&&!qCur)renderQuiz();
   if(v==='examen')renderExam();
@@ -1845,8 +1964,10 @@ addEventListener('hashchange',route);
 
 /* ---------- démarrage ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='refresh'){loadActus();if(on())sync('wake')}})}
-window.__l42ready=true;resetForm();renderRes();renderGuides();renderMemo();renderErrAll();renderGloss();render();
+window.__l42ready=true;loadDefiSent();resetForm();renderRes();renderGuides();renderMemo();renderErrAll();renderGloss();render();
 if(!lsGet('tour'))setTimeout(()=>{if(location.hash===''||location.hash==='#accueil')tourShow(0)},600);
+setTimeout(maintainGel,900);
+$('#celeOk').addEventListener('click',()=>{$('#cele').hidden=true});$('#cele').addEventListener('click',e=>{if(e.target.id==='cele')$('#cele').hidden=true});
 $('#bfw').querySelector('summary').addEventListener('click',()=>{$('#bfw').dataset.touched='1'});renderMentor();route();tick();paintSync();loadActus();
 if(on())setTimeout(()=>sync('start'),600);
 }

@@ -10,3 +10,13 @@ Installée depuis https://diiriix.github.io/labo42/ (Safari : Partager → Sur l
 - `manifest.webmanifest`, `sw.js`, icônes : ce qui la rend installable et utilisable hors connexion.
 - Synchronisation : la progression est rangée dans le dépôt privé `labo42-sync` (fichier `parcours.json`, qui contient aussi les fiches révisées et les indices utilisés), avec le jeton saisi dans les réglages de chaque appareil. Le bilan du mentor du dimanche y est écrit dans `mentor.json`.
 - `push/` : les notifications. `outbox.json` contient le prochain message (veille ou mentor) ; à chaque changement, l'action « Notifier » l'envoie aux téléphones de `subscriptions.json`. L'action « Rappels de séance » envoie les rappels du planning. `pause.json` liste les types autorisés. La clé privée est le secret `VAPID_PRIVATE_KEY` du dépôt.
+
+## Notifications
+
+- **Défi 42** (`defi.yml`) : une fois par jour, à une heure surprise comme BeReal (17 h-20 h 30 en semaine, 10 h-20 h le week-end). L'heure est calculée à partir de la date, de la même façon dans `push/send.js` et dans l'appli. L'heure réelle d'envoi est écrite dans `push/defi.json`.
+- **Rappels de série** (`serie.yml`) : comme Duolingo, à 19 h 30 puis 22 h, seulement s'il n'a rien fait de la journée. Ils lisent la progression dans `labo42-sync` grâce au secret `SYNC_TOKEN` (le jeton de synchronisation de l'appli).
+- **Rappel de séance** (`rappel.yml`) : à l'heure de la séance ; avec `SYNC_TOKEN`, il est personnalisé et ne part pas s'il a déjà travaillé.
+- **Veille et mentor** (`notifier.yml`) : envoyés quand `push/outbox.json` change.
+- `verif.yml` vérifie toutes les 2 heures que `SYNC_TOKEN` fonctionne et l'écrit dans `push/etat.json`.
+
+Rien de personnel n'est écrit dans ce dépôt public ni dans les journaux des workflows : les messages personnalisés partent directement vers le téléphone.

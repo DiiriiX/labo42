@@ -27,7 +27,8 @@ jobs:
       - run: npm install --no-save web-push@3.6.7
       - run: node push/send.js
         env:
-          RAPPEL: "1"
+          MODE: seance
           SCHEDULE: ${{ github.event.schedule }}
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
           FORCER: ${{ inputs.forcer && '1' || '' }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
