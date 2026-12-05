@@ -1,1612 +1,178 @@
 [
   {
-    "id": "2026-11-28-microsoft-store",
-    "date": "2026-11-28",
-    "ts": "2026-11-28T22:49:08+01:00",
+    "id": "2026-12-05-bred",
+    "date": "2026-12-05",
+    "ts": "2026-12-05T11:42:59+01:00",
     "cat": "Cyber",
-    "theme": "phishing",
-    "importance": 2,
-    "titre": "Microsoft Store : une appli piégée pendant 5 mois",
-    "resume": "Une fausse application, « Setup Assistant » (éditeur « ETPS Ltd »), est restée sur le Microsoft Store du 1er juin 2026 jusqu'à son retrait. L'entreprise eSentire l'a découverte en enquêtant sur une intrusion début novembre.\n\nLa victime cherchait un outil de capture d'écran et est tombée sur un faux site de téléchargement. Le fichier Snipping-Tool.exe, signé par Microsoft, installait l'appli depuis le Store, qui déposait un logiciel espion inconnu, Vinci RAT, pour prendre le contrôle du PC à distance. Signalée le 10 novembre, l'appli n'est plus disponible.",
-    "pourquoi": "Une signature valide ou un magasin officiel ne garantissent pas qu'un programme est sain : les défenseurs vérifient d'où vient vraiment un fichier. Sur ton PC Windows, télécharge tes outils seulement depuis le site officiel de l'éditeur.",
-    "cours": "phishing",
+    "theme": "fuite",
+    "importance": 3,
+    "titre": "BRED : la banque confirme une fuite de données",
+    "resume": "La BRED, une banque du groupe Banque Populaire, a subi une attaque informatique le mardi 1er décembre 2026. Dans un communiqué du 2 décembre, elle confirme une fuite de données et a coupé pour un temps son application BRED Connect et son site de banque en ligne.\n\nSelon la FAQ de la banque citée par FrenchBreaches, des données d'identité et les IBAN de certains clients sont concernés, soit moins de 3 % des clients. On ne sait pas encore comment les pirates sont entrés, et la banque dit n'avoir vu aucune opération frauduleuse.",
+    "pourquoi": "Après une fuite comme celle-ci, les pirates appellent les clients en se faisant passer pour des conseillers : c'est l'arnaque la plus courante, et les équipes de réponse à incident doivent la prévoir. Si toi ou ta famille êtes à la BRED, ne donnez jamais un code par téléphone et changez le mot de passe.",
+    "cours": "",
     "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/microsoft-store-une-application-pirate-disponible-pendant-cinq-mois-malgre-les-controles-de-securite/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Comment le piège fonctionne",
-        "etapes": [
-          {
-            "t": "Recherche d'un outil",
-            "d": "Un outil de capture d'écran",
-            "ton": "cible"
-          },
-          {
-            "t": "Faux site",
-            "d": "Imite un vrai téléchargement",
-            "ton": "attaque"
-          },
-          {
-            "t": "Snipping-Tool.exe",
-            "d": "Signé, installe l'appli du Store",
-            "ton": "attaque"
-          },
-          {
-            "t": "Vinci RAT installé",
-            "d": "PC contrôlé à distance",
-            "ton": "attaque"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Pour te protéger",
-        "items": [
-          "Télécharge un logiciel seulement depuis le site officiel de son éditeur.",
-          "Méfie-toi des liens de téléchargement trouvés dans une recherche.",
-          "Vérifie le nom de l'éditeur avant d'installer une appli du Store.",
-          "Garde l'antivirus de Windows (Defender) activé et à jour."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-28-ch-cadillac",
-    "date": "2026-11-28",
-    "ts": "2026-11-28T19:43:50+01:00",
-    "cat": "Cyber",
-    "theme": "intrusion",
-    "importance": 2,
-    "titre": "Hôpital de Cadillac : une cyberattaque coupe la messagerie",
-    "resume": "Le centre hospitalier de Cadillac, un hôpital psychiatrique de Gironde (15 600 patients par an), a été attaqué dans la nuit du 22 au 23 novembre. La direction l'a confirmé le 26 novembre.\n\nLa messagerie a été coupée et un plan de continuité a été lancé : les soins continuent et les patients peuvent appeler par téléphone. La direction dit qu'aucune fuite de données de patients n'a été constatée. Une cellule de crise, un prestataire spécialisé et les autorités enquêtent, et la CNIL a été prévenue.",
-    "pourquoi": "Couper la messagerie, c'est isoler la partie touchée pour que l'attaque ne s'étende pas : c'est le premier réflexe d'une équipe de défense. Le plan de continuité protège la disponibilité, un des trois piliers de la sécurité.",
-    "cours": "triade",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/centre-hospitalier-de-cadillac-letablissement-psychiatrique-frappe-par-une-cyberattaque/",
+    "url": "https://www.cyberattaque.org/cyberattaque-la-bred-banque-populaire-confirme-une-fuite-de-donnees/",
     "schemas": [
       {
         "type": "dates",
-        "titre": "De l'attaque à la riposte",
-        "items": [
-          {
-            "date": "22-23 nov.",
-            "t": "Cyberattaque la nuit",
-            "ton": "attaque"
-          },
-          {
-            "date": "Ensuite",
-            "t": "Messagerie coupée",
-            "ton": "defense"
-          },
-          {
-            "date": "26 novembre",
-            "t": "Attaque confirmée",
-            "ton": "neutre"
-          }
-        ]
-      },
-      {
-        "type": "chaine",
-        "titre": "Comment l'hôpital réagit",
-        "etapes": [
-          {
-            "t": "Cellule de crise",
-            "d": "Direction et experts",
-            "ton": "defense"
-          },
-          {
-            "t": "Isoler la messagerie",
-            "d": "Pour bloquer l'attaque",
-            "ton": "defense"
-          },
-          {
-            "t": "Plan de continuité",
-            "d": "Les soins continuent",
-            "ton": "cible"
-          },
-          {
-            "t": "Enquête et CNIL",
-            "d": "Mesurer l'étendue",
-            "ton": "neutre"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-28-dwp-uk",
-    "date": "2026-11-28",
-    "ts": "2026-11-28T19:43:50+01:00",
-    "cat": "Cyber",
-    "theme": "intrusion",
-    "importance": 2,
-    "titre": "Royaume-Uni : le ministère des retraites attaqué",
-    "resume": "Le DWP, le ministère britannique qui gère les retraites et les aides sociales, a mis hors ligne une partie de ses services en ligne. Il parle d'une tentative d'accès non autorisé à ses systèmes.\n\nLes services étaient encore coupés samedi 28 novembre en fin de journée. Le ministère assure que les retraites et les aides sont toujours versées. Il enquête avec le NCSC, l'agence britannique de cybersécurité. On ne sait pas encore si des données ont été volées.",
-    "pourquoi": "Le NCSC joue au Royaume-Uni le rôle de l'ANSSI en France : aider l'État quand il est attaqué, un des métiers de la défense. Couper des services pour protéger le reste, c'est choisir la sécurité quitte à perdre un peu de disponibilité.",
-    "cours": "metiers",
-    "source": "Reuters (Yahoo News)",
-    "url": "https://uk.news.yahoo.com/uk-pensions-department-says-targeted-163632186.html",
-    "schemas": [
-      {
-        "type": "cibles",
-        "titre": "Ce qui est touché",
-        "centre": {
-          "t": "DWP",
-          "d": "Ministère des retraites",
-          "ton": "attaque"
-        },
-        "autour": [
-          {
-            "t": "Services en ligne",
-            "d": "Une partie coupée",
-            "ton": "attaque"
-          },
-          {
-            "t": "Retraites et aides",
-            "d": "Toujours versées",
-            "ton": "defense"
-          },
-          {
-            "t": "Données",
-            "d": "Vol non connu",
-            "ton": "neutre"
-          }
-        ]
-      },
-      {
-        "type": "chaine",
         "titre": "Ce qui s'est passé",
-        "etapes": [
-          {
-            "t": "Tentative d'intrusion",
-            "d": "Accès non autorisé",
-            "ton": "attaque"
-          },
-          {
-            "t": "Services coupés",
-            "d": "Pour protéger le reste",
-            "ton": "defense"
-          },
-          {
-            "t": "Enquête avec le NCSC",
-            "d": "Trouver la cause",
-            "ton": "defense"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-28-lepermislibre",
-    "date": "2026-11-28",
-    "ts": "2026-11-28T14:43:23+01:00",
-    "cat": "Cyber",
-    "theme": "fuite",
-    "importance": 2,
-    "titre": "lePERMISLIBRE : les dossiers des élèves volés",
-    "resume": "lePERMISLIBRE, une auto-école en ligne née à Lyon (plus de 620 000 élèves), a été piratée. L'intrusion a été repérée le 24 novembre sur un serveur d'outils internes, mais les données avaient été copiées dès octobre.\n\nNoms, dates de naissance, e-mails, téléphones, adresses, numéros NEPH et de dossier ANTS sont touchés. Les pirates ont aussi la liste des adresses d'anciens documents (2018-2021 : pièces d'identité, RIB, photos), et certains ont pu être récupérés. Les mots de passe étaient protégés, mais l'entreprise demande de les changer. Le nombre de victimes n'est pas connu.",
-    "pourquoi": "L'attaque a été vue plus d'un mois après le vol : c'est pour ça qu'on garde et qu'on lit les journaux (logs) des serveurs. Et de vieux fichiers oubliés restent une cible : une donnée qu'on n'a plus besoin de garder doit être supprimée.",
-    "cours": "logs",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/cyberattaque-chez-lepermislibre-les-dossiers-des-candidats-au-permis-de-conduire-aux-mains-des-pirates/",
-    "schemas": [
-      {
-        "type": "cibles",
-        "titre": "Ce que les pirates ont pris",
-        "centre": {
-          "t": "lePERMISLIBRE",
-          "d": "Auto-école en ligne",
-          "ton": "attaque"
-        },
-        "autour": [
-          {
-            "t": "Identité",
-            "d": "Nom, prénom, date de naissance"
-          },
-          {
-            "t": "Contact",
-            "d": "E-mail, téléphone, adresse"
-          },
-          {
-            "t": "Numéros NEPH et ANTS",
-            "d": "Dossiers du permis"
-          },
-          {
-            "t": "Anciens documents",
-            "d": "Pièces d'identité, RIB (2018-2021)"
-          },
-          {
-            "t": "Mots de passe",
-            "d": "Protégés, à changer"
-          }
-        ]
-      },
-      {
-        "type": "dates",
-        "titre": "Du vol à l'alerte",
         "items": [
           {
-            "date": "Octobre",
-            "t": "Données copiées",
+            "date": "1er décembre",
+            "t": "Attaque informatique",
             "ton": "attaque"
           },
           {
-            "date": "24 novembre",
-            "t": "Intrusion repérée, serveur coupé",
-            "ton": "defense"
-          },
-          {
-            "date": "28 novembre",
-            "t": "Les clients sont prévenus",
-            "ton": "cible"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-28-hibp-azure",
-    "date": "2026-11-28",
-    "ts": "2026-11-28T11:43:58+01:00",
-    "cat": "Cyber",
-    "theme": "cloud",
-    "importance": 2,
-    "titre": "Have I Been Pwned demande de changer les clés API",
-    "resume": "Have I Been Pwned, le site qui dit si ton adresse e-mail est dans une fuite, a écrit le 25 novembre aux clients qui ont une clé API. Il utilisait Azure API Management Classic, le service de Microsoft touché par une faille exploitée qui pouvait exposer les clés et les secrets rangés dedans.\n\nMicrosoft a corrigé le 19 novembre, mais une clé déjà volée reste valable. HIBP ne sait pas si ses clés ont été prises et n'a vu aucune utilisation anormale. Rien n'indique que sa base ou des mots de passe ont été volés. Il conseille de renouveler sa clé.",
-    "pourquoi": "Une clé API est comme un mot de passe pour un programme : si elle fuit, quelqu'un peut se faire passer pour toi. Corriger la faille ne suffit pas, il faut aussi changer les secrets qui ont pu être lus.",
-    "cours": "triade",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/have-i-been-pwned-alerte-ses-clients-sur-un-risque-de-vol-didentifiants/",
-    "schemas": [
-      {
-        "type": "dates",
-        "titre": "De la faille à l'alerte",
-        "items": [
-          {
-            "date": "18 novembre",
-            "t": "Faille trouvée par Microsoft",
-            "ton": "attaque"
-          },
-          {
-            "date": "19 novembre",
-            "t": "Correctif déployé",
-            "ton": "defense"
-          },
-          {
-            "date": "21 novembre",
-            "t": "Guide pour changer les clés",
+            "date": "1-2 déc.",
+            "t": "Appli et site coupés",
             "ton": "neutre"
           },
           {
-            "date": "25 novembre",
-            "t": "HIBP prévient ses clients",
+            "date": "2 décembre",
+            "t": "Fuite confirmée",
             "ton": "cible"
           }
         ]
       },
       {
         "type": "parade",
-        "titre": "Ce que HIBP conseille",
+        "titre": "Si tu es client",
         "items": [
-          "Renouveler sa clé API depuis le tableau de bord",
-          "Mettre la nouvelle clé dans ses programmes (l'ancienne ne marche plus)",
-          "Regarder les journaux d'activité pour repérer un usage anormal"
+          "Change ton mot de passe de la banque, et partout où tu l'as réutilisé.",
+          "Ne donne jamais un code à un « conseiller » au téléphone.",
+          "Ne clique pas sur un lien reçu par SMS ou e-mail pour te connecter.",
+          "Appel suspect : raccroche et rappelle ton conseiller toi-même."
         ]
       }
     ]
   },
   {
-    "id": "2026-11-28-meett-toulouse",
-    "date": "2026-11-28",
-    "ts": "2026-11-28T07:44:10+01:00",
+    "id": "2026-12-05-linux-ipv6",
+    "date": "2026-12-05",
+    "ts": "2026-12-05T11:42:59+01:00",
     "cat": "Cyber",
-    "theme": "fuite",
+    "theme": "reseau",
     "importance": 2,
-    "titre": "MEETT Toulouse : des mots de passe volés en clair",
-    "resume": "Le parc des expositions de Toulouse, MEETT, confirme une fuite de données. Un pirate a utilisé une faille dans la boutique en ligne d'un de ses prestataires de billetterie et a lu sa base de données. MEETT l'a appris le 26 novembre.\n\nLe pirate a eu les noms, adresses e-mail, adresses postales et mots de passe des visiteurs, rangés en clair, sans aucun hachage. Il n'y avait pas de données bancaires. Les mots de passe ont été annulés, la CNIL prévenue et une plainte déposée.",
-    "pourquoi": "Un mot de passe rangé en clair se lit directement dès que la base est volée : c'est pour ça qu'on le stocke toujours haché. Et si tu as réutilisé ce mot de passe ailleurs, tous ces comptes sont en danger.",
-    "cours": "hachage",
-    "source": "FrenchBreaches",
-    "url": "https://frenchbreaches.com/alertes/meett-toulouse-cyberattaque-fuite-donnees-billetterie-mwz859tb4pp7h5a6wc",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Comment la fuite est arrivée",
-        "etapes": [
-          {
-            "t": "Boutique en ligne",
-            "d": "chez le prestataire de billetterie",
-            "ton": "cible"
-          },
-          {
-            "t": "Faille utilisée",
-            "d": "dans l'application de la boutique",
-            "ton": "attaque"
-          },
-          {
-            "t": "Base de données lue",
-            "d": "mots de passe en clair",
-            "ton": "attaque"
-          },
-          {
-            "t": "Mots de passe annulés",
-            "d": "serveurs isolés, CNIL prévenue",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Se protéger",
-        "items": [
-          "Choisir un nouveau mot de passe à la prochaine connexion à la billetterie",
-          "Changer ce mot de passe partout où tu l'as réutilisé",
-          "Se méfier des e-mails qui imitent MEETT ou Toulouse Événements",
-          "Côté développeur : ne jamais ranger un mot de passe sans le hacher"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-28-flandre-communes",
-    "date": "2026-11-28",
-    "ts": "2026-11-28T07:44:10+01:00",
-    "cat": "Cyber",
-    "theme": "fuite",
-    "importance": 2,
-    "titre": "Belgique : des données de communes flamandes volées",
-    "resume": "Des pirates disent avoir volé les données de 32 communes de Flandre, soit plus de 900 000 personnes. Ils seraient passés par une faille non corrigée sur un serveur de Total Waste Solutions, un prestataire qui gère des données pour le recyclage des déchets.\n\nLe gouvernement flamand a signalé l'incident au CCB, le centre de cybersécurité belge, le 16 novembre. Les fichiers contiendraient noms, adresses, dates de naissance et numéros du registre national. Les chiffres viennent des pirates et ne sont pas confirmés.",
-    "pourquoi": "Un seul prestataire mal protégé suffit à exposer des dizaines de communes : c'est l'attaque par la chaîne d'approvisionnement. Et une faille connue mais non corrigée reste la porte d'entrée la plus courante.",
-    "cours": "triade",
-    "source": "FrenchBreaches",
-    "url": "https://frenchbreaches.com/blog/cyberattaque-belgique-flandre-communes-fuite-donnees",
-    "schemas": [
-      {
-        "type": "cibles",
-        "titre": "Ce qui serait exposé",
-        "centre": {
-          "t": "Total Waste Solutions",
-          "d": "serveur avec une faille non corrigée",
-          "ton": "attaque"
-        },
-        "autour": [
-          {
-            "t": "Noms et adresses"
-          },
-          {
-            "t": "Dates de naissance"
-          },
-          {
-            "t": "Registre national",
-            "d": "numéro d'identité belge"
-          },
-          {
-            "t": "Cartes d'identité",
-            "d": "leurs numéros"
-          }
-        ]
-      },
-      {
-        "type": "chiffres",
-        "titre": "Les chiffres annoncés",
-        "items": [
-          {
-            "n": "32",
-            "t": "communes visées",
-            "ton": "cible"
-          },
-          {
-            "n": "900 568",
-            "t": "personnes (non confirmé)",
-            "ton": "attaque"
-          },
-          {
-            "n": "16 nov.",
-            "t": "signalement au CCB",
-            "ton": "neutre"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-27-nfs2root",
-    "date": "2026-11-27",
-    "ts": "2026-11-27T22:43:44+01:00",
-    "cat": "Cyber",
-    "theme": "faille",
-    "importance": 2,
-    "titre": "NFS2ROOT : une faille Linux trouvée par l'ANSSI",
-    "resume": "Une faille vieille de 12 ans (CVE-2026-99362) touche le serveur de fichiers réseau NFS du noyau Linux, présent depuis la version 3.16. Un pirate qui peut joindre le port TCP 2049 envoie des requêtes piégées qui font déborder une zone de mémoire, puis fait exécuter une commande avec les droits root quand il ferme la connexion.\n\nElle a été trouvée par Jérémy Jean, de l'ANSSI, qui a proposé le correctif en août. Aucune attaque n'est signalée pour l'instant. Il faut installer les noyaux corrigés (6.12.117, 6.18.61, 7.3.2) et redémarrer, ou fermer le port 2049 si on n'a pas besoin de NFS.",
-    "pourquoi": "C'est un dépassement de tampon en C dans le noyau : exactement le genre de bug qui arrive quand on écrit plus loin que la taille d'un tableau. Et elle a été trouvée par un chercheur de l'ANSSI, un des métiers de la cyber en France que tu peux viser.",
-    "cours": "serveur",
-    "source": "BleepingComputer",
-    "url": "https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Comment l'attaque marche",
-        "etapes": [
-          {
-            "t": "Port 2049 ouvert",
-            "d": "serveur NFS 4.1 ou 4.2 actif",
-            "ton": "cible"
-          },
-          {
-            "t": "Requêtes piégées",
-            "d": "la mémoire déborde",
-            "ton": "attaque"
-          },
-          {
-            "t": "Commande cachée",
-            "d": "posée dans la mémoire libérée",
-            "ton": "attaque"
-          },
-          {
-            "t": "Connexion fermée",
-            "d": "le noyau lance la commande en root",
-            "ton": "attaque"
-          },
-          {
-            "t": "Noyau à jour",
-            "d": "puis redémarrage",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Se protéger",
-        "items": [
-          "Mettre à jour le noyau de sa distribution, puis redémarrer",
-          "Limiter le port TCP 2049 aux machines de confiance",
-          "Arrêter le service nfs-server si on n'utilise pas NFS"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-27-pcloud",
-    "date": "2026-11-27",
-    "ts": "2026-11-27T22:43:44+01:00",
-    "cat": "Cyber",
-    "theme": "intrusion",
-    "importance": 2,
-    "titre": "pCloud : son gestionnaire de mots de passe attaqué",
-    "resume": "Dans la nuit du 26 au 27 novembre, des utilisateurs de pCloud Pass, le gestionnaire de mots de passe du service suisse pCloud, ont reçu une alerte « nouvel appareil connecté » pour un appareil inconnu nommé « pd », parfois même avec la double authentification activée.\n\npCloud confirme une attaque, qu'il dit contenue : des adresses e-mail d'un nombre limité d'utilisateurs ont été exposées et des connexions ont été tentées. Selon pCloud, les coffres sont chiffrés sur l'appareil avec le mot de passe maître, qu'il ne garde pas, donc les mots de passe n'ont pas été volés. On ne sait pas encore comment les pirates sont entrés.",
-    "pourquoi": "Le chiffrement « zero-knowledge » (chiffré sur ton appareil, la clé ne quitte jamais ta tête) est ce qui protège les mots de passe même quand les serveurs sont touchés. Et des adresses e-mail volées servent presque toujours ensuite à des faux messages de « support » : c'est le phishing.",
-    "cours": "phishing",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/pcloud-confirme-une-cyberattaque-contre-son-gestionnaire-de-mots-de-passe/",
-    "schemas": [
-      {
-        "type": "cibles",
-        "titre": "Ce qui est touché ou non",
-        "centre": {
-          "t": "pCloud Pass",
-          "d": "attaque contenue selon pCloud",
-          "ton": "attaque"
-        },
-        "autour": [
-          {
-            "t": "Adresses e-mail",
-            "d": "exposées (nombre limité)",
-            "ton": "attaque"
-          },
-          {
-            "t": "Connexions tentées",
-            "d": "appareil inconnu « pd »",
-            "ton": "attaque"
-          },
-          {
-            "t": "Coffres chiffrés",
-            "d": "intacts selon pCloud",
-            "ton": "defense"
-          },
-          {
-            "t": "Stockage pCloud",
-            "d": "non touché selon pCloud",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Si tu utilises pCloud Pass",
-        "items": [
-          "Déconnecter les appareils inconnus de son compte",
-          "Changer son mot de passe maître depuis l'appli ou le site officiel",
-          "Activer la double authentification",
-          "Se méfier des messages qui disent venir du support de pCloud"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-27-paruvendu",
-    "date": "2026-11-27",
-    "ts": "2026-11-27T22:43:44+01:00",
-    "cat": "Cyber",
-    "theme": "fuite",
-    "importance": 2,
-    "titre": "ParuVendu : des données d'utilisateurs exposées",
-    "resume": "Le site français de petites annonces ParuVendu a détecté et bloqué un accès non autorisé le 24 novembre. Il a prévenu la CNIL le 26, puis ses membres le 27.\n\nPeuvent être exposés : nom, prénom, e-mail, téléphone, ville ou adresse, mots de passe hachés et historiques de connexion, d'actions et de contacts sur le site. ParuVendu dit qu'aucune donnée de paiement n'est concernée. Le nombre de personnes touchées et la méthode des pirates ne sont pas connus.",
-    "pourquoi": "Le site garde les mots de passe sous forme hachée, pas en clair : c'est la règle de base que tu verras dans le cours sur le hachage. Avec des noms, des téléphones et l'historique des annonces, les pirates peuvent écrire de faux messages très crédibles aux vendeurs et aux acheteurs.",
-    "cours": "hachage",
-    "source": "FrenchBreaches",
-    "url": "https://frenchbreaches.com/alertes/paruvendu-cyberattaque-fuite-donnees-utilisateurs-mwz0kuc607gk9tp9vlx",
-    "schemas": [
-      {
-        "type": "dates",
-        "titre": "Les dates clés",
-        "items": [
-          {
-            "date": "24 novembre",
-            "t": "Accès détecté et bloqué",
-            "ton": "attaque"
-          },
-          {
-            "date": "26 novembre",
-            "t": "CNIL prévenue",
-            "ton": "defense"
-          },
-          {
-            "date": "27 novembre",
-            "t": "Membres prévenus",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "cibles",
-        "titre": "Les données exposées",
-        "centre": {
-          "t": "ParuVendu",
-          "d": "accès non autorisé",
-          "ton": "attaque"
-        },
-        "autour": [
-          {
-            "t": "Identité",
-            "d": "nom, prénom"
-          },
-          {
-            "t": "Contact",
-            "d": "e-mail, téléphone, ville"
-          },
-          {
-            "t": "Mots de passe hachés",
-            "d": "inutilisables selon le site"
-          },
-          {
-            "t": "Historiques",
-            "d": "connexions, actions, contacts"
-          },
-          {
-            "t": "Paiement",
-            "d": "non concerné selon le site",
-            "ton": "defense"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-27-todoist",
-    "date": "2026-11-27",
-    "ts": "2026-11-27T19:49:33+01:00",
-    "cat": "Cyber",
-    "theme": "intrusion",
-    "importance": 2,
-    "titre": "Todoist : un pirate entré par un accès de développeur",
-    "resume": "L'appli de listes de tâches Todoist confirme une intrusion les 22 et 23 novembre. Le pirate a utilisé un identifiant de développeur volé, lié au système qui stocke le code source, puis a modifié des automatisations dans trois dépôts pour obtenir d'autres accès, jusqu'à un compte administrateur et l'infrastructure cloud.\n\nIl a téléchargé les e-mails et les mots de passe hachés (SHA1 salé) d'environ 6 % des utilisateurs, surtout de vieux comptes. Il a aussi fouillé les tâches pour trouver des clés d'API et des jetons. Todoist a retiré SHA1, désactivé ces mots de passe et révoqué les jetons.",
-    "pourquoi": "Un seul identifiant de développeur volé a suffi pour remonter jusqu'à l'administration : c'est pour ça qu'on ne laisse jamais traîner un jeton GitHub ou un mot de passe dans son code. Et SHA1, même salé, est trop rapide à casser : tu verras dans le cours sur le hachage pourquoi on préfère des algorithmes lents comme bcrypt.",
-    "cours": "hachage",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/todoist-une-cyberattaque-expose-les-donnees-de-milliers-dutilisateurs/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Comment le pirate est monté",
-        "etapes": [
-          {
-            "t": "Identifiant volé",
-            "d": "accès dev au code source",
-            "ton": "attaque"
-          },
-          {
-            "t": "3 dépôts modifiés",
-            "d": "pour voler d'autres accès",
-            "ton": "attaque"
-          },
-          {
-            "t": "Compte administrateur",
-            "d": "puis le cloud et les bases",
-            "ton": "attaque"
-          },
-          {
-            "t": "Fichier téléchargé",
-            "d": "comptes de 6 % des utilisateurs",
-            "ton": "attaque"
-          },
-          {
-            "t": "Alerte et riposte",
-            "d": "jetons révoqués, SHA1 retiré",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "dates",
-        "titre": "Les dates clés (heure UTC)",
-        "items": [
-          {
-            "date": "22 nov. 14h",
-            "t": "Premier usage de l'accès",
-            "ton": "attaque"
-          },
-          {
-            "date": "23 nov. 12h",
-            "t": "Données des comptes copiées",
-            "ton": "attaque"
-          },
-          {
-            "date": "23 nov. 17h",
-            "t": "Faux compte admin détecté",
-            "ton": "defense"
-          },
-          {
-            "date": "24 novembre",
-            "t": "Jetons révoqués, alertes",
-            "ton": "defense"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-27-buffalo-grill",
-    "date": "2026-11-27",
-    "ts": "2026-11-27T19:49:33+01:00",
-    "cat": "Cyber",
-    "theme": "fuite",
-    "importance": 2,
-    "titre": "Buffalo Grill alerte ses clients après un incident chez Brevo",
-    "resume": "La chaîne de restaurants Buffalo Grill prévient tous ses clients : quelqu'un a eu accès sans autorisation à l'outil de Brevo, l'entreprise française qui envoie ses e-mails. Noms, e-mails, téléphones et codes postaux ont pu être exposés, mais pas les données bancaires ni les mots de passe.\n\nBuffalo Grill dit qu'une dizaine de clients seraient touchés, sans savoir lesquels, d'où l'alerte générale. Brevo avait déjà reconnu en septembre une faille dans sa connexion SSO, qui avait touché 138 comptes clients ; le lien entre les deux n'est pas confirmé.",
-    "pourquoi": "C'est une attaque par un sous-traitant : l'entreprise n'est pas piratée elle-même, mais un prestataire qui a ses données. Avec un nom, un e-mail et un téléphone, un pirate peut écrire des messages de phishing très crédibles, comme tu le vois dans le cours sur le phishing.",
-    "cours": "phishing",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/buffalo-grill-la-cyberattaque-chez-brevo-pousse-lenseigne-a-alerter-tous-ses-clients/",
-    "schemas": [
-      {
-        "type": "cibles",
-        "titre": "Ce qui a pu être exposé",
-        "centre": {
-          "t": "Outil Brevo",
-          "d": "envoi d'e-mails de Buffalo Grill",
-          "ton": "attaque"
-        },
-        "autour": [
-          {
-            "t": "Nom et prénom"
-          },
-          {
-            "t": "Adresse e-mail"
-          },
-          {
-            "t": "Téléphone"
-          },
-          {
-            "t": "Code postal"
-          },
-          {
-            "t": "Pas de carte bancaire",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Se protéger du phishing qui suit",
-        "items": [
-          "Se méfier d'une promo ou d'un remboursement inattendu",
-          "Vérifier l'adresse de l'expéditeur avant de cliquer",
-          "Aller sur le site en tapant soi-même l'adresse"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-27-cloud-one",
-    "date": "2026-11-27",
-    "ts": "2026-11-27T14:50:06+01:00",
-    "cat": "Cyber",
-    "theme": "cloud",
-    "importance": 2,
-    "titre": "Armée de l'air américaine : son cloud Cloud One piraté",
-    "resume": "Selon l'agence Reuters, des pirates sont entrés dans Cloud One, la grande plateforme cloud de l'armée de l'air des États-Unis. Elle regroupe des services de Microsoft, Amazon, Oracle et Google, et fait tourner des dizaines d'applications : personnel, paie, logistique, suivi des munitions.\n\nL'intrusion a été découverte ces dernières semaines, pendant une mise à jour du système. D'après une source, les pirates ont utilisé une faille logicielle pour atteindre la couche centrale qui gère la plateforme. On ne sait pas encore qui ils sont ni si des données ont été volées.",
-    "pourquoi": "Dans le cloud, celui qui contrôle la console de gestion contrôle tout ce qui tourne dessus : c'est pour ça que ces comptes d'administration sont les plus protégés. Les mesures prises ici (bloquer les changements, retirer des droits d'administrateur) sont le réflexe de défense quand on ne connaît pas encore l'étendue d'une intrusion.",
-    "cours": "cloud",
-    "source": "Gulf News (d'après Reuters)",
-    "url": "https://gulfnews.com/world/americas/hackers-breach-one-of-us-militarys-largest-cloud-computing-platforms-putting-sensitive-military-data-at-risk-1.500763342",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Comment l'intrusion s'est passée",
-        "etapes": [
-          {
-            "t": "Faille logicielle",
-            "d": "laquelle : pas encore connue",
-            "ton": "attaque"
-          },
-          {
-            "t": "Couche de gestion atteinte",
-            "d": "le cœur de la plateforme",
-            "ton": "attaque"
-          },
-          {
-            "t": "Découverte",
-            "d": "pendant une mise à jour",
-            "ton": "neutre"
-          },
-          {
-            "t": "Réaction",
-            "d": "migrations et mises à jour gelées",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "cibles",
-        "titre": "Ce qui tourne sur Cloud One",
-        "centre": {
-          "t": "Cloud One",
-          "d": "Microsoft, Amazon, Oracle, Google",
-          "ton": "cible"
-        },
-        "autour": [
-          {
-            "t": "Dossiers du personnel"
-          },
-          {
-            "t": "Paie"
-          },
-          {
-            "t": "Logistique, maintenance"
-          },
-          {
-            "t": "Suivi des munitions",
-            "d": "plus de 200 sites"
-          },
-          {
-            "t": "Données radar"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-27-opco-ep",
-    "date": "2026-11-27",
-    "ts": "2026-11-27T14:50:06+01:00",
-    "cat": "Cyber",
-    "theme": "intrusion",
-    "importance": 2,
-    "titre": "OPCO EP coupe ses services après une cyberattaque",
-    "resume": "OPCO EP, l'organisme d'État qui finance la formation et gère les contrats d'apprentissage de 442 700 entreprises françaises (pharmacies, boulangeries, cabinets médicaux…), dit faire face à un incident de cybersécurité. Il a lui-même coupé l'accès à plusieurs plateformes et les rouvre petit à petit.\n\nLes portails des entreprises, des centres de formation et des apprentis étaient inaccessibles le 26 novembre. Aucun vol de données n'est confirmé et aucun groupe de pirates n'a revendiqué l'attaque pour l'instant.",
-    "pourquoi": "Couper soi-même ses services pour contenir une attaque, c'est une décision classique de l'équipe de réponse à incident : on perd du service, mais on empêche l'attaquant d'aller plus loin. Et un futur apprenti ou alternant passe souvent par un OPCO : un faux e-mail « OPCO » qui demande un RIB ou un mot de passe, c'est du phishing.",
-    "cours": "phishing",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/cyberattaque-chez-opco-ep-lorganisme-qui-accompagne-442-700-entreprises-francaises-suspend-ses-services/",
-    "schemas": [
-      {
-        "type": "chiffres",
-        "titre": "OPCO EP en chiffres",
-        "items": [
-          {
-            "n": "442 700",
-            "t": "entreprises suivies",
-            "ton": "cible"
-          },
-          {
-            "n": "2,5 M",
-            "t": "salariés concernés",
-            "ton": "cible"
-          },
-          {
-            "n": "4",
-            "t": "portails inaccessibles",
-            "ton": "attaque"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Si tu reçois un message « OPCO »",
-        "items": [
-          "Ne jamais changer un RIB sur simple demande par e-mail",
-          "Ne jamais envoyer ton identifiant ou ton mot de passe",
-          "Vérifier en passant par le site officiel, pas par le lien reçu"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-27-drupal-sa019",
-    "date": "2026-11-27",
-    "ts": "2026-11-27T11:43:26+01:00",
-    "cat": "Cyber",
-    "theme": "faille",
-    "importance": 2,
-    "titre": "Drupal : une nouvelle faille déjà exploitée",
-    "resume": "Drupal, un logiciel très utilisé pour faire des sites web, publie un deuxième correctif pour son installeur (CVE-2026-136716, alerte SA-CORE-2026-019). Le premier correctif, sorti une semaine plus tôt, laissait encore des chemins d'attaque ouverts sur les sites mal ou pas complètement installés.\n\nDrupal dit que la faille est déjà exploitée : un pirate peut prendre le contrôle du site. Il faut passer en version 10.6.23, 11.3.23 ou 11.4.14, ou au moins bloquer l'accès à la page /core/install.php, puis vérifier le compte administrateur n° 1 et les journaux.",
-    "pourquoi": "Un correctif peut être incomplet : les attaquants regardent ce qui a été changé et cherchent le chemin oublié, c'est un réflexe de pentesteur. Lire les journaux pour trouver une connexion anormale, c'est le travail de défense vu dans le cours sur les logs.",
-    "cours": "logs",
-    "source": "BleepingComputer",
-    "url": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Pourquoi un 2e correctif",
-        "etapes": [
-          {
-            "t": "1re faille de l'installeur",
-            "d": "CVE-2026-132165, corrigée",
-            "ton": "attaque"
-          },
-          {
-            "t": "Correctif incomplet",
-            "d": "installations inhabituelles",
-            "ton": "cible"
-          },
-          {
-            "t": "Nouvelle faille exploitée",
-            "d": "CVE-2026-136716",
-            "ton": "attaque"
-          },
-          {
-            "t": "2e correctif publié",
-            "d": "10.6.23, 11.3.23, 11.4.14",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Ce que doit faire un admin",
-        "items": [
-          "Mettre Drupal à jour vers une version corrigée",
-          "Sinon, bloquer l'accès à /core/install.php",
-          "Vérifier l'e-mail du compte administrateur n° 1",
-          "Chercher dans les journaux des accès ou changements anormaux"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-27-sap-github",
-    "date": "2026-11-27",
-    "ts": "2026-11-27T11:43:26+01:00",
-    "cat": "Cyber",
-    "theme": "intrusion",
-    "importance": 2,
-    "titre": "SAP : des pirates sur son GitHub",
-    "resume": "SAP, le géant allemand des logiciels d'entreprise, confirme une activité suspecte dans son informatique et mène une enquête. Selon le journal Der Spiegel, des pirates ont utilisé des jetons de connexion volés à des employés pour copier et modifier du code source sur GitHub.\n\nSelon la presse, SAP a limité l'accès à GitHub, arrêté certaines tâches automatiques et changé ses clés de signature. SAP dit n'avoir vu aucun accès aux données de ses clients ; ces détails techniques ne sont pas confirmés par l'entreprise.",
-    "pourquoi": "Un jeton GitHub volé suffit à toucher au code, comme dans l'affaire 1Password de cette semaine : c'est pour ça qu'on donne aux jetons le moins de droits possible, comme celui de ta synchro Labo 42. Protéger son compte Git fait partie du métier de développeur.",
-    "cours": "git",
-    "source": "Le Monde Informatique",
-    "url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-chez-sap-des-soupcons-d-acces-au-code-source-sur-github",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Ce que rapporte la presse",
-        "etapes": [
-          {
-            "t": "Jetons d'employés volés",
-            "d": "selon Der Spiegel",
-            "ton": "attaque"
-          },
-          {
-            "t": "Accès à GitHub",
-            "d": "code copié et modifié",
-            "ton": "attaque"
-          },
-          {
-            "t": "Activité suspecte détectée",
-            "d": "enquête « Project Granite »",
-            "ton": "cible"
-          },
-          {
-            "t": "Accès limités, clés changées",
-            "d": "selon Handelsblatt",
-            "ton": "defense"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-27-pages",
-    "date": "2026-11-27",
-    "ts": "2026-11-27T07:43:48+01:00",
-    "cat": "Cyber",
-    "theme": "fuite",
-    "importance": 2,
-    "titre": "Thés Pagès : la boutique en ligne piratée",
-    "resume": "Pagès, une marque française de thés et d'infusions, a confirmé une cyberattaque contre sa boutique en ligne pages.fr. Le 20 novembre, un pirate a utilisé une faille chez un prestataire technique (non nommé) : du 20 au 23 novembre, un script malveillant a été ajouté sur plusieurs pages du site.\n\nLes noms, adresses, e-mails, numéros de téléphone et historiques de commandes des clients étaient accessibles. Pagès dit que ses serveurs et les mots de passe n'ont pas été touchés, et que les paiements passent par Apple Pay, PayPal et Payplug. Les clients qui ont acheté pendant ces jours doivent surveiller leurs relevés bancaires et se méfier des faux messages.",
-    "pourquoi": "Glisser un script dans une page web pour espionner les visiteurs est une attaque côté client, celle qu'on étudie dans la partie « Web - Client » de Root-Me. Les données volées servent ensuite à des messages piégés très crédibles, ce que montre le cours sur le phishing.",
-    "cours": "phishing",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/pages-une-cyberattaque-expose-les-donnees-clients-et-menace-les-paiements-en-ligne/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Comment le site a été piégé",
-        "etapes": [
-          {
-            "t": "Faille d'un prestataire",
-            "d": "exploitée le 20 novembre",
-            "ton": "attaque"
-          },
-          {
-            "t": "Script malveillant ajouté",
-            "d": "sur plusieurs pages du site",
-            "ton": "attaque"
-          },
-          {
-            "t": "Données clients exposées",
-            "d": "du 20 au 23 novembre",
-            "ton": "cible"
-          },
-          {
-            "t": "Clients prévenus",
-            "d": "surveiller banque et e-mails",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "cibles",
-        "titre": "Ce qui était accessible",
-        "centre": {
-          "t": "Boutique pages.fr",
-          "d": "script ajouté du 20 au 23/11",
-          "ton": "attaque"
-        },
-        "autour": [
-          {
-            "t": "Noms et adresses"
-          },
-          {
-            "t": "E-mails"
-          },
-          {
-            "t": "Téléphones"
-          },
-          {
-            "t": "Historique des commandes"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-27-cisa-10-failles",
-    "date": "2026-11-27",
-    "ts": "2026-11-27T07:43:48+01:00",
-    "cat": "Cyber",
-    "theme": "faille",
-    "importance": 2,
-    "titre": "10 failles exploitées ajoutées à la liste de la CISA",
-    "resume": "Le 25 novembre, la CISA (l'agence américaine de cybersécurité) a ajouté 10 failles à sa liste des failles déjà exploitées par des pirates. Elles touchent Mitel MiCollab (messagerie d'entreprise), Xen Orchestra (gestion de machines virtuelles), des routeurs Juniper et des automates Danfoss qui pilotent le froid dans des supermarchés.\n\nDans Xen Orchestra (CVE-2026-133469, 9,8/10), un faux jeton vide suffit pour agir en administrateur. Chez Juniper (CVE-2026-103406, 9,8/10), un nom de machine piégé fait exécuter des commandes en root. Les failles Danfoss auraient servi contre des supermarchés européens, attaques que la France attribue à un groupe lié à l'Iran.",
-    "pourquoi": "Ces failles visent des outils d'administration réseau et de virtualisation, ceux que gère un architecte réseau. Elles montrent pourquoi on n'expose jamais une interface d'administration sur Internet, une règle que tu pratiqueras avec le pare-feu de Born2beroot.",
-    "cours": "parefeu",
+    "titre": "Linux : une faille de 21 ans trompe le pare-feu",
+    "resume": "Une faille critique (CVE-2026-139281, note 9,1/10 chez Red Hat) touche le suivi des connexions de Netfilter, la partie du noyau Linux qui sert au pare-feu. Elle est présente depuis le noyau 2.6.15, sorti en janvier 2006.\n\nLe code range la position d'un champ dans une variable qui ne peut pas dépasser 255. Avec une longue chaîne d'en-têtes IPv6 fragmentés, la valeur déborde et le pare-feu croit voir un paquet pour un port autorisé (53) alors que le noyau le livre à un autre (9999). Les noyaux corrigés sortent depuis fin novembre ; aucune attaque n'est confirmée.",
+    "pourquoi": "C'est un débordement d'entier en C, l'erreur de type que tu apprendras à repérer à la Piscine : une variable trop petite pour la valeur qu'on y met. Elle montre aussi qu'un pare-feu ne protège que si le noyau lit les paquets réseau sans se tromper.",
+    "cours": "",
     "source": "The Hacker News",
-    "url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html",
-    "schemas": [
-      {
-        "type": "cibles",
-        "titre": "Les produits touchés",
-        "centre": {
-          "t": "10 failles exploitées",
-          "d": "ajoutées le 25 novembre",
-          "ton": "attaque"
-        },
-        "autour": [
-          {
-            "t": "Mitel MiCollab",
-            "d": "messagerie d'entreprise"
-          },
-          {
-            "t": "Xen Orchestra",
-            "d": "machines virtuelles"
-          },
-          {
-            "t": "Juniper",
-            "d": "routeurs"
-          },
-          {
-            "t": "Danfoss",
-            "d": "froid des supermarchés"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Se protéger",
-        "items": [
-          "Installer les correctifs (MiCollab 10.3.0.18, Xen Orchestra 6.9.2)",
-          "Couper l'accès depuis Internet aux interfaces d'administration",
-          "Passer par un VPN pour administrer à distance",
-          "Lire les journaux : un correctif n'efface pas une intrusion"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-26-afp",
-    "date": "2026-11-26",
-    "ts": "2026-11-26T22:43:14+01:00",
-    "cat": "Cyber",
-    "theme": "intrusion",
-    "importance": 2,
-    "titre": "L'AFP coupe sa plateforme après une cyberattaque",
-    "resume": "L'Agence France-Presse (AFP) fournit des dépêches, des photos et des vidéos aux médias du monde entier. Dans la nuit du 25 au 26 novembre, à partir de 1 h 30, des pirates ont attaqué AFP Forum, la plateforme où ses clients consultent et téléchargent ces contenus.\n\nDès que l'intrusion a été repérée, les équipes de l'AFP ont isolé la plateforme, qui reste fermée par précaution. L'agence ne sait pas encore qui est derrière l'attaque ni si des données ont été volées : des experts extérieurs analysent ce qui s'est passé.",
-    "pourquoi": "Isoler tout de suite le système touché, c'est le premier réflexe de la réponse à incident, le métier de défense qui t'intéresse. Le cours sur les journaux (logs) montre comment les défenseurs repèrent une intrusion comme celle-ci.",
-    "cours": "logs",
-    "source": "Clubic",
-    "url": "https://www.clubic.com/actualite-641320-l-afp-coupe-l-acces-a-sa-plateforme-apres-une-cyberattaque.html",
+    "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
     "schemas": [
       {
         "type": "chaine",
-        "titre": "Comment l'AFP a réagi",
+        "titre": "Comment le pare-feu est trompé",
         "etapes": [
           {
-            "t": "Attaque à 1 h 30",
-            "d": "nuit du 25 au 26 novembre",
+            "t": "Paquet IPv6 fragmenté",
+            "d": "Longue chaîne d'en-têtes",
             "ton": "attaque"
           },
           {
-            "t": "Intrusion repérée",
-            "d": "sur la plateforme AFP Forum",
+            "t": "Position > 255",
+            "d": "La variable déborde",
+            "ton": "attaque"
+          },
+          {
+            "t": "Mauvais octet modifié",
+            "d": "Pendant le réassemblage",
+            "ton": "attaque"
+          },
+          {
+            "t": "Port 53 vu, 9999 livré",
+            "d": "Le pare-feu est contourné",
             "ton": "cible"
           },
           {
-            "t": "Plateforme isolée",
-            "d": "coupée du reste, fermée",
+            "t": "Noyau mis à jour",
+            "d": "Ex. 6.18.65, 6.12.119",
             "ton": "defense"
-          },
-          {
-            "t": "Enquête en cours",
-            "d": "avec des experts extérieurs",
-            "ton": "neutre"
           }
         ]
       },
-      {
-        "type": "cibles",
-        "titre": "Ce qui est touché",
-        "centre": {
-          "t": "AFP Forum",
-          "d": "fermée par précaution",
-          "ton": "attaque"
-        },
-        "autour": [
-          {
-            "t": "Médias clients",
-            "d": "solutions de secours proposées"
-          },
-          {
-            "t": "Dépêches",
-            "d": "consultées par les clients"
-          },
-          {
-            "t": "Photos et vidéos",
-            "d": "téléchargées par les clients"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-26-alexandre-de-paris",
-    "date": "2026-11-26",
-    "ts": "2026-11-26T19:44:28+01:00",
-    "cat": "Cyber",
-    "theme": "fuite",
-    "importance": 2,
-    "titre": "Alexandre de Paris : 87 000 clients dans une fuite",
-    "resume": "Alexandre de Paris est une marque française d'accessoires de luxe pour les cheveux. Le 25 novembre, un pirate qui se fait appeler « Chimera » a publié une archive de 2,39 Go qu'il dit avoir volée. Cyberattaque.org l'a analysée : 87 837 adresses e-mail différentes, des noms, adresses, téléphones, dates de naissance, commandes et factures.\n\nLes 21 108 comptes clients ont un mot de passe rangé sous forme d'empreinte MD5, un hachage ancien et facile à casser. Les données vont de 2011 à 2020 : ce serait une vieille sauvegarde, peut-être liée au piratage d'une agence web lyonnaise, mais rien n'est prouvé et la marque n'a rien confirmé.",
-    "pourquoi": "Cette fuite montre pourquoi on ne garde jamais un mot de passe en clair ni avec un hachage rapide comme MD5 : c'est exactement ce que tu verras dans le cours sur le hachage. Elle rappelle aussi qu'une vieille sauvegarde oubliée reste une cible.",
-    "cours": "hachage",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/cyberattque-alexandre-de-paris-90-000-emails-et-21-000-mots-de-passe-en-fuite/",
-    "schemas": [
       {
         "type": "chiffres",
-        "titre": "Ce que contient l'archive",
+        "titre": "En chiffres",
         "items": [
           {
-            "n": "87 837",
-            "t": "adresses e-mail différentes",
+            "n": "9,1/10",
+            "t": "Note de gravité (Red Hat)",
             "ton": "attaque"
           },
           {
-            "n": "21 108",
-            "t": "comptes avec empreinte MD5",
-            "ton": "attaque"
-          },
-          {
-            "n": "173 146",
-            "t": "commandes",
-            "ton": "cible"
-          },
-          {
-            "n": "2011-20",
-            "t": "années des données",
+            "n": "21 ans",
+            "t": "Âge du code fautif",
             "ton": "neutre"
+          },
+          {
+            "n": "255",
+            "t": "Valeur max de la variable",
+            "ton": "cible"
           }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Si tu étais client",
-        "items": [
-          "Changer ce mot de passe partout où tu l'as réutilisé.",
-          "Se méfier des faux messages de livraison ou de remboursement.",
-          "Utiliser un mot de passe différent pour chaque site."
         ]
       }
     ]
   },
   {
-    "id": "2026-11-26-geoserver",
-    "date": "2026-11-26",
-    "ts": "2026-11-26T19:44:28+01:00",
-    "cat": "Cyber",
+    "id": "2026-12-05-teamcity",
+    "date": "2026-12-05",
+    "ts": "2026-12-05T11:42:59+01:00",
+    "cat": "Dev",
     "theme": "faille",
     "importance": 2,
-    "titre": "GeoServer : deux failles visées par des pirates",
-    "resume": "GeoServer est un serveur web open source, écrit en Java, qui sert des cartes et des données géographiques. Le 24 novembre, ses développeurs ont publié plusieurs failles, dont CVE-2026-120705 (lire des fichiers du serveur sans être connecté, note 8,6) et CVE-2026-129243 (appeler des fonctions protégées sans autorisation, 8,8).\n\nLe 25 novembre au matin, la société watchTowr a vu des pirates tester deux de ces failles sur ses serveurs pièges. Des chercheurs montrent qu'en enchaînant cinq failles, on pourrait prendre le contrôle du serveur. Il faut passer en version 2.27.7, 2.28.6 ou 3.0.2.",
-    "pourquoi": "C'est un exemple concret de « chaîne » : plusieurs petites failles mises bout à bout donnent un contrôle total, comme dans les CTF. On y retrouve aussi les requêtes HTTP et les droits d'accès que tu étudies.",
-    "cours": "http",
-    "source": "The Hacker News",
-    "url": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html",
+    "titre": "TeamCity : une faille visée un jour après l'alerte",
+    "resume": "TeamCity, l'outil de JetBrains qui compile, teste et déploie automatiquement le code des développeurs, a une faille critique (CVE-2026-136858) dans sa version installée chez soi. JetBrains l'a publiée le 2 décembre ; un jour plus tard, la société watchTowr a vu des pirates essayer de l'exploiter.\n\nUn attaquant peut se faire passer pour un « agent de build » déjà connu du serveur, dont le numéro commence souvent à 1 et se devine facilement. Il récupère alors les tâches de cet agent, avec les mots de passe qu'elles contiennent, et peut renvoyer des fichiers modifiés. Les versions 2026.1.7, 2026.2.3 et 2026.3 corrigent le problème.",
+    "pourquoi": "Les outils qui fabriquent le logiciel sont une cible de choix : en les piratant, on piège tout ce qu'ils produisent. Ça montre aussi pourquoi un identifiant facile à deviner (1, 2, 3…) ne doit jamais servir de preuve d'identité.",
+    "cours": "",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
     "schemas": [
       {
         "type": "chaine",
-        "titre": "La chaîne décrite par les chercheurs",
+        "titre": "Comment l'attaque fonctionne",
         "etapes": [
           {
-            "t": "Chemin du serveur révélé",
-            "d": "Message d'erreur trop bavard",
+            "t": "Numéro d'agent deviné",
+            "d": "Il commence souvent à 1",
             "ton": "attaque"
           },
           {
-            "t": "Fonctions protégées",
-            "d": "Appelées sans autorisation",
+            "t": "Faux agent connecté",
+            "d": "Le serveur lui fait confiance",
             "ton": "attaque"
           },
           {
-            "t": "Fichiers lus",
-            "d": "Sans être connecté",
-            "ton": "attaque"
-          },
-          {
-            "t": "Session admin forgée",
-            "d": "Clé « geoserver » codée en dur",
-            "ton": "attaque"
+            "t": "Tâches volées",
+            "d": "Mots de passe exposés",
+            "ton": "cible"
           },
           {
             "t": "Mise à jour",
-            "d": "2.27.7, 2.28.6 ou 3.0.2",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "chiffres",
-        "titre": "Les deux failles testées",
-        "items": [
-          {
-            "n": "8,6/10",
-            "t": "lecture de fichiers",
-            "ton": "attaque"
-          },
-          {
-            "n": "6,9/10",
-            "t": "fuite du chemin des données",
-            "ton": "attaque"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-26-fincen",
-    "date": "2026-11-26",
-    "ts": "2026-11-26T19:44:28+01:00",
-    "cat": "Cyber",
-    "theme": "intrusion",
-    "importance": 2,
-    "titre": "États-Unis : le service anti-blanchiment piraté",
-    "resume": "Le FinCEN est le service du Trésor américain qui lutte contre le blanchiment d'argent : les banques lui envoient leurs déclarations d'opérations suspectes. Il a annoncé un « accès non autorisé à une partie limitée de ses systèmes » et en a coupé certains par précaution.\n\nLe site de dépôt des déclarations est perturbé, et les dates limites sont repoussées au 30 décembre. Selon The Register, rien ne montre pour l'instant que les bases de données ont été lues. L'enquête est menée avec le FBI et la CISA.",
-    "pourquoi": "Couper des systèmes pour contenir une intrusion, puis enquêter avec des experts, c'est le travail de la réponse à incident, un des métiers de la défense. Les journaux (logs) servent ensuite à savoir ce que l'intrus a touché.",
-    "cours": "logs",
-    "source": "The Register",
-    "url": "https://www.theregister.com/security/2026/11/25/us-treasury-financial-crimes-unit-becomes-latest-fed-breach-victim/5312165",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Comment le FinCEN réagit",
-        "etapes": [
-          {
-            "t": "Accès non autorisé",
-            "d": "Une partie des systèmes",
-            "ton": "attaque"
-          },
-          {
-            "t": "Systèmes coupés",
-            "d": "Par précaution",
-            "ton": "defense"
-          },
-          {
-            "t": "Dépôts perturbés",
-            "d": "Site BSA E-Filing",
-            "ton": "cible"
-          },
-          {
-            "t": "Enquête",
-            "d": "Avec le FBI et la CISA",
-            "ton": "defense"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-26-wp-connect",
-    "date": "2026-11-26",
-    "ts": "2026-11-26T14:43:40+01:00",
-    "cat": "Cyber",
-    "theme": "intrusion",
-    "importance": 2,
-    "titre": "WP Connect : 6 extensions WordPress piégées",
-    "resume": "WP Connect est un éditeur nantais d'extensions pour WordPress, le logiciel qui fait tourner beaucoup de sites. Le soir du 22 novembre, un pirate a utilisé le jeton GitHub d'un partenaire de développement pour ajouter une porte dérobée dans le code de six extensions gratuites (dont Air WP Sync), installées sur plus de 3 600 sites. L'outil automatique de l'éditeur a ensuite envoyé ces 9 versions piégées vers WordPress.org.\n\nLa porte dérobée pouvait exécuter des commandes, lire la base de données et voler les mots de passe chiffrés. Selon WP Connect, le contrôle de WordPress.org a bloqué ces versions avant leur diffusion : qui a installé une version d'avant le 22 novembre n'a rien à faire. Seules les copies téléchargées directement depuis GitHub sont à risque.",
-    "pourquoi": "Tout est parti d'un seul jeton GitHub volé : c'est ce que tu utiliseras pour pousser ton code, et c'est pour ça qu'un jeton doit avoir le moins de droits possible et ne jamais traîner dans un fichier. Cette attaque « par la chaîne d'approvisionnement » vise le code d'un développeur pour toucher tous ses utilisateurs d'un coup.",
-    "cours": "ssh",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/wp-connect-un-hacker-piege-six-extensions-wordpress-de-lediteur-francais-et-menace-3-600-sites/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Du jeton volé aux sites WordPress",
-        "etapes": [
-          {
-            "t": "Jeton GitHub volé",
-            "d": "Celui d'un partenaire",
-            "ton": "attaque"
-          },
-          {
-            "t": "Code piégé poussé",
-            "d": "6 extensions, 9 versions",
-            "ton": "attaque"
-          },
-          {
-            "t": "Envoi automatique",
-            "d": "Vers WordPress.org",
-            "ton": "attaque"
-          },
-          {
-            "t": "Versions bloquées",
-            "d": "Contrôle de WordPress.org",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Protéger son code et ses jetons",
-        "items": [
-          "Donner à chaque jeton GitHub le moins de droits possible.",
-          "Ne jamais écrire un jeton dans un fichier poussé sur Git.",
-          "Révoquer tout de suite un jeton qui a pu fuiter.",
-          "Installer les extensions depuis le site officiel, pas un ZIP."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-26-fifa",
-    "date": "2026-11-26",
-    "ts": "2026-11-26T14:43:40+01:00",
-    "cat": "Cyber",
-    "theme": "rancon",
-    "importance": 2,
-    "titre": "La FIFA confirme une cyberattaque",
-    "resume": "La FIFA, qui organise la Coupe du monde de football, a confirmé le 25 novembre qu'un accès non autorisé a touché « un ensemble limité » de données personnelles et professionnelles. Elle travaille avec la police.\n\nLe groupe de pirates Handsome Boy Hacking Club dit avoir volé plus de 12 Go de documents et les a publiés après l'échec du chantage, pour de l'argent. Il parle de pièces d'identité, de documents financiers et de contrats de sponsors du Mondial 2026, mais la FIFA n'a pas confirmé cette liste.",
-    "pourquoi": "C'est le schéma classique du vol de données avec chantage : voler, menacer de publier, puis publier si la victime ne paie pas. En défense, on apprend à repérer ce genre de sortie de données dans les journaux (les logs) avant qu'il soit trop tard.",
-    "cours": "logs",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/la-fifa-confirme-une-cyberattaque-plus-de-12-go-de-documents-confidentiels-revendiques/",
-    "schemas": [
-      {
-        "type": "dates",
-        "titre": "Du chantage à la confirmation",
-        "items": [
-          {
-            "date": "20 novembre",
-            "t": "FIFA sur le site des pirates",
-            "ton": "attaque"
-          },
-          {
-            "date": "Ensuite",
-            "t": "Données publiées",
-            "ton": "attaque"
-          },
-          {
-            "date": "25 novembre",
-            "t": "La FIFA confirme l'accès",
-            "ton": "neutre"
-          }
-        ]
-      },
-      {
-        "type": "cibles",
-        "titre": "Ce que les pirates disent avoir pris",
-        "centre": {
-          "t": "FIFA",
-          "d": "Plus de 12 Go revendiqués",
-          "ton": "attaque"
-        },
-        "autour": [
-          {
-            "t": "Pièces d'identité"
-          },
-          {
-            "t": "Documents financiers"
-          },
-          {
-            "t": "Contrats de sponsors",
-            "d": "Coupe du monde 2026"
-          },
-          {
-            "t": "Documents juridiques"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-26-nginx2root",
-    "date": "2026-11-26",
-    "ts": "2026-11-26T11:44:34+01:00",
-    "cat": "Cyber",
-    "theme": "faille",
-    "importance": 2,
-    "titre": "NGINX : une faille HTTP/2 serait exploitée",
-    "resume": "NGINX est un serveur web qui fait tourner une très grande partie des sites d'Internet. Le 26 novembre, l'agence de cybersécurité de Singapour (CSA) a alerté : la faille CVE-2026-123007, surnommée « nginx2root », serait exploitée par des pirates. Elle est dans la gestion du protocole HTTP/2 et peut faire planter le serveur, abîmer sa mémoire et parfois exécuter du code à distance.\n\nLa faille avait été publiée le 18 novembre par Rapid7 et F5, avec un code d'attaque public. L'attaque demande d'envoyer environ 128 Go de trafic HTTP/2. Les correctifs existent : NGINX 1.30.7 ou 1.31.9 (et NGINX Plus 37.0.8.1 ou 37.3.0.1).",
-    "pourquoi": "C'est un débordement de mémoire dans du code C : un compteur passe sous zéro, une taille devient négative et le programme écrit là où il ne devrait pas. C'est exactement le genre d'erreur que la Norme et la rigueur de 42 t'apprennent à éviter avec les tailles et les pointeurs.",
-    "cours": "http",
-    "source": "CSA Singapour",
-    "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-168/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Comment marche nginx2root",
-        "etapes": [
-          {
-            "t": "Serveur NGINX en HTTP/2",
-            "d": "Joignable depuis Internet",
-            "ton": "cible"
-          },
-          {
-            "t": "Énorme trafic HTTP/2",
-            "d": "Environ 128 Go envoyés",
-            "ton": "attaque"
-          },
-          {
-            "t": "Compteur sous zéro",
-            "d": "Taille de tampon négative",
-            "ton": "attaque"
-          },
-          {
-            "t": "Mémoire corrompue",
-            "d": "Plantage ou code exécuté",
-            "ton": "attaque"
-          },
-          {
-            "t": "Mise à jour",
-            "d": "NGINX 1.30.7 ou 1.31.9",
+            "d": "2026.1.7, 2026.2.3 ou 2026.3",
             "ton": "defense"
           }
         ]
       },
       {
         "type": "dates",
-        "titre": "De la découverte à l'alerte",
+        "titre": "Une exploitation très rapide",
         "items": [
           {
-            "date": "18 novembre",
-            "t": "Faille et code publiés",
+            "date": "2 décembre",
+            "t": "Alerte de JetBrains",
             "ton": "neutre"
           },
           {
-            "date": "19 novembre",
-            "t": "8,8 millions exposés",
-            "ton": "cible"
+            "date": "Jour suivant",
+            "t": "Tentatives d'attaque vues",
+            "ton": "attaque"
           },
           {
-            "date": "26 novembre",
-            "t": "CSA : faille exploitée",
-            "ton": "attaque"
+            "date": "4 décembre",
+            "t": "Article BleepingComputer",
+            "ton": "neutre"
           }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-26-2-milliards-identifiants",
-    "date": "2026-11-26",
-    "ts": "2026-11-26T11:44:34+01:00",
-    "cat": "Cyber",
-    "theme": "fuite",
-    "importance": 2,
-    "titre": "2 milliards d'identifiants trouvés en accès libre",
-    "resume": "Le chercheur Jeremiah Fowler a découvert une base de données ouverte sur Internet, sans mot de passe ni chiffrement. Elle contenait environ 2 milliards d'identifiants en clair : comptes Gmail, Facebook, Netflix, PayPal, mais aussi des adresses .gov et .edu.\n\nCes données semblent venir d'infostealers, des logiciels espions qui volent les mots de passe enregistrés dans le navigateur, les cookies de session et les portefeuilles crypto. Il l'a signalé le 24 novembre et l'accès a été coupé quelques jours plus tard. On ne sait pas à qui appartient la base.",
-    "pourquoi": "Ici, ce n'est pas un site qui a été piraté : c'est l'ordinateur des victimes, infecté, qui a tout donné. Et laisser une base de données ouverte sans mot de passe est une erreur de configuration classique, celle que les tests d'intrusion cherchent en premier.",
-    "cours": "hachage",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/2-milliards-identifiants-exposes-un-chercheur-decouvre-une-fuite-de-donnees-sans-precedent/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Du PC infecté à la base ouverte",
-        "etapes": [
-          {
-            "t": "PC infecté",
-            "d": "Logiciel espion (infostealer)",
-            "ton": "attaque"
-          },
-          {
-            "t": "Vol des secrets",
-            "d": "Mots de passe, cookies, crypto",
-            "ton": "attaque"
-          },
-          {
-            "t": "Tout est regroupé",
-            "d": "Base de données en clair",
-            "ton": "cible"
-          },
-          {
-            "t": "Base laissée ouverte",
-            "d": "Sans mot de passe",
-            "ton": "attaque"
-          },
-          {
-            "t": "Accès coupé",
-            "d": "Après le signalement",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Si ton PC a pu être infecté",
-        "items": [
-          "Analyser l'appareil avec un antivirus à jour",
-          "Changer ses mots de passe depuis un appareil sain",
-          "Fermer les sessions ouvertes sur ses comptes",
-          "Activer la double authentification ou les passkeys"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-26-fragnesia",
-    "date": "2026-11-26",
-    "ts": "2026-11-26T07:50:33+01:00",
-    "cat": "Cyber",
-    "theme": "faille",
-    "importance": 2,
-    "titre": "Palo Alto corrige Fragnesia, utilisée pour pirater des pare-feu",
-    "resume": "Palo Alto Networks fabrique des pare-feu très utilisés en entreprise. Le 24 novembre, il a publié des mises à jour de PAN-OS, le système de ses pare-feu, contre Fragnesia (CVE-2026-46300) : une faille du noyau Linux qui permet de devenir root, c'est-à-dire administrateur total.\n\nDes pirates s'en sont servis : ils entraient d'abord par les failles PHP2Shell de PHP, via une page d'administration ouverte sur Internet, puis utilisaient Fragnesia pour passer root. 25 serveurs ont été touchés, dont 24 pare-feu. Palo Alto conseille d'installer les correctifs et de ne jamais laisser l'administration accessible depuis Internet.",
-    "pourquoi": "C'est une élévation de privilèges : une première faille donne un compte limité, une seconde le transforme en root, comme tu le verras avec les utilisateurs et sudo de Born2beroot. Et un pare-feu dont l'interface d'administration est ouverte à tous devient lui-même la porte d'entrée.",
-    "cours": "parefeu",
-    "source": "SecurityWeek",
-    "url": "https://www.securityweek.com/palo-alto-networks-patches-fragnesia-flaw-used-to-root-firewalls/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "De la page web au contrôle total",
-        "etapes": [
-          {
-            "t": "Administration exposée",
-            "d": "Pare-feu joignable depuis Internet",
-            "ton": "cible"
-          },
-          {
-            "t": "Failles PHP2Shell",
-            "d": "Exécution de code, compte limité",
-            "ton": "attaque"
-          },
-          {
-            "t": "Faille Fragnesia",
-            "d": "Noyau Linux : on devient root",
-            "ton": "attaque"
-          },
-          {
-            "t": "Pare-feu contrôlé",
-            "d": "Webshell installé en root",
-            "ton": "attaque"
-          },
-          {
-            "t": "Correctif PAN-OS",
-            "d": "Publié le 24 novembre",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Ce que doivent faire les admins",
-        "items": [
-          "Installer la version corrigée de PAN-OS",
-          "Ne jamais exposer l'interface d'administration sur Internet",
-          "N'y accéder que depuis le réseau d'administration ou un VPN"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-26-agents-ia",
-    "date": "2026-11-26",
-    "ts": "2026-11-26T07:50:33+01:00",
-    "cat": "Cyber",
-    "theme": "ia",
-    "importance": 2,
-    "titre": "Italie et Suisse : des agents IA ont piraté des organisations",
-    "resume": "Les agences de cybersécurité d'Italie (CSIRT Italia) et de Suisse (NCSC) alertent sur des attaques menées par des agents IA, des programmes qui enchaînent seuls les étapes d'un piratage. En Suisse, ce sont les premiers cas signalés, et dans tous les cas connus l'attaque a réussi, y compris contre des opérateurs d'infrastructures critiques.\n\nEn Italie, plusieurs agents travaillaient en parallèle : repérage, exploitation, puis maintien dans le réseau, avec du code malveillant écrit en direct pour échapper aux défenses. Ils profitaient de mots de passe faibles et de failles connues non corrigées sur des machines exposées à Internet.",
-    "pourquoi": "Les agents IA n'inventent pas de nouvelles failles ici : ils exploitent très vite les erreurs classiques, mots de passe faibles et mises à jour oubliées. Les défenses de base que tu apprends (mots de passe solides, correctifs, moins de services ouverts) restent donc la meilleure protection.",
-    "cours": "ia",
-    "source": "BleepingComputer",
-    "url": "https://www.bleepingcomputer.com/news/security/italy-and-switzerland-warn-of-autonomous-ai-driven-cyberattacks/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Une attaque menée par des agents IA",
-        "etapes": [
-          {
-            "t": "Repérage",
-            "d": "Machines exposées à Internet",
-            "ton": "attaque"
-          },
-          {
-            "t": "Faiblesses exploitées",
-            "d": "Mots de passe faibles, failles",
-            "ton": "attaque"
-          },
-          {
-            "t": "Entrée dans le réseau",
-            "d": "Code écrit en direct",
-            "ton": "attaque"
-          },
-          {
-            "t": "Organisations touchées",
-            "d": "Dont infrastructures critiques",
-            "ton": "cible"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Les conseils des agences",
-        "items": [
-          "Corriger les failles critiques dans les 24 heures",
-          "Activer la double authentification ou les passkeys",
-          "Réduire les machines et services exposés à Internet",
-          "Surveiller les connexions et le trafic inhabituels"
         ]
       }
     ]
