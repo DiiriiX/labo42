@@ -1,5 +1,130 @@
 [
   {
+    "id": "2026-12-05-infomaniak",
+    "date": "2026-12-05",
+    "ts": "2026-12-05T14:44:58+01:00",
+    "cat": "Cyber",
+    "theme": "fuite",
+    "importance": 2,
+    "titre": "Infomaniak : des sauvegardes de sites téléchargées",
+    "resume": "Infomaniak, un hébergeur suisse très utilisé en France, a prévenu ses clients le 4 décembre 2026. Ses systèmes ont repéré un téléchargement non autorisé dans l'espace qui garde les copies quotidiennes des bases de données des sites hébergés.\n\nL'hébergeur dit avoir bloqué l'accès tout de suite et corrigé l'origine du problème. On ne sait pas combien de sites sont touchés, ni qui est derrière : chaque client reçoit la liste des bases concernées.",
+    "pourquoi": "Une sauvegarde est une copie complète des données : si elle est mal protégée, c'est une porte d'entrée aussi grave que le serveur lui-même. Protéger et chiffrer les sauvegardes fait partie du travail de ceux qui défendent une infrastructure.",
+    "cours": "",
+    "source": "iPhonote",
+    "url": "https://www.iphonote.com/actu/388988/infomaniak-sauvegardes-piratees-sites-clients",
+    "schemas": [
+      {
+        "type": "cibles",
+        "titre": "Ce qui a pu être copié",
+        "centre": {
+          "t": "Sauvegardes Infomaniak",
+          "d": "Copies quotidiennes des bases",
+          "ton": "attaque"
+        },
+        "autour": [
+          {
+            "t": "Bases de données des sites"
+          },
+          {
+            "t": "Comptes des visiteurs",
+            "d": "Selon ce que contient le site"
+          },
+          {
+            "t": "Mots de passe hachés",
+            "d": "Possible, non confirmé"
+          },
+          {
+            "t": "Nombre de sites",
+            "d": "Inconnu"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Si ton site est chez Infomaniak",
+        "items": [
+          "Lis le mail d'Infomaniak : il liste les bases concernées.",
+          "Change le mot de passe de la base et celui de l'admin du site.",
+          "Si la base stocke des mots de passe d'utilisateurs, fais-les changer.",
+          "Active la double authentification sur ton compte."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-05-openemr-veeam",
+    "date": "2026-12-05",
+    "ts": "2026-12-05T14:44:58+01:00",
+    "cat": "Cyber",
+    "theme": "faille",
+    "importance": 2,
+    "titre": "OpenEMR et Veeam : 10 failles exploitées",
+    "resume": "Des pirates exploitent huit failles d'OpenEMR, un logiciel libre de dossiers médicaux, depuis le 9 novembre 2026. Les pièges de VulnCheck ont vu plus de 1 000 attaques : vol des identifiants de la base, dépôt de « web shells » (une page qui exécute des commandes) et d'une porte dérobée SSH.\n\nLe centre cyber canadien signale aussi l'exploitation de deux failles de Veeam Service Provider Console, un outil de sauvegarde, notées 9,0 et 9,5. Les correctifs existent : OpenEMR 8.5.0 et Veeam 9.3.0.35057.",
+    "pourquoi": "Les failles d'OpenEMR sont des classiques que tu reverras : injection SQL, injection de commandes, lecture de fichiers. Comprendre comment une simple requête devient un shell sur le serveur, c'est le cœur du test d'intrusion web.",
+    "cours": "",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+    "schemas": [
+      {
+        "type": "chaine",
+        "titre": "L'attaque contre OpenEMR",
+        "etapes": [
+          {
+            "t": "Serveur OpenEMR en ligne",
+            "d": "Pas à jour",
+            "ton": "cible"
+          },
+          {
+            "t": "Requête piégée",
+            "d": "Injection SQL ou de commande",
+            "ton": "attaque"
+          },
+          {
+            "t": "Web shell déposé",
+            "d": "En moins de 4 minutes",
+            "ton": "attaque"
+          },
+          {
+            "t": "Porte dérobée SSH",
+            "d": "Identifiants de la base volés",
+            "ton": "attaque"
+          },
+          {
+            "t": "Mise à jour 8.5.0",
+            "d": "Ou couper l'accès internet",
+            "ton": "defense"
+          }
+        ]
+      },
+      {
+        "type": "chiffres",
+        "titre": "En chiffres",
+        "items": [
+          {
+            "n": "8",
+            "t": "failles OpenEMR exploitées",
+            "ton": "attaque"
+          },
+          {
+            "n": "+1 000",
+            "t": "attaques sur les pièges",
+            "ton": "attaque"
+          },
+          {
+            "n": "9,5/10",
+            "t": "pire faille Veeam",
+            "ton": "attaque"
+          },
+          {
+            "n": "12",
+            "t": "adresses IP d'attaque",
+            "ton": "neutre"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-05-bred",
     "date": "2026-12-05",
     "ts": "2026-12-05T11:42:59+01:00",
