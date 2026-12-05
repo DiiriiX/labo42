@@ -464,12 +464,12 @@ a.tool:active{border-color:var(--acc)}
 .keys{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
 .keys::-webkit-scrollbar{display:none}
 .keys button{flex:none;min-width:44px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font:600 15px var(--mono);color:var(--ink);cursor:pointer}
-.pbar{height:6px;border-radius:3px;background:var(--soft);border:1px solid var(--line);margin-top:14px;overflow:hidden}
-.pbar i{display:block;height:100%;background:var(--acc)}
+.mbar{height:6px;border-radius:3px;background:var(--soft);border:1px solid var(--line);margin-top:14px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--acc)}
 .mlist{list-style:none;margin:0;padding:0;font:13.5px/1.9 var(--mono);color:var(--mute)}
 .mlist li span{margin-right:8px}.mlist li.ok{color:var(--ink)}.mlist li.ok span{color:var(--acc)}
 textarea.code{width:100%;display:block;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:13px/1.5 var(--mono);min-height:200px;tab-size:4;white-space:pre;overflow-x:auto}
-.dec .lab,.lab{display:block;font:700 12.5px var(--mono);color:var(--acc);margin:12px 0 2px}
+.dec .lab,.erow .lab,#xCard .lab{display:block;font:700 12.5px var(--mono);color:var(--acc);margin:12px 0 2px}
 .dec.n{border-color:color-mix(in srgb,var(--y) 40%,var(--line))}
 .dec p{margin:6px 0 0}
 .erow{padding:12px 0;border-top:1px solid var(--line)}
@@ -1448,7 +1448,7 @@ function tRun(line){const raw=line;TM.hist.push(raw);hIdx=-1;tPrint(tPs()+esc(ra
     tPrint('<b>✓ mission réussie : '+esc(m[1])+'</b><br>'+inline(m[3]),'tok');touchState();}
   $('#tPs').innerHTML=tPs();renderTermMission()}
 function renderTermMission(){const box=$('#tMission');if(!box)return;const m=tCur(),n=MISSIONS.filter(x=>tDone(x[0])).length;
-  box.innerHTML=m?'<p class="meta">mission '+(MISSIONS.indexOf(m)+1)+'/'+MISSIONS.length+'</p><p class="q">'+esc(m[1])+'</p><p>'+inline(m[2])+'</p>'+(tHintOn?'<div class="hint"><b>indice</b>'+inline(m[4])+'</div>':'<button class="btn" data-thint="1">Un indice</button>')+'<div class="pbar"><i style="width:'+(n/MISSIONS.length*100)+'%"></i></div>'
+  box.innerHTML=m?'<p class="meta">mission '+(MISSIONS.indexOf(m)+1)+'/'+MISSIONS.length+'</p><p class="q">'+esc(m[1])+'</p><p>'+inline(m[2])+'</p>'+(tHintOn?'<div class="hint"><b>indice</b>'+inline(m[4])+'</div>':'<button class="btn" data-thint="1">Un indice</button>')+'<div class="mbar"><i style="width:'+(n/MISSIONS.length*100)+'%"></i></div>'
     :'<p class="q">Les 20 missions sont réussies.</p><p class="mute" style="margin:0">Continue à t’entraîner librement, puis passe au vrai terminal sur ton PC : les commandes sont les mêmes.</p>';
   $('#tList').innerHTML=MISSIONS.map((x,i)=>'<li class="'+(tDone(x[0])?'ok':'')+'"><span>'+(tDone(x[0])?'[x]':'[ ]')+'</span>'+(i+1)+'. '+esc(x[1])+'</li>').join('')}
 function renderTerm(){if(!$('#tPs'))return;$('#tPs').innerHTML=tPs();renderTermMission();if(!$('#tOut').childNodes.length)tPrint('Bienvenue dans le terminal d’entraînement. Tape <b>help</b> pour la liste des commandes.','tok')}
@@ -1576,7 +1576,7 @@ function renderExam(){const box=$('#xCard');if(!box)return;
   if(X.done){box.innerHTML='<p class="q">Examen terminé : niveau '+X.end.lv+'/'+XLV.length+'</p><p>En '+hm(X.end.min)+', avec '+X.ko+' exercice'+(X.ko>1?'s':'')+' changé'+(X.ko>1?'s':'')+'.</p><p class="mute">'+(X.end.lv===XLV.length?'Tous les niveaux sont passés : refais-le en moins de temps, ou attaque les exercices suivants de ton parcours.':'Note ce qui t’a bloqué dans ton journal, retravaille-le, et retente dans quelques jours.')+'</p><button class="btn primary full" data-xj="1">Noter cette séance dans le journal</button><button class="btn full" data-xr="1">Fermer</button>';renderExamHist();return}
   const x=EXOS.find(e=>e.id===X.cur),left=xLeft(),h=Math.floor(left/3600000),m=Math.floor(left/60000)%60,s=Math.floor(left/1000)%60;
   const C3=['Ça compile avec <code>cc -Wall -Wextra -Werror</code>, sans avertissement.','J’ai testé avec un main, y compris les cas limites (vide, 0, négatif…).','Je n’utilise que les fonctions autorisées, et le fichier porte le bon nom.'];
-  box.innerHTML='<div class="xtop"><span>niveau '+(X.lv+1)+'/'+XLV.length+'</span><b id="xClock">'+(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'</b></div><div class="pbar"><i style="width:'+(X.lv/XLV.length*100)+'%"></i></div>'+
+  box.innerHTML='<div class="xtop"><span>niveau '+(X.lv+1)+'/'+XLV.length+'</span><b id="xClock">'+(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'</b></div><div class="mbar"><i style="width:'+(X.lv/XLV.length*100)+'%"></i></div>'+
     '<p class="q">'+esc(x.f)+'</p><dl class="xdl"><dt>Fichier à rendre</dt><dd><code>'+esc(x.file)+'</code></dd><dt>Prototype</dt><dd>'+pre(x.proto)+'</dd><dt>Consigne</dt><dd>'+inline(x.but)+'</dd><dt>Fonctions autorisées</dt><dd>'+esc(x.auth)+'</dd><dt>Exemple</dt><dd>'+pre(x.ex)+'</dd></dl>'+
     '<p class="lab">avant de valider</p>'+C3.map((c,i)=>'<button class="ck" data-xc="'+i+'" aria-pressed="'+(X.chk.includes(i)?'true':'false')+'"><span class="box"></span><span class="t">'+c+'</span></button>').join('')+
     '<div class="two" style="margin-top:12px"><button class="btn" data-xk="1">Changer d’exercice</button><button class="btn primary" data-xv="1"'+(X.chk.length<3?' disabled':'')+'>Réussi</button></div><button class="btn full" style="margin-top:10px" data-xe="1">Terminer l’examen</button>';
