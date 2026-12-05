@@ -438,10 +438,125 @@ details.card[open]>summary::after{content:"−"}
   <div class="card"><h3>semaines --8</h3><div id="weeks"></div><p class="gnote"><i></i>ton objectif hebdomadaire</p></div>
   <div class="card"><h3>sujets</h3><div id="topics"></div></div>
   <div class="card"><h3>progression</h3><div id="prog"></div></div>
+  <div class="card"><h3>examens blancs</h3><div id="pExams"></div></div>
   <h2 class="h2" style="margin-top:28px">bilans</h2>
   <p class="lead">Tes bilans du dimanche et ceux de ton mentor, du plus récent au plus ancien.</p>
   <div id="bilans"></div>
   <div class="card"><h3>partager</h3><p class="mute" style="margin:0 0 12px">Copie le résumé de ta semaine pour le coller dans une conversation avec Claude.</p><button class="btn" data-copyweek="1">Copier ma semaine</button></div>
+</section>
+
+<style>
+.hubh{font:600 13px var(--mono);color:var(--mute);margin:22px 0 10px;text-transform:lowercase}
+.hubh::before{content:"$ ";color:var(--acc);font-weight:700}
+.hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+a.tool{display:flex;flex-direction:column;gap:6px;margin:0;text-decoration:none;color:var(--ink);min-height:44px}
+a.tool:active{border-color:var(--acc)}
+.tool .tn{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font:700 15px var(--mono)}
+.tool .tn em{font:500 12.5px var(--mono);font-style:normal;color:var(--mute);white-space:nowrap}
+.tool .tn em.hot{color:var(--y)}
+.tool .td{font-size:14.5px;color:var(--mute);line-height:1.45}
+.term{background:#050806;border:1px solid var(--line);border-radius:10px;padding:12px;height:52vh;min-height:280px;overflow-y:auto;font:13.5px/1.5 var(--mono);color:var(--ink);margin-bottom:10px}
+#tOut div{white-space:pre-wrap;overflow-wrap:anywhere}
+.term .te{color:var(--r)}.term .tok{color:var(--acc)}.term .tok b{color:var(--acc)}
+.term .tu{color:var(--acc)}.term .tp{color:var(--b)}.term .td2{color:var(--b);font-weight:700}.term .tg{color:var(--y)}.term .hl{color:var(--r)}
+.tline{display:flex;align-items:baseline;gap:0;margin:0}
+.tline input{flex:1;min-width:40px;min-height:30px;padding:0 0 0 4px;border:0;background:transparent;font:13.5px var(--mono);color:var(--ink);outline:none}
+.keys{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.keys::-webkit-scrollbar{display:none}
+.keys button{flex:none;min-width:44px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font:600 15px var(--mono);color:var(--ink);cursor:pointer}
+.pbar{height:6px;border-radius:3px;background:var(--soft);border:1px solid var(--line);margin-top:14px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--acc)}
+.mlist{list-style:none;margin:0;padding:0;font:13.5px/1.9 var(--mono);color:var(--mute)}
+.mlist li span{margin-right:8px}.mlist li.ok{color:var(--ink)}.mlist li.ok span{color:var(--acc)}
+textarea.code{width:100%;display:block;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:13px/1.5 var(--mono);min-height:200px;tab-size:4;white-space:pre;overflow-x:auto}
+.dec .lab,.lab{display:block;font:700 12.5px var(--mono);color:var(--acc);margin:12px 0 2px}
+.dec.n{border-color:color-mix(in srgb,var(--y) 40%,var(--line))}
+.dec p{margin:6px 0 0}
+.erow{padding:12px 0;border-top:1px solid var(--line)}
+.erow:first-of-type{margin-top:8px}
+.erow p{margin:6px 0 0;font-size:15px}
+code.ex{display:block;margin-top:6px;padding:8px 10px;border-radius:6px;background:#070a08;border:1px solid var(--line);font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--r)}
+.nsum{padding:12px 14px;border-radius:8px;margin:0 0 14px}
+.nsum.bad{background:var(--rd);border:1px solid color-mix(in srgb,var(--r) 40%,transparent)}
+.nsum.ok{background:var(--accd);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent)}
+pre.nl{margin:8px 0}
+.tb{color:#3d5446}.sp{color:var(--r)}
+.qcode{font-size:12.5px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.opt{min-height:48px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--soft);cursor:pointer;text-align:center;color:var(--ink)}
+.opt code{background:none;border:0;padding:0;font-size:14px;white-space:pre-wrap}
+.opt.good{border-color:var(--acc);background:var(--accd)}.opt.bad{border-color:var(--r);background:var(--rd)}
+.opt:disabled{cursor:default}
+.small{font-size:14px}
+.ul{margin:8px 0 14px;padding-left:20px}.ul li{margin-bottom:6px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.xtop{display:flex;justify-content:space-between;align-items:baseline;font:500 13px var(--mono);color:var(--mute)}
+.xtop b{font:700 26px var(--mono);color:var(--y)}
+.xdl dt{font:700 13px var(--mono);color:var(--acc);margin-top:12px}.xdl dd{margin:4px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.gl{margin-bottom:10px}.gl p{margin:6px 0 0}
+#gIn{margin-bottom:14px}
+</style>
+<section class="view" id="v-apprendre">
+  <h2 class="h2">apprendre</h2>
+  <p class="lead">Tous tes outils, rangés par usage. Chacun t’explique à quoi il sert et comment t’en servir.</p>
+  <div id="hub"></div>
+</section>
+
+<section class="view" id="v-terminal">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <h2 class="h2">terminal</h2>
+  <p class="lead">Un faux terminal pour apprendre les commandes de base, même sur ton téléphone. Suis les missions dans l’ordre. Tape <code>help</code> pour la liste des commandes et <code>man ls</code> pour l’aide d’une commande. Les messages d’erreur sont ceux d’un vrai terminal Linux.</p>
+  <div class="card srs" id="tMission"></div>
+  <div class="term" id="term"><div id="tOut" aria-live="polite"></div><form class="tline" id="tForm"><span id="tPs"></span><input id="tIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Commande"></form></div>
+  <div class="keys" id="tKeys" aria-label="Touches utiles"><button data-tk="up" aria-label="Commande précédente">↑</button><button data-tk="tab" aria-label="Compléter">⇥</button><button data-tk="|">|</button><button data-tk=">">&gt;</button><button data-tk="~">~</button><button data-tk="/">/</button><button data-tk="-">-</button><button data-tk="..">..</button><button data-tk="&quot;">"</button><button data-tk="clear">clear</button></div>
+  <div class="card"><h3>missions</h3><ul class="mlist" id="tList"></ul>
+    <div class="two" style="margin-top:14px"><button class="btn" data-treset="fs">Remettre les fichiers</button><button class="btn" data-treset="all">Recommencer tout</button></div></div>
+</section>
+
+<section class="view" id="v-lire">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <h2 class="h2">lire du code</h2>
+  <p class="lead">Lis le programme et trouve ce qu’il affiche, sans l’exécuter. Savoir suivre un programme dans sa tête sert à déboguer et à corriger les autres en peer-evaluation. Chaque réponse a été vérifiée en compilant le programme avec <code>cc -Wall -Wextra -Werror</code>.</p>
+  <div class="card srs" id="qCard"></div>
+</section>
+
+<section class="view" id="v-examen">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <h2 class="h2">examen blanc</h2>
+  <p class="lead">À la Piscine, les examens se passent sur les machines de l’école, sans internet et en temps limité. L’examen blanc t’habitue à cette pression avec tes exercices : code sur ton PC, valide ici.</p>
+  <div class="card srs" id="xCard"></div>
+  <div class="card"><h3>tes examens blancs</h3><div id="xHist"></div></div>
+</section>
+
+<section class="view" id="v-erreurs">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <h2 class="h2">décodeur d’erreurs</h2>
+  <p class="lead">Colle un message d’erreur du compilateur, de la norminette, du terminal ou de Git : il est traduit, expliqué, avec la marche à suivre pour corriger. Les messages viennent de vrais tests avec gcc et clang.</p>
+  <div class="card"><textarea id="eIn" class="code" style="min-height:120px" aria-label="Message d’erreur" placeholder="Colle ici le message d’erreur…"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn primary" id="eGo">Expliquer</button><button class="btn" id="eClr">Effacer</button></div></div>
+  <div id="eOut"></div>
+  <h2 class="h2" style="margin-top:26px">toutes les erreurs</h2>
+  <div id="eAll"></div>
+</section>
+
+<section class="view" id="v-norme">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <h2 class="h2">vérifier la norme</h2>
+  <p class="lead">Colle le contenu d’un fichier .c : les erreurs de Norme les plus fréquentes sont repérées ligne par ligne, avec le code que norminette affiche et l’explication. C’est une aide pour apprendre : la vraie <code>norminette</code> vérifie plus de règles, et c’est elle qui compte.</p>
+  <div class="card"><textarea id="nIn" class="code" aria-label="Code C à vérifier" placeholder="Colle ton fichier .c ici, avec son en-tête 42"></textarea>
+    <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn primary" id="nGo">Vérifier</button><button class="btn" id="nEx">Exemple à corriger</button><button class="btn" id="nClr">Effacer</button></div></div>
+  <div id="nOut"></div>
+  <details class="card" data-k="n-rules"><summary><span class="sumt">Ce qui est vérifié</span></summary><p class="small">En-tête 42, 80 colonnes, 25 lignes par fonction, 5 fonctions par fichier, 4 paramètres, 5 variables, <code>void</code> si aucun paramètre, tabulation avant les noms, déclarations en début de fonction et alignées, une ligne vide après, aucune autre ligne vide dans une fonction, pas de déclaration avec valeur, pas de <code>for</code>, <code>do</code>, <code>switch</code>, <code>case</code>, <code>goto</code> ni ternaire, <code>return (x);</code>, espace après <code>if</code> et <code>while</code>, accolades seules sur leur ligne, une instruction par ligne, pas de commentaire dans les fonctions, indentation par tabulations, espaces en fin de ligne, lignes vides doublées, noms en minuscules, globales. Pas vérifiés : l’espacement autour des opérateurs, les en-têtes .h, les #define.</p></details>
+</section>
+
+<section class="view" id="v-glossaire">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <h2 class="h2">glossaire</h2>
+  <p class="lead">Les mots du C, du terminal et de 42, expliqués simplement, avec un exemple.</p>
+  <input id="gIn" type="search" placeholder="Chercher un mot (pointeur, pipe, malloc…)" aria-label="Chercher dans le glossaire" autocapitalize="off">
+  <div id="gList"></div>
 </section>
 
 <section class="view" id="v-veille">
@@ -496,7 +611,7 @@ details.card[open]>summary::after{content:"−"}
 <nav class="tabs" aria-label="Sections">
   <a href="#accueil" data-t="accueil"><svg viewBox="0 0 24 24"><path d="M4 6l5 5-5 5M12 18h8"/></svg>Accueil</a>
   <a href="#parcours" data-t="parcours"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Parcours</a>
-  <a href="#exercices" data-t="apprendre"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9"/></svg>Apprendre<span class="dot" id="vDot" hidden></span></a>
+  <a href="#apprendre" data-t="apprendre"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM7 9v5c0 1.7 2.2 3 5 3s5-1.3 5-3V9"/></svg>Apprendre<span class="dot" id="vDot" hidden></span></a>
   <a href="#journal" data-t="journal"><svg viewBox="0 0 24 24"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6zM6 3v18M10 8h5M10 12h5"/></svg>Journal</a>
   <a href="#profil" data-t="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</a>
 </nav>
@@ -509,6 +624,9 @@ details.card[open]>summary::after{content:"−"}
       <div id="syncBox"></div>
       <h3>notifications</h3>
       <div id="notifBox"></div>
+      <h3>widget</h3>
+      <p class="small">Un widget pour ton écran d’accueil d’iPhone : série, heures de la semaine, fiches à revoir, exercice en cours. Il passe par l’appli gratuite Scriptable. Le guide « Installer le widget » (Apprendre › Guides) détaille chaque étape.</p>
+      <div class="row" style="flex-wrap:wrap"><button class="btn" id="wScript">Copier le script</button><button class="btn" id="wCode">Copier mon code</button></div>
       <h3>objectif hebdomadaire</h3>
       <div class="row"><input type="number" id="goal" min="1" max="60" inputmode="numeric"><span>heures par semaine</span></div>
       <h3>rythme</h3>
@@ -748,11 +866,195 @@ const MEMO=[
 ['Compiler et déboguer',[['cc -Wall -Wextra -Werror f.c','Compiler comme à 42'],['-o nom','Nommer l’exécutable'],['-g','Ajouter les numéros de ligne pour le débogage'],['-fsanitize=address','Détecter les accès mémoire interdits'],['valgrind --leak-check=full ./a.out','Chercher les fuites mémoire'],['./a.out | cat -e','Voir les fins de ligne ($)'],['norminette .','Vérifier la Norme']]],
 ['vim',[['i','Passer en mode insertion'],['Échap','Revenir au mode commande'],[':w','Enregistrer'],[':q','Quitter (:q! sans enregistrer, :wq les deux)'],['dd','Supprimer la ligne'],['u','Annuler'],['/mot','Chercher un mot']]],
 ['La Norme',[['25 lignes','Maximum par fonction'],['80 colonnes','Maximum par ligne'],['5 fonctions','Maximum par fichier .c'],['4 / 5','Paramètres / variables par fonction au maximum'],['while','Seule boucle permise : ni for, ni do...while'],['interdits','switch, goto, ternaire ?:'],['déclarations','En début de fonction, sans affectation sur la même ligne'],['return (0);','Valeur de retour entre parenthèses']]]];
+/* ---------- décodeur d'erreurs : messages réels de gcc 13 et clang 18 ---------- */
+// [id, source, motif (expression régulière), titre, ce que ça veut dire, comment corriger, exemple de message]
+const ERRS=[
+['implicit','compilation',"implicit declaration of function|call to undeclared function","Fonction utilisée avant d’être déclarée","Le compilateur lit ton fichier de haut en bas. Il croise un appel à une fonction dont il ne connaît pas encore le prototype : soit elle est écrite plus bas, soit elle est dans un autre fichier, soit le #include manque.","Écris la fonction au-dessus du `main`, ou ajoute son prototype en haut du fichier (par exemple `void\tft_putchar(char c);`). Pour une fonction de la bibliothèque (`write`, `malloc`…), ajoute le bon #include : `man 2 write` te le donne.","error: implicit declaration of function 'ft_putchar'"],
+['unusedvar','compilation',"unused variable|set but not used","Variable déclarée mais jamais utilisée","Avec `-Wall -Wextra -Werror`, une variable déclarée qu’on n’utilise pas (ou qu’on remplit sans jamais la lire) devient une erreur. C’est souvent un reste d’une ancienne version du code.","Supprime la déclaration si la variable ne sert plus. Sinon, vérifie que tu l’utilises bien là où tu le pensais (faute de frappe dans son nom ?).","error: unused variable 'i' [-Werror,-Wunused-variable]"],
+['unusedparam','compilation',"unused parameter","Paramètre jamais utilisé","`-Wextra` signale un paramètre de fonction que le corps n’utilise pas. Cas classique : `int main(int argc, char **argv)` sans se servir d’`argc`.","Utilise le paramètre, retire-le si tu peux, ou écris `(void)argc;` au début de la fonction pour dire « je sais, c’est voulu ».","error: unused parameter 'argc' [-Werror,-Wunused-parameter]"],
+['semi','compilation',"expected ';'","Point-virgule manquant","En C, chaque instruction se termine par `;`. Le compilateur s’en rend compte sur la ligne suivante, donc le numéro de ligne affiché est souvent celui juste après l’oubli.","Regarde la fin de la ligne indiquée et de celle juste au-dessus : il manque un `;` (ou une parenthèse qui ferme).","error: expected ';' after expression"],
+['expr','compilation',"expected expression","Expression incomplète","Le compilateur attendait une valeur ou un calcul et a trouvé autre chose : un opérateur sans rien à droite, une parenthèse mal placée, une virgule en trop.","Relis la ligne indiquée caractère par caractère, surtout autour de la colonne affichée (`fichier.c:5:10` : ligne 5, colonne 10).","error: expected expression"],
+['eof','compilation',"expected declaration or statement at end of input|expected '}'","Accolade fermante manquante","Le fichier se termine alors qu’un bloc `{` n’a jamais été fermé. L’erreur est signalée à la fin du fichier, mais l’oubli est souvent bien plus haut.","Compte tes `{` et tes `}`. Une bonne indentation (une tabulation par niveau) rend l’oubli visible tout de suite.","error: expected '}'"],
+['undeclared','compilation',"undeclared \\(first use|use of undeclared identifier","Nom inconnu","Tu utilises une variable (ou une constante) qui n’a jamais été déclarée, ou qui est déclarée dans une autre fonction, ou mal orthographiée.","Déclare la variable en haut de la fonction (`int\ti;`) et vérifie l’orthographe. Une variable n’existe que dans la fonction où elle est déclarée.","error: use of undeclared identifier 'i'"],
+['returntype','compilation',"control reaches end of non-void function|does not return a value in all control paths","Fonction qui ne renvoie pas toujours une valeur","Ta fonction annonce un type de retour (`int`, `char *`…), mais il existe un chemin où elle se termine sans `return`. Souvent : un `return` dans un `if`, mais rien après.","Ajoute un `return (...)` à la fin de la fonction, qui couvre tous les cas restants.","error: non-void function does not return a value in all control paths"],
+['nomain',"édition de liens","undefined reference to `main'|undefined reference to .main.|symbol.*_main","Pas de fonction main","Le compilateur a tout compilé, mais l’éditeur de liens (ld) ne trouve pas de `main`, le point de départ du programme. À la Piscine, tu rends souvent des fichiers sans main : c’est normal, mais pour tester il en faut un.","Écris un fichier de test à part, par exemple `main.c`, et compile les deux ensemble : `cc -Wall -Wextra -Werror ft_putchar.c main.c`.","undefined reference to `main'"],
+['undefref',"édition de liens","undefined reference to `(?!main)|Undefined symbols","Fonction déclarée mais introuvable","Le prototype existe, donc la compilation passe, mais au moment d’assembler le programme, le code de la fonction n’est nulle part : le fichier qui la contient n’a pas été donné à `cc`, ou son nom est mal écrit.","Ajoute le fichier .c qui contient la fonction dans la commande de compilation, et vérifie que le nom est identique partout.","undefined reference to `ft_putchar'"],
+['multidef',"édition de liens","multiple definition of","Fonction définie deux fois","Deux fichiers compilés ensemble contiennent la même fonction, très souvent deux `main` (ton fichier rendu en contient un, et ton fichier de test aussi).","Garde un seul `main`. Les fichiers que tu rends à la Piscine ne doivent en général pas en contenir, sauf si l’énoncé le demande.","multiple definition of `main'"],
+['conflict','compilation',"conflicting types for","Deux versions différentes de la même fonction","Le prototype et la fonction elle-même ne correspondent pas : type de retour ou paramètres différents.","Copie la première ligne de ta fonction pour écrire le prototype, puis ajoute `;`. Ils doivent être identiques.","error: conflicting types for 'ft_putchar'"],
+['intconv','compilation',"makes integer from pointer|incompatible pointer to integer|int-conversion","Chaîne à la place d’un caractère","Tu ranges une chaîne (`\"a\"`, un `char *`) dans un `char`. Les guillemets doubles font une chaîne, les guillemets simples un caractère.","Écris `c = 'a';` avec des guillemets simples. Pour une chaîne, il faut une variable `char *`.","error: incompatible pointer to integer conversion assigning to 'char' from 'char[2]'"],
+['ptrcmp','compilation',"comparison between pointer and integer|comparison against a string literal|comparison with string literal","Comparaison d’un caractère avec une chaîne","Tu compares un caractère (`s[0]`) avec une chaîne (`\"a\"`). On ne compare pas des chaînes avec `==` en C.","Pour un caractère, écris `s[0] == 'a'`. Pour comparer deux chaînes entières, il faut parcourir les caractères un par un (c’est ft_strcmp).","error: comparison between pointer and integer ('char' and 'char *')"],
+['assigncond','compilation',"assignment used as truth value|result of an assignment as a condition","= au lieu de == dans une condition","`if (a = 2)` range 2 dans `a` au lieu de comparer. Le compilateur te prévient parce que c’est presque toujours une faute.","Pour comparer, écris `==` : `if (a == 2)`. (La Norme interdit de toute façon les affectations dans une condition.)","error: using the result of an assignment as a condition without parentheses"],
+['signcmp','compilation',"different signedness|integers of different signs","Comparaison entre signé et non signé","Tu compares un `int` (qui peut être négatif) avec un `unsigned int` ou un `size_t` (toujours positif). -1 deviendrait alors un très grand nombre et la comparaison serait fausse.","Utilise le même type des deux côtés, ou convertis explicitement si tu es sûr que la valeur est positive.","error: comparison of integers of different signs: 'int' and 'unsigned int'"],
+['uninit','compilation',"used uninitialized|uninitialized when used here","Variable utilisée sans valeur de départ","Une variable locale contient n’importe quoi tant que tu ne lui as rien donné. La lire avant de la remplir donne un résultat imprévisible.","Donne-lui une valeur juste après les déclarations (`i = 0;`), avant de l’utiliser.","error: variable 'i' is uninitialized when used here"],
+['arrassign','compilation',"assignment to expression with array type|is not assignable","On ne copie pas un tableau avec =","Un tableau (`char s[10]`) ne peut pas recevoir une chaîne d’un coup avec `=` après sa déclaration.","Copie caractère par caractère avec une boucle (c’est ft_strcpy), ou utilise un `char *` si tu veux juste pointer sur une chaîne existante.","error: array type 'char[10]' is not assignable"],
+['multichar','compilation',"multi-character character constant","Plusieurs lettres entre guillemets simples","`'ab'` n’est pas un caractère. Les guillemets simples contiennent un seul caractère (ou une séquence comme `'\\n'`).","Pour un seul caractère : `'a'`. Pour plusieurs : une chaîne `\"ab\"`.","error: multi-character character constant"],
+['format','compilation',"format specifies type|expects argument of type|data argument not used by format|too many arguments for format","printf mal utilisé","Le format de `printf` ne correspond pas aux valeurs données : `%d` pour un `int`, `%c` pour un `char`, `%s` pour une chaîne, `%zu` pour un `size_t`.","Fais correspondre chaque `%` avec une valeur du bon type, dans l’ordre. (À la Piscine, `printf` est souvent interdit : vérifie les fonctions autorisées.)","error: format specifies type 'int' but the argument has type 'char *'"],
+['redef','compilation',"redefinition of|redeclaration of","Variable déclarée deux fois","Le même nom est déclaré deux fois dans la même fonction.","Garde une seule déclaration. Si tu as besoin de deux variables, donne-leur des noms différents.","error: redefinition of 'a'"],
+['header','compilation',"\\.h: No such file|No such file or directory.*\\.h|file not found","Fichier .h introuvable","Le `#include \"fichier.h\"` pointe vers un fichier que le compilateur ne trouve pas dans le dossier courant.","Vérifie le nom et l’emplacement du .h. Les `< >` sont pour les en-têtes du système (`<unistd.h>`), les `\" \"` pour les tiens.","fatal error: 'ft.h' file not found"],
+['nofile','compilation',"no such file or directory: '.*\\.c'|error: .*\\.c: No such file","Fichier .c introuvable","Le fichier donné à `cc` n’existe pas dans le dossier où tu es.","Fais `ls` pour voir les fichiers du dossier, et `pwd` pour savoir où tu es. Vérifie l’orthographe exacte, majuscules comprises.","clang: error: no such file or directory: 'main.c'"],
+['segv','exécution',"segmentation fault|sigsegv","Segmentation fault : accès mémoire interdit","Le programme a lu ou écrit dans une zone mémoire qui ne lui appartient pas. Causes fréquentes : dépasser la fin d’un tableau ou d’une chaîne, oublier le `'\\0'`, utiliser un pointeur NULL ou non initialisé, écrire dans une chaîne littérale.","Compile avec `-g -fsanitize=address` et relance : le programme t’indique la ligne exacte. Vérifie tes conditions de boucle (`<` ou `<=` ?) et les pointeurs NULL.","Segmentation fault (core dumped)"],
+['bus','exécution',"bus error|sigbus","Bus error","Proche de la segmentation fault : souvent une écriture dans une chaîne littérale (`char *s = \"abc\"; s[0] = 'x';`).","Une chaîne écrite entre guillemets ne se modifie pas. Copie-la dans un tableau (`char s[] = \"abc\";`) si tu dois la changer.","Bus error"],
+['fpe','exécution',"floating point exception|sigfpe","Division par zéro","Malgré son nom, cette erreur vient le plus souvent d’une division (ou d’un `%`) entière par zéro.","Avant de diviser, vérifie que le diviseur n’est pas 0.","Floating point exception (core dumped)"],
+['smash','exécution',"stack smashing detected","Débordement d’un tableau local","Tu as écrit au-delà de la fin d’un tableau déclaré dans une fonction. Le programme le détecte à la sortie de la fonction.","Vérifie la taille du tableau (pense à la place du `'\\0'`) et les bornes de tes boucles.","*** stack smashing detected ***: terminated"],
+['asan','exécution',"AddressSanitizer|heap-buffer-overflow|stack-buffer-overflow","Rapport d’AddressSanitizer","Tu as compilé avec `-fsanitize=address` et l’outil a trouvé un accès mémoire hors limites. Le rapport indique le type d’erreur et la pile d’appels.","Lis la première ligne qui cite un de tes fichiers (`ft_xxx.c:12`) : c’est là que l’accès a lieu. Le haut du rapport dit si c’est une lecture ou une écriture, et de combien d’octets.","ERROR: AddressSanitizer: heap-buffer-overflow"],
+['free','exécution',"double free|free\\(\\): invalid|pointer being freed was not allocated","free mal utilisé","Tu libères deux fois la même zone, ou une adresse qui ne vient pas de `malloc`.","Chaque `malloc` = un seul `free`. Après un `free`, mets le pointeur à NULL pour éviter de le réutiliser.","free(): double free detected in tcache 2"],
+['notfound','terminal',"command not found","Commande introuvable","Le shell ne trouve pas ce que tu as tapé. Pour un programme du dossier courant, il faut écrire `./` devant. Sinon : faute de frappe, ou outil pas installé.","Lance ton programme avec `./a.out`. Pour un outil manquant sous Ubuntu/WSL : `sudo apt install <nom>`.","zsh: command not found: a.out"],
+['perm','terminal',"permission denied(?! \\(publickey)","Permission refusée","Tu n’as pas le droit de lire, écrire ou exécuter ce fichier. Un script sans le droit d’exécution, ou un fichier qui appartient à un autre utilisateur.","Regarde les droits avec `ls -l`. Pour rendre un script exécutable : `chmod +x script.sh`.","bash: ./script.sh: Permission denied"],
+['nosuch','terminal',"cd: .*no such file|No such file or directory","Fichier ou dossier introuvable","Le chemin donné n’existe pas à partir de l’endroit où tu es.","`pwd` te dit où tu es, `ls` ce qu’il y a. Les noms sont sensibles aux majuscules. La touche Tab complète les noms pour éviter les fautes.","cd: no such file or directory: piscne"],
+['gitrepo','git',"not a git repository","Pas dans un dépôt Git","La commande git a été lancée dans un dossier qui n’est pas (ou pas dans) un dépôt.","Va dans le dossier du dépôt avec `cd`, ou crée-en un avec `git init`, ou récupère-le avec `git clone <adresse>`.","fatal: not a git repository (or any of the parent directories): .git"],
+['gitkey','git',"permission denied \\(publickey\\)","Clé SSH refusée","Le serveur ne reconnaît pas ta clé SSH : elle n’existe pas, ou elle n’a pas été ajoutée à ton compte (GitHub, intra 42…).","Suis le guide « Configurer Git et une clé SSH » : `ssh-keygen -t ed25519`, puis colle le contenu de `~/.ssh/id_ed25519.pub` dans les réglages du site.","git@github.com: Permission denied (publickey)."],
+['gitreject','git',"failed to push some refs|Updates were rejected|fetch first","Push refusé : le dépôt distant a avancé","Quelqu’un (ou toi depuis un autre ordinateur) a poussé des commits que tu n’as pas encore.","Récupère-les d’abord avec `git pull`, règle les conflits s’il y en a, puis relance `git push`.","! [rejected] main -> main (fetch first)"],
+['gitwho','git',"Please tell me who you are|Author identity unknown","Git ne sait pas qui tu es","Avant le premier commit, Git demande ton nom et ton e-mail.","`git config --global user.name \"Ton Nom\"` puis `git config --global user.email \"toi@exemple.fr\"`.","*** Please tell me who you are."],
+['gitnothing','git',"nothing to commit|no changes added to commit","Rien à enregistrer","Aucune modification n’a été ajoutée avec `git add`, ou il n’y a rien de nouveau.","`git status` montre ce qui a changé. Ajoute les fichiers avec `git add fichier.c`, puis `git commit -m \"message\"`.","nothing to commit, working tree clean"]
+];
+
+/* Norminette : codes les plus fréquents (source : 42School/norminette, norm_error.py, Norme 4.1) */
+const NORMFR={
+INVALID_HEADER:["En-tête 42 manquant ou abîmé","Chaque fichier .c et .h doit commencer par l’en-tête 42. Sous vim : `:Stdheader` (ou F1) ; sous VS Code : extension « 42 Header ». Vérifie que ton login est configuré."],
+TOO_MANY_LINES:["Fonction de plus de 25 lignes","Le corps d’une fonction (entre ses accolades) ne doit pas dépasser 25 lignes. Découpe-la : sors une partie du travail dans une petite fonction à part."],
+LINE_TOO_LONG:["Ligne de plus de 80 colonnes","Une tabulation compte pour 4 colonnes. Coupe la ligne en deux (la suite indentée), ou simplifie avec une variable intermédiaire."],
+TOO_MANY_FUNCS:["Plus de 5 fonctions dans le fichier","Un fichier .c ne peut contenir que 5 fonctions. Répartis-les dans plusieurs fichiers."],
+TOO_MANY_ARGS:["Plus de 4 paramètres","Une fonction prend au plus 4 paramètres. Regroupe des valeurs (plus tard, avec une structure) ou revois le découpage."],
+TOO_MANY_VARS_FUNC:["Plus de 5 variables dans la fonction","Au plus 5 variables déclarées par fonction. Sors une partie du calcul dans une autre fonction."],
+SPACE_REPLACE_TAB:["Espace au lieu d’une tabulation","L’indentation et l’alignement se font avec de vraies tabulations. Règle ton éditeur pour qu’il n’insère pas d’espaces."],
+SPC_INSTEAD_TAB:["Espaces en début de ligne","Indente avec des tabulations, jamais avec des espaces."],
+TAB_INSTEAD_SPC:["Tabulation au lieu d’un espace","Entre les mots d’une instruction, mets un seul espace (les tabulations servent à l’indentation et à l’alignement des noms)."],
+SPACE_BEFORE_FUNC:["Espace avant le nom de la fonction","Entre le type de retour et le nom de la fonction, il faut une tabulation : `int\tmain(void)`."],
+MISSING_TAB_FUNC:["Tabulation manquante avant le nom de la fonction","Écris `int` puis une tabulation puis le nom : `int\tft_strlen(char *str)`."],
+MISSING_TAB_VAR:["Tabulation manquante avant le nom de la variable","Dans une déclaration, une tabulation sépare le type du nom : `int\ti;`."],
+MISALIGNED_VAR_DECL:["Variables mal alignées","Tous les noms de variables d’une fonction commencent à la même colonne. Ajoute des tabulations après les types courts (`int\t\ti;` sous `char\t*str;`)."],
+MISALIGNED_FUNC_DECL:["Fonctions mal alignées","Les noms des prototypes d’un même fichier doivent être alignés avec des tabulations."],
+CONSECUTIVE_SPC:["Deux espaces de suite","Un seul espace entre deux éléments."],
+CONSECUTIVE_NEWLINES:["Deux lignes vides de suite","Jamais deux lignes vides consécutives."],
+SPC_BEFORE_NL:["Espace en fin de ligne","Supprime les espaces ou tabulations invisibles en fin de ligne. Dans vim : `:%s/\\s\\+$//`."],
+SPACE_EMPTY_LINE:["Espace sur une ligne vide","Une ligne vide doit être vraiment vide, sans espace ni tabulation."],
+EMPTY_LINE_FUNCTION:["Ligne vide dans une fonction","La seule ligne vide permise dans une fonction est celle qui suit les déclarations de variables."],
+NL_AFTER_VAR_DECL:["Ligne vide manquante après les déclarations","Laisse une ligne vide entre la dernière déclaration et la première instruction."],
+VAR_DECL_START_FUNC:["Déclaration au milieu de la fonction","Toutes les déclarations vont au tout début de la fonction."],
+DECL_ASSIGN_LINE:["Déclaration et valeur sur la même ligne","`int\ti = 0;` est interdit. Déclare (`int\ti;`), puis, après la ligne vide, donne la valeur (`i = 0;`)."],
+MULT_DECL_LINE:["Plusieurs déclarations sur une ligne","Une seule variable par ligne : pas de `int\ti, j;`."],
+MULT_ASSIGN_LINE:["Plusieurs affectations sur une ligne","Pas de `i = j = 0;` : une affectation par ligne."],
+TOO_MANY_INSTR:["Plusieurs instructions sur une ligne","Une seule instruction par ligne."],
+FORBIDDEN_CS:["Structure de contrôle interdite","`for`, `switch`, `case` et `goto` sont interdits (`do … while` aussi, d’après la Norme). Réécris la boucle avec `while`."],
+TERNARY_FBIDDEN:["Ternaire interdit","`a ? b : c` est interdit. Utilise un `if` / `else`."],
+RETURN_PARENTHESIS:["Valeur de retour sans parenthèses","Écris `return (0);`, pas `return 0;`. (Sans valeur : `return ;`.)"],
+SPACE_AFTER_KW:["Espace manquant après un mot-clé","Mets un espace après `if`, `while`, `return`… : `if (i < 0)`, `return (i);`."],
+NO_ARGS_VOID:["Fonction sans paramètre : écris void","Une fonction qui ne prend rien s’écrit `int\tmain(void)`, pas `int\tmain()`."],
+WRONG_SCOPE_COMMENT:["Commentaire dans une fonction","Les commentaires sont interdits à l’intérieur des fonctions. Place-les au-dessus de la fonction."],
+BRACE_NEWLINE:["Accolade sur la mauvaise ligne","Les accolades `{` et `}` sont seules sur leur ligne (sauf structures, enum, union)."],
+BRACE_SHOULD_EOL:["Rien après l’accolade","Après une accolade, passe à la ligne."],
+NEWLINE_PRECEDES_FUNC:["Fonctions collées","Laisse une ligne vide entre deux fonctions."],
+FORBIDDEN_CHAR_NAME:["Majuscule ou caractère interdit dans un nom","Noms en minuscules, chiffres et `_` uniquement : `ft_str_len`, pas `ftStrLen`."],
+GLOBAL_VAR_DETECTED:["Variable globale","Les variables globales sont interdites sauf si le sujet l’autorise (ou si elles sont `const` ou `static`)."],
+SPC_AFTER_POINTER:["Espace après l’étoile du pointeur","L’étoile se colle au nom : `char\t*str;`, pas `char\t* str;`."],
+SPC_BFR_POINTER:["Mauvais espacement avant l’étoile","L’étoile se colle au nom de la variable, avec la tabulation avant elle."],
+SPC_BFR_OPERATOR:["Espace manquant avant un opérateur","Un espace de chaque côté des opérateurs : `a + b`, `i = 0`."],
+SPC_AFTER_OPERATOR:["Espace manquant après un opérateur","Un espace de chaque côté des opérateurs : `a + b`, `i < n`."],
+NO_SPC_AFR_PAR:["Espace en trop après une parenthèse","Pas d’espace juste après `(` : `f(a)`, pas `f( a)`."],
+NO_SPC_BFR_PAR:["Espace en trop avant une parenthèse","Pas d’espace juste avant `)`."],
+SPC_AFTER_PAR:["Espace manquant après une parenthèse","Après `)` vient un espace avant le mot suivant."],
+TOO_FEW_TAB:["Indentation insuffisante","Chaque niveau de bloc ajoute une tabulation."],
+TOO_MANY_TAB:["Indentation en trop","Une tabulation de plus que nécessaire pour ce niveau de bloc."],
+EXP_NEWLINE:["Retour à la ligne attendu après un if ou un while","L’instruction d’un `if` ou d’un `while` va sur la ligne suivante, indentée."],
+ASSIGN_IN_CONTROL:["Affectation dans une condition","Fais l’affectation avant le `if` ou le `while`, puis compare."],
+VLA_FORBIDDEN:["Tableau de taille variable","La taille d’un tableau doit être une constante (`char\tbuf[42];`). Sinon, il faut `malloc`."],
+EMPTY_LINE_EOF:["Ligne vide en fin de fichier","Le fichier se termine juste après la dernière `}` et son retour à la ligne."],
+EMPTY_LINE_FILE_START:["Ligne vide au début du fichier","Le fichier commence directement par l’en-tête 42."],
+INCLUDE_START_FILE:["#include mal placé","Les #include vont au début du fichier, juste après l’en-tête."],
+PREPROC_CONSTANT:["#define non constant","Un #define ne doit contenir qu’une valeur constante, pas un calcul ni une fonction."],
+MACRO_FUNC_FORBIDDEN:["Macro-fonction interdite","Pas de `#define CARRE(x) …` : écris une vraie fonction."],
+COMMENT_ON_INSTR:["Commentaire mal placé","Un commentaire va sur sa propre ligne ou en fin de ligne, hors des fonctions."],
+USER_DEFINED_TYPEDEF:["typedef mal nommé","Un type défini avec typedef commence par `t_`."],
+STRUCT_TYPE_NAMING:["struct mal nommée","Un nom de structure commence par `s_`."],
+GLOBAL_VAR_NAMING:["Globale mal nommée","Une variable globale (quand c’est permis) commence par `g_`."]
+};
+
+/* ---------- glossaire ---------- */
+const GLOSS=[
+['Compilateur','Programme qui traduit ton code C en langage machine. À 42, c’est `cc` (en fait clang).','`cc -Wall -Wextra -Werror main.c` produit `a.out`.'],
+['Binaire / exécutable','Le fichier produit par la compilation, que l’ordinateur peut lancer.','`./a.out` lance l’exécutable du dossier courant.'],
+['Drapeaux (flags)','Options données au compilateur. `-Wall -Wextra` activent les avertissements, `-Werror` les transforme en erreurs.','`-o ft_test` choisit le nom de l’exécutable.'],
+['Prototype','La première ligne d’une fonction suivie de `;`. Elle annonce la fonction au compilateur avant son utilisation.','`void\tft_putchar(char c);`'],
+['Paramètre / argument','Le paramètre est la variable dans la définition de la fonction ; l’argument est la valeur donnée à l’appel.','Dans `ft_putchar(\'a\')`, \'a\' est l’argument, `c` le paramètre.'],
+['Valeur de retour','Ce qu’une fonction renvoie avec `return`. `void` signifie qu’elle ne renvoie rien.','`int\tft_strlen(char *str)` renvoie un nombre.'],
+['Variable locale','Une variable déclarée dans une fonction : elle n’existe que pendant l’exécution de cette fonction.',''],
+['Type','Ce que contient une variable et sa taille : `char` (1 octet), `int` (4 octets en général), pointeurs…','`sizeof(int)` donne la taille d’un int.'],
+['ASCII','Le tableau qui associe un nombre à chaque caractère : \'A\' = 65, \'a\' = 97, \'0\' = 48. `man ascii` l’affiche.','`\'a\' - 32` donne \'A\'.'],
+['Chaîne de caractères','Une suite de `char` terminée par `\'\\0\'` (le caractère de valeur 0), qui marque la fin.','\"abc\" occupe 4 octets.'],
+['\\0 (caractère nul)','Le caractère de valeur 0 qui termine toute chaîne. Les fonctions comme ft_strlen s’arrêtent dessus.',''],
+['Tableau','Plusieurs valeurs du même type rangées côte à côte en mémoire, numérotées à partir de 0.','`int\ttab[5];` puis `tab[0] = 3;`'],
+['Pointeur','Une variable qui contient une adresse mémoire. `*p` lit ou écrit la valeur à cette adresse.','`int\t*p;` puis `p = &x;` puis `*p = 42;`'],
+['Adresse (&)','L’emplacement d’une variable en mémoire. `&x` donne l’adresse de `x`.',''],
+['Déréférencer (*)','Accéder à la valeur pointée. Si `p` vaut `&x`, `*p` est `x`.',''],
+['NULL','Adresse spéciale qui signifie « ne pointe sur rien ». Lire à l’adresse NULL fait planter le programme.',''],
+['Pile (stack)','Zone mémoire où vivent les variables locales. Elle se libère toute seule à la fin de la fonction.',''],
+['Tas (heap)','Zone mémoire réservée avec `malloc`, qui reste jusqu’au `free`.',''],
+['malloc / free','`malloc(n)` réserve n octets sur le tas et renvoie leur adresse (ou NULL si ça échoue). `free` les rend.','Chaque malloc doit avoir son free.'],
+['Fuite mémoire','Mémoire réservée avec malloc et jamais libérée. `valgrind` ou `-fsanitize=address` les détectent.',''],
+['Segmentation fault','Le programme a touché une zone mémoire interdite. Voir le décodeur d’erreurs.',''],
+['Récursivité','Une fonction qui s’appelle elle-même, avec un cas d’arrêt pour ne pas tourner à l’infini.','ft_putnbr s’écrit bien en récursif.'],
+['Boucle while','Répète un bloc tant qu’une condition est vraie. C’est la seule boucle autorisée par la Norme.','`while (i < 10)`'],
+['Incrémenter','Augmenter de 1. `i++` et `i = i + 1` font la même chose.',''],
+['Modulo (%)','Le reste d’une division entière. `n % 10` donne le dernier chiffre de n.','`17 % 5` vaut 2.'],
+['Division entière','Entre deux entiers, `/` garde seulement le quotient. `n / 10` enlève le dernier chiffre.','`17 / 5` vaut 3.'],
+['Débordement (overflow)','Un nombre trop grand pour son type. Un int va de -2147483648 à 2147483647.','Le cas -2147483648 piège ft_putnbr.'],
+['argc / argv','Les arguments du programme. `argc` les compte (nom du programme compris), `argv` est le tableau des chaînes.','`./a.out salut` : argc = 2, argv[1] = \"salut\".'],
+['Header (.h)','Fichier qui regroupe des prototypes, des #define et des types, inclus avec #include.','`#include \"libft.h\"`'],
+['Préprocesseur','Étape avant la compilation qui traite les lignes en `#` : #include, #define…',''],
+['Makefile','Fichier de recettes lu par `make` pour compiler un projet en une commande, sans recompiler ce qui n’a pas changé.','`make`, `make clean`, `make re`'],
+['Bibliothèque (.a)','Un paquet de fonctions déjà compilées, réutilisable dans d’autres projets. La libft est la tienne.',''],
+['Norme / norminette','Les règles d’écriture de 42 et l’outil qui les vérifie. Un seul écart et l’exercice vaut 0.','`norminette ft_putchar.c`'],
+['Moulinette','Le correcteur automatique de 42 : il compile et teste ton code avec des cas que tu ne connais pas.',''],
+['Peer-evaluation','À 42, ce sont d’autres étudiants qui corrigent ton projet avec toi, en plus de la moulinette.',''],
+['Shell','Le programme qui lit tes commandes dans le terminal (bash, zsh).',''],
+['Chemin absolu / relatif','Absolu : part de la racine `/` (`/home/eliott/piscine`). Relatif : part du dossier courant (`piscine/c00`).',''],
+['Droits (rwx)','Lecture, écriture, exécution, pour le propriétaire, le groupe et les autres. `ls -l` les affiche, `chmod` les change.','`chmod 755 script.sh`'],
+['Pipe (|)','Envoie la sortie d’une commande à l’entrée de la suivante.','`cat notes.txt | grep 42`'],
+['Redirection (> >>)','`>` écrit la sortie dans un fichier (en l’écrasant), `>>` l’ajoute à la fin.','`echo salut > a.txt`'],
+['Entrée / sortie standard','Les canaux 0 (entrée), 1 (sortie) et 2 (erreurs). `write(1, …)` écrit sur la sortie standard.',''],
+['Dépôt Git','Dossier dont Git suit l’historique. À 42, tu rends tes exercices en poussant dans le dépôt donné.',''],
+['Commit','Une photo enregistrée de tes fichiers, avec un message. `git commit -m \"ex00\"`.',''],
+['Push / pull','Push envoie tes commits vers le dépôt distant, pull récupère ceux du distant.',''],
+['SSH','Protocole de connexion sécurisée. Une clé SSH te permet de pousser sans mot de passe.',''],
+['Débogueur (gdb, lldb)','Outil pour exécuter le programme pas à pas et regarder les variables.','`gdb ./a.out` puis `break main`, `run`, `next`.'],
+['Cas limite','Une valeur extrême qu’on oublie souvent de tester : 0, négatif, chaîne vide, INT_MIN.','La moulinette les teste toujours.']
+];
+
+/* ---------- terminal d'entraînement : missions ---------- */
+// [id, titre, consigne, explication après réussite, indice]
+const MISSIONS=[
+['m1','Où suis-je ?','Affiche le chemin du dossier où tu te trouves.','`pwd` (print working directory) affiche le chemin absolu du dossier courant. Le `~` de l’invite est un raccourci pour ton dossier personnel, ici /home/eliott.','La commande fait 3 lettres et commence par p.'],
+['m2','Regarder autour','Liste le contenu du dossier courant.','`ls` liste les fichiers et dossiers. Les dossiers apparaissent ici en bleu.','La commande fait 2 lettres.'],
+['m3','Le fichier caché','Un fichier caché se trouve ici : affiche-le.','Un nom qui commence par un point est caché. `ls -a` (all) les montre, avec `.` (le dossier courant) et `..` (le dossier parent).','Ajoute une option à ls : -a.'],
+['m4','Créer un dossier','Crée un dossier nommé piscine.','`mkdir` (make directory) crée un dossier. `mkdir -p a/b/c` crée aussi les dossiers intermédiaires.','mkdir piscine'],
+['m5','Entrer dedans','Va dans le dossier piscine.','`cd` (change directory) change de dossier. `cd` tout seul ramène dans ton dossier personnel.','cd suivi du nom du dossier.'],
+['m6','Créer un fichier','Dans piscine, crée un fichier vide nommé main.c.','`touch` crée un fichier vide (ou met à jour la date d’un fichier existant).','touch main.c'],
+['m7','Écrire dans un fichier','Écris le mot Hello dans un fichier hello.txt, avec echo et une redirection.','`>` envoie la sortie d’une commande dans un fichier et remplace son contenu. Attention : sur un fichier existant, tout est écrasé.','echo Hello > hello.txt'],
+['m8','Ajouter une ligne','Ajoute la ligne 42 à la fin de hello.txt, sans effacer Hello.','`>>` ajoute à la fin du fichier au lieu d’écraser. C’est la différence à retenir avec `>`.','Comme avant, mais avec deux chevrons.'],
+['m9','Lire un fichier','Affiche le contenu de hello.txt.','`cat` affiche le contenu d’un ou plusieurs fichiers à la suite (cat vient de concatenate).','cat suivi du nom du fichier.'],
+['m10','Copier','Copie hello.txt vers un nouveau fichier copie.txt.','`cp source destination` copie un fichier. Pour copier un dossier entier : `cp -r`.','cp hello.txt copie.txt'],
+['m11','Renommer','Renomme copie.txt en bonjour.txt.','`mv` déplace ou renomme : il n’y a pas de commande « rename » séparée.','mv ancien nouveau'],
+['m12','Supprimer','Supprime le fichier bonjour.txt.','`rm` supprime définitivement : pas de corbeille dans le terminal. Vérifie toujours avant d’appuyer sur Entrée.','rm suivi du nom.'],
+['m13','Remonter','Reviens dans le dossier parent (ton dossier personnel).','`..` désigne le dossier parent. `cd ..` remonte d’un niveau, `cd ../..` de deux.','cd ..'],
+['m14','Chemin absolu','Va dans le dossier /tmp avec un chemin absolu.','Un chemin qui commence par `/` part de la racine du système, peu importe où tu es.','cd /tmp'],
+['m15','Retour à la maison','Reviens dans ton dossier personnel en une commande courte.','`cd` tout seul, ou `cd ~`, ramène dans ton dossier personnel.','Deux lettres suffisent.'],
+['m16','Chercher un mot','Affiche seulement les lignes de notes.txt qui contiennent le mot shell.','`grep motif fichier` affiche les lignes qui contiennent le motif. Indispensable pour fouiller dans un gros fichier.','grep shell notes.txt'],
+['m17','Compter les lignes','Affiche le nombre de lignes de notes.txt.','`wc -l` compte les lignes (wc = word count ; sans option, il donne lignes, mots et octets).','wc avec l’option -l.'],
+['m18','Enchaîner avec un pipe','Avec cat, grep et un pipe, affiche les lignes de notes.txt qui contiennent 42.','Le pipe `|` envoie la sortie de la commande de gauche à l’entrée de celle de droite. On peut en chaîner plusieurs.','cat notes.txt | grep 42'],
+['m19','Les droits','Rends script.sh exécutable pour tout le monde, lisible par tous, modifiable seulement par toi (755).','`chmod 755` donne rwx au propriétaire (7 = 4 + 2 + 1), r-x au groupe et aux autres (5 = 4 + 1). `ls -l` les affiche.','chmod 755 script.sh'],
+['m20','Supprimer un dossier','Supprime le dossier vieux et tout ce qu’il contient.','`rm -r` (récursif) supprime un dossier et son contenu. `rmdir` ne supprime qu’un dossier vide. Très puissant : aucune annulation possible.','rm avec l’option -r.']
+];
+
+/* ---------- lire du code (réponses vérifiées en compilant avec cc -Wall -Wextra -Werror) ---------- */
+const QUIZ=[{"id": "q1", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tchar\tc;\n\n\tc = 'a';\n\twhile (c <= 'e')\n\t{\n\t\twrite(1, &c, 1);\n\t\tc = c + 2;\n\t}\n\treturn (0);\n}\n", "opts": ["abcde", "ace", "acegi", "bdf"], "a": 1, "why": "`c` part de 'a' et avance de 2 à chaque tour : a, c, e. Après 'e', `c` vaut 'g', qui est plus grand que 'e' : la boucle s'arrête."}, {"id": "q2", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tint\ta;\n\tint\tb;\n\n\ta = 17;\n\tb = 5;\n\tprintf(\"%d %d\", a / b, a % b);\n\treturn (0);\n}\n", "opts": ["3.4 2", "3 2", "3 3", "2 3"], "a": 1, "why": "Entre deux `int`, `/` donne le quotient entier : 17 / 5 = 3 (la partie après la virgule est perdue). `%` donne le reste : 17 = 5 × 3 + 2."}, {"id": "q3", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tchar\tc;\n\n\tc = '0' + 7;\n\twrite(1, &c, 1);\n\treturn (0);\n}\n", "opts": ["7", "55", "0", "07"], "a": 0, "why": "Les chiffres '0' à '9' se suivent dans la table ASCII. '0' + 7 donne donc le caractère '7'. C'est l'astuce de base pour afficher un chiffre avec `write`."}, {"id": "q4", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tint\ti;\n\n\ti = 0;\n\twhile (i++ < 3)\n\t\tprintf(\"%d\", i);\n\treturn (0);\n}\n", "opts": ["012", "123", "0123", "1234"], "a": 1, "why": "`i++ < 3` compare d'abord l'ancienne valeur de `i`, puis l'augmente. Au premier tour, on compare 0 < 3 et `i` vaut déjà 1 quand on l'affiche. Au dernier test, 3 < 3 est faux."}, {"id": "q5", "code": "#include <stdio.h>\n\nvoid\tchange(int n)\n{\n\tn = 42;\n\tprintf(\"%d \", n);\n}\n\nint\tmain(void)\n{\n\tint\tx;\n\n\tx = 1;\n\tchange(x);\n\tprintf(\"%d\", x);\n\treturn (0);\n}\n", "opts": ["42 42", "42 1", "1 1", "1 42"], "a": 1, "why": "En C, une fonction reçoit une copie de la valeur. `change` modifie et affiche sa copie `n` (42), mais le `x` du `main` vaut toujours 1. Pour modifier `x`, il faut passer son adresse (question suivante)."}, {"id": "q6", "code": "#include <stdio.h>\n\nvoid\tchange(int *n)\n{\n\t*n = 42;\n}\n\nint\tmain(void)\n{\n\tint\tx;\n\n\tx = 1;\n\tchange(&x);\n\tprintf(\"%d\", x);\n\treturn (0);\n}\n", "opts": ["1", "42", "L’adresse de x", "Erreur de compilation"], "a": 1, "why": "`&x` donne l'adresse de `x`. Dans `change`, `*n` désigne la case à cette adresse, donc `*n = 42` modifie directement `x`. C'est tout le principe de ft_swap ou ft_div_mod."}, {"id": "q7", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tchar\t*s;\n\tint\t\ti;\n\n\ts = \"Piscine\";\n\ti = 0;\n\twhile (s[i] != '\\0')\n\t\ti++;\n\tprintf(\"%d\", i);\n\treturn (0);\n}\n", "opts": ["6", "7", "8", "Piscine"], "a": 1, "why": "La boucle compte les caractères jusqu'au `'\\0'` final, sans le compter. « Piscine » a 7 lettres. C'est exactement ft_strlen."}, {"id": "q8", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tchar\t*s;\n\tint\t\ti;\n\n\ts = \"abc\";\n\ti = 2;\n\twhile (i >= 0)\n\t{\n\t\twrite(1, &s[i], 1);\n\t\ti--;\n\t}\n\treturn (0);\n}\n", "opts": ["abc", "cba", "cb", "ba"], "a": 1, "why": "Les indices commencent à 0 : s[0] = 'a', s[1] = 'b', s[2] = 'c'. On part de 2 et on descend jusqu'à 0 compris, donc c, b, a."}, {"id": "q9", "code": "#include <stdio.h>\n\nvoid\tft_swap(int *a, int *b)\n{\n\tint\ttmp;\n\n\ttmp = *a;\n\t*a = *b;\n\t*b = tmp;\n}\n\nint\tmain(void)\n{\n\tint\tx;\n\tint\ty;\n\n\tx = 3;\n\ty = 8;\n\tft_swap(&x, &y);\n\tprintf(\"%d %d\", x, y);\n\treturn (0);\n}\n", "opts": ["3 8", "8 3", "8 8", "3 3"], "a": 1, "why": "`tmp` garde l'ancienne valeur de `x` avant qu'on l'écrase. Sans `tmp`, on perdrait le 3 et on obtiendrait 8 8."}, {"id": "q10", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tchar\tc;\n\n\tc = 'g';\n\tif (c >= 'a' && c <= 'z')\n\t\tc = c - 32;\n\twrite(1, &c, 1);\n\treturn (0);\n}\n", "opts": ["g", "G", "F", "H"], "a": 1, "why": "Dans la table ASCII, chaque minuscule est 32 places après sa majuscule ('a' = 97, 'A' = 65). Retirer 32 met donc en majuscule. C'est le cœur de ft_strupcase."}, {"id": "q11", "code": "#include <stdio.h>\n\nvoid\tf(int n)\n{\n\tif (n == 0)\n\t\treturn ;\n\tf(n - 1);\n\tprintf(\"%d\", n);\n}\n\nint\tmain(void)\n{\n\tf(3);\n\treturn (0);\n}\n", "opts": ["321", "123", "0123", "3210"], "a": 1, "why": "`f(3)` appelle `f(2)` avant d'afficher, qui appelle `f(1)`, puis `f(0)` qui s'arrête. Les affichages se font au retour, dans l'ordre inverse des appels : 1, puis 2, puis 3."}, {"id": "q12", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tint\ti;\n\tint\tj;\n\n\ti = 0;\n\twhile (i < 3)\n\t{\n\t\tj = 0;\n\t\twhile (j < i)\n\t\t{\n\t\t\twrite(1, \"*\", 1);\n\t\t\tj++;\n\t\t}\n\t\twrite(1, \"|\", 1);\n\t\ti++;\n\t}\n\treturn (0);\n}\n", "opts": ["***|***|***|", "|*|**|", "*|**|***|", "|*|**|***"], "a": 1, "why": "La boucle intérieure fait `i` tours. Pour i = 0 : aucune étoile puis « | ». Pour i = 1 : une étoile. Pour i = 2 : deux étoiles. On s'arrête avant i = 3."}, {"id": "q13", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tint\ttab[4];\n\tint\t*p;\n\n\ttab[0] = 10;\n\ttab[1] = 20;\n\ttab[2] = 30;\n\ttab[3] = 40;\n\tp = tab;\n\tp++;\n\tprintf(\"%d %d\", *p, *(p + 2));\n\treturn (0);\n}\n", "opts": ["10 30", "20 40", "11 12", "20 30"], "a": 1, "why": "`p = tab` pointe sur tab[0]. `p++` avance d'une case (pas d'un octet) : p pointe sur tab[1] = 20. `p + 2` pointe deux cases plus loin, sur tab[3] = 40."}, {"id": "q14", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tprintf(\"%d\", 'A' + 1);\n\treturn (0);\n}\n", "opts": ["B", "66", "A1", "65"], "a": 1, "why": "Un caractère est un petit nombre : 'A' vaut 65. 'A' + 1 vaut 66, et `%d` l'affiche comme un nombre. Avec `%c`, on aurait vu B."}, {"id": "q15", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tchar\t*s;\n\tint\t\tn;\n\tint\t\ti;\n\n\ts = \"42abc\";\n\tn = 0;\n\ti = 0;\n\twhile (s[i] >= '0' && s[i] <= '9')\n\t{\n\t\tn = n * 10 + (s[i] - '0');\n\t\ti++;\n\t}\n\tprintf(\"%d\", n + 1);\n\treturn (0);\n}\n", "opts": ["43", "421", "5", "42abc1"], "a": 0, "why": "`s[i] - '0'` transforme le caractère '4' en nombre 4. À chaque chiffre, on décale vers la gauche (× 10) et on ajoute : 0 → 4 → 42. La boucle s'arrête sur 'a'. 42 + 1 = 43 : c'est le principe de ft_atoi."}, {"id": "q16", "code": "#include <unistd.h>\n\nint\tmain(void)\n{\n\tint\tx;\n\n\tx = 0;\n\tif (x != 0 && 10 / x > 1)\n\t\twrite(1, \"A\", 1);\n\telse\n\t\twrite(1, \"B\", 1);\n\treturn (0);\n}\n", "opts": ["A", "B", "Le programme plante", "AB"], "a": 1, "why": "Avec `&&`, si la première condition est fausse, la deuxième n'est jamais évaluée. Ici `x != 0` est faux : la division par zéro n'a pas lieu et on passe dans le `else`."}, {"id": "q17", "code": "#include <unistd.h>\n\nvoid\tft_putnbr(int n)\n{\n\tchar\tc;\n\n\tif (n >= 10)\n\t\tft_putnbr(n / 10);\n\tc = n % 10 + '0';\n\twrite(1, &c, 1);\n}\n\nint\tmain(void)\n{\n\tft_putnbr(305);\n\treturn (0);\n}\n", "opts": ["503", "305", "35", "3005"], "a": 1, "why": "`n / 10` enlève le dernier chiffre, `n % 10` le récupère. La récursion affiche d'abord 30 (donc 3 puis 0), puis le dernier chiffre 5. Le 0 du milieu n'est pas perdu."}, {"id": "q18", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tprintf(\"%zu %zu\", sizeof(char), sizeof(\"abc\"));\n\treturn (0);\n}\n", "opts": ["1 3", "1 4", "4 3", "1 8"], "a": 1, "why": "Un `char` occupe toujours 1 octet. La chaîne \"abc\" en occupe 4 : les 3 lettres plus le `'\\0'` qui marque la fin. N'oublie jamais ce `'\\0'` quand tu réserves de la place pour une chaîne."}, {"id": "q19", "code": "#include <stdio.h>\n\nint\tmain(void)\n{\n\tprintf(\"%d %d\", -7 / 2, -7 % 3);\n\treturn (0);\n}\n", "opts": ["-4 2", "-3 -1", "-3 2", "-4 -1"], "a": 1, "why": "En C, la division entière tronque vers zéro : -7 / 2 = -3 (et non -4). Le reste garde le signe du nombre de gauche : -7 = 3 × (-2) - 1, donc -7 % 3 = -1. Pense aux nombres négatifs dans ft_putnbr et ft_atoi."}, {"id": "q20", "code": "#include <unistd.h>\n\nint\tmain(int argc, char **argv)\n{\n\tint\ti;\n\n\t(void)argv;\n\ti = argc;\n\twhile (i > 0)\n\t{\n\t\twrite(1, \"#\", 1);\n\t\ti--;\n\t}\n\treturn (0);\n}\n", "opts": ["Rien", "#", "###", "##"], "a": 2, "why": "On lance ici `./a.out salut 42`. `argc` compte aussi le nom du programme : ./a.out, salut et 42 font 3. La boucle affiche donc trois #."}];
+
+/* ---------- guide du widget ---------- */
+GUIDES.unshift({"t": "Installer le widget Labo 42 (iPhone)", "w": "Le widget affiche sur ton écran d’accueil ta série de jours, tes heures de la semaine par rapport à ton objectif, les fiches à revoir et l’exercice en cours. iOS ne permet pas aux applis web d’avoir un widget : on passe par **Scriptable**, une appli gratuite qui fait tourner de petits scripts. Il faut que la synchronisation soit activée.", "s": [["Installe l’appli gratuite **Scriptable** depuis l’App Store (éditeur : Simon B. Støvring).", ""], ["Copie le script ci-dessous (bouton Copier). Il est aussi dans Réglages › Widget. Il ne contient rien de personnel : il télécharge le widget depuis Labo 42, qui se met ainsi à jour tout seul.", "// Labo 42 · widget d’écran d’accueil\n// Ce petit script télécharge la dernière version du widget depuis ton appli, puis la lance.\nconst fm = module.filename.indexOf(\"Mobile Documents\") >= 0 ? FileManager.iCloud() : FileManager.local();\nconst dir = fm.joinPath(fm.documentsDirectory(), \"labo42\");\nif (!fm.fileExists(dir)) fm.createDirectory(dir, true);\nconst path = fm.joinPath(dir, \"module.js\");\ntry {\n  const r = new Request(\"https://diiriix.github.io/labo42/widget/labo42-widget.js?t=\" + Date.now());\n  r.timeoutInterval = 10;\n  const code = await r.loadString();\n  if (r.response.statusCode === 200 && code.indexOf(\"LABO42_WIDGET\") >= 0) fm.writeString(path, code);\n} catch (e) {}\ntry { if (!fm.isFileDownloaded(path)) await fm.downloadFileFromiCloud(path); } catch (e) {}\nif (!fm.fileExists(path)) throw new Error(\"Première utilisation : il faut une connexion à internet.\");\nawait importModule(\"labo42/module\")();\n"], ["Ouvre Scriptable, touche **+** en haut à droite et colle le script. Touche le titre « Untitled Script » en haut pour le renommer **Labo 42**, puis touche **Done**.", ""], ["Dans Labo 42, ouvre les Réglages (bouton « sync » en haut à droite) › **Widget** › **Copier mon code**. Ce code relie le widget à ta synchronisation.", ""], ["Dans Scriptable, touche le script **Labo 42** pour le lancer : colle ton code et touche **Relier**. Un menu s’ouvre : choisis « Aperçu moyen » pour vérifier.", ""], ["Sur l’écran d’accueil, fais un appui long sur un espace vide › **Modifier** › **Ajouter un widget**, cherche **Scriptable**, choisis la taille (petit, moyen ou grand) et touche **Ajouter le widget**.", ""], ["Fais un appui long sur le nouveau widget › **Modifier le widget** › **Script** : choisis **Labo 42**. Laisse « When Interacting » sur « Run Script ».", ""], ["En option, ajoute aussi un widget Scriptable sur l’écran verrouillé (rond, rectangulaire ou en ligne) avec le même script.", ""]], "tip": "iOS met le widget à jour tout seul, environ toutes les 30 minutes (c’est lui qui choisit le moment exact). Ton code contient ta clé de synchronisation : ne le partage avec personne. Si un jour le widget affiche « code refusé », copie à nouveau ton code et relance le script."});
 
 
 /* ---------- état local ---------- */
-const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours'},srs:{},hints:{},old:[],updated:''});
-function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours'},srs:obj(o.srs),hints:obj(o.hints),old:Array.isArray(o.old)?o.old.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],updated:String(o.updated||'')}}
+const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours'},srs:{},hints:{},quiz:{},term:{},exams:[],old:[],updated:''});
+function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours'},srs:obj(o.srs),hints:obj(o.hints),quiz:obj(o.quiz),term:obj(o.term),exams:Array.isArray(o.exams)?o.exams.filter(x=>x&&typeof x==='object'):[],old:Array.isArray(o.old)?o.old.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],updated:String(o.updated||'')}}
 function normJ(o){o=obj(o);const r={};for(const k in o){if(!/^\d{4}-\d{2}$/.test(k))continue;const m=obj(o[k]);r[k]={entries:Array.isArray(m.entries)?m.entries.filter(e=>e&&typeof e==='object'&&e.id&&e.d):[],u:String(m.u||'')}}return r}
 const LS='labo42.parcours.';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch(e){return null}};
@@ -852,7 +1154,7 @@ function curPhase(){const i=PHASES.findIndex((p,k)=>!S.checks['gate'+k]);return 
 const allE=()=>Object.values(J).flatMap(m=>m.entries);
 function stats(){const t=new Date(),m=monday(t),a=ymd(m),b=ymd(addDays(m,6));
   const min=allE().filter(e=>e.kind!=='bilan'&&e.d>=a&&e.d<=b).reduce((s,e)=>s+(Number(e.min)||0),0);
-  const days=new Set(allE().map(e=>e.d));let st=0,d=new Date(t);if(!days.has(ymd(d)))d=addDays(d,-1);while(days.has(ymd(d))){st++;d=addDays(d,-1)}
+  const days=new Set(allE().map(e=>e.d).concat(S.old||[]));let st=0,d=new Date(t);if(!days.has(ymd(d)))d=addDays(d,-1);while(days.has(ymd(d))){st++;d=addDays(d,-1)}
   return{min,m,days,st}}
 
 /* ---------- rendu ---------- */
@@ -902,7 +1204,7 @@ function renderJournal(){const es=allE().slice().sort((a,b)=>a.d===b.d?(a.id<b.i
       '<div class="en"><div class="eh"><span>'+esc(fmtD(e.d))+'<span class="chip">'+esc(e.topic||'')+'</span></span><span>'+hm(Number(e.min)||0)+'</span></div>'+(e.did?'<p>'+esc(e.did)+'</p>':'')+(e.block?'<p><b>Bloque</b><br>'+esc(e.block)+'</p>':'')+(e.learned?'<p><b>Appris</b><br>'+esc(e.learned)+'</p>':'')+'<div class="row"><button class="lnk" data-ed="'+esc(e.id)+'">Modifier</button><button class="lnk" data-del="'+esc(e.id)+'">Supprimer</button></div></div>').join('')}
   $('#jlist').innerHTML=h}
 function renderRes(){$('#res').innerHTML=RES.map(c=>'<div class="card res"><h3>'+esc(c[0])+'</h3>'+c[1].map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener"><b>'+esc(r[0])+'</b><span>'+esc(r[2])+'</span></a>').join('')+'</div>').join('')}
-function render(){renderHome();renderPhases();renderProjects();renderJournal();renderExos();renderSrs();renderProfil();paintSubs();$('#goal').value=S.settings.goal}
+function render(){renderHome();renderPhases();renderProjects();renderJournal();renderExos();renderSrs();renderProfil();renderHub();renderTermMission();renderQuiz();renderExamHist();paintSubs();$('#goal').value=S.settings.goal}
 
 
 /* ---------- exercices ---------- */
@@ -968,8 +1270,9 @@ function renderProfil(){const dm=dayMap(),t=new Date(),tk=ymd(t),start=addDays(m
   const pd=PROJECTS.filter(p=>obj(S.projects[p[0]]).s==='done').length,pc=PROJECTS.filter(p=>obj(S.projects[p[0]]).s==='doing').length;
   const fm=CARDS.filter(c=>(Number((S.srs[c[0]]||[])[0])||0)>=5).length,ex=EXOS.filter(x=>S.checks[x.id]).length;
   $('#prog').innerHTML=PHASES.map((p,i)=>{const q=pstat(i);return '<div class="pb"><div class="row"><span>Phase '+i+' · '+esc(p.n)+'</span><span>'+q.pct+' %</span></div><div class="tr"><i style="width:'+q.pct+'%"></i></div></div>'}).join('')+
-    [['Exercices',ex,EXOS.length],['Notions acquises',acq,nl.length],['Fiches maîtrisées',fm,CARDS.length],['Projets terminés',pd,PROJECTS.length]].map(r=>'<div class="pb"><div class="row"><span>'+r[0]+'</span><span>'+r[1]+'/'+r[2]+'</span></div><div class="tr"><i style="width:'+(r[1]/r[2]*100)+'%"></i></div></div>').join('')+
+    [['Exercices',ex,EXOS.length],['Missions du terminal',MISSIONS.filter(m=>tDone(m[0])).length,MISSIONS.length],['Programmes lus',QUIZ.filter(q=>S.quiz[q.id]===1).length,QUIZ.length],['Notions acquises',acq,nl.length],['Fiches maîtrisées',fm,CARDS.length],['Projets terminés',pd,PROJECTS.length]].map(r=>'<div class="pb"><div class="row"><span>'+r[0]+'</span><span>'+r[1]+'/'+r[2]+'</span></div><div class="tr"><i style="width:'+(r[1]/r[2]*100)+'%"></i></div></div>').join('')+
     '<p class="gnote" style="margin-top:10px">'+enc+' notion'+(enc>1?'s':'')+' en cours · '+pc+' projet'+(pc>1?'s':'')+' en cours</p>';
+  const pe=$('#pExams');if(pe){const L=S.exams.slice().reverse();pe.innerHTML=L.length?L.slice(0,8).map(e=>'<div class="hb"><span class="lb">'+esc(fmtD(e.d))+'</span><span class="tr"><i style="width:'+(e.lv/e.tot*100)+'%"></i></span><span class="v">'+e.lv+'/'+e.tot+'</span></div>').join('')+'<p class="gnote">niveau atteint · durée choisie de '+hm(L[0].dur)+' pour le dernier</p>':'<p class="mute" style="margin:0">Pas encore d’examen blanc. Essaie-en un quand tu as fini ex1 à ex6 : <a href="#examen">Apprendre › Examen</a>.</p>'}
   renderBilans()}
 function renderBilans(){const el=$('#bilans');if(!el)return;const L=[];
   for(const m of M)L.push({d:String(m.date||''),k:'m',m});
@@ -978,6 +1281,343 @@ function renderBilans(){const el=$('#bilans');if(!el)return;const L=[];
   el.innerHTML=L.length?L.map((x,i)=>{const key='b-'+x.k+'-'+x.d;const op=openEx.has(key)||(i===0&&!closedK.has(key));
     if(x.k==='m'){const m=x.m;return '<details class="card bil m" data-k="'+esc(key)+'"'+(op?' open':'')+'><summary><span class="sumt">Bilan du mentor<small>'+esc(x.d?fmtD(x.d):'')+(m.titre?' · '+esc(m.titre):'')+'</small></span></summary>'+(m.bilan?'<p>'+inline(m.bilan)+'</p>':'')+(m.objectif?'<p><span class="lab">objectif</span>'+inline(m.objectif)+'</p>':'')+(m.exercice?'<p><span class="lab">exercice</span>'+inline(m.exercice)+'</p>':'')+(m.mot?'<p class="mute">'+inline(m.mot)+'</p>':'')+'</details>'}
     const e=x.e;return '<details class="card bil d" data-k="'+esc(key)+'"'+(op?' open':'')+'><summary><span class="sumt">Ton bilan du dimanche<small>'+esc(fmtD(e.d))+(e.test?' · test à froid : '+esc(e.test):'')+'</small></span></summary>'+(e.done?'<p><span class="lab">terminé</span>'+esc(e.done)+'</p>':'')+(e.block?'<p><span class="lab">blocages</span>'+esc(e.block)+'</p>':'')+(e.next?'<p><span class="lab">semaine prochaine</span>'+esc(e.next)+'</p>':'')+'</details>'}).join(''):'<p class="empty">Aucun bilan pour l’instant. Remplis le bilan du dimanche dans le journal : ton mentor t’écrit chaque dimanche soir.</p>'}
+
+
+/* ---------- hub Apprendre ---------- */
+const HUB=[
+['s’entraîner',[
+ ['exercices','Exercices','Les énoncés de ex1 à ex10, avec trois indices chacun.',()=>EXOS.filter(x=>S.checks[x.id]).length+'/'+EXOS.length],
+ ['terminal','Terminal','Un faux terminal et 20 missions pour apprendre les commandes, même sur ton téléphone.',()=>MISSIONS.filter(m=>tDone(m[0])).length+'/'+MISSIONS.length],
+ ['lire','Lire du code','Devine ce qu’affiche un programme. Chaque réponse est vérifiée et expliquée.',()=>QUIZ.filter(q=>S.quiz[q.id]===1).length+'/'+QUIZ.length],
+ ['examen','Examen blanc','Des exercices à faire seul, en temps limité, comme aux examens de la Piscine.',()=>{const n=S.exams.length;return n?n+' fait'+(n>1?'s':''):'à essayer'}]]],
+['réviser',[
+ ['reviser','Fiches','Les fiches reviennent juste avant que tu les oublies.',()=>{const n=srsDue().length;return n?n+' à revoir':'à jour'}]]],
+['corriger',[
+ ['erreurs','Décodeur d’erreurs','Colle un message du compilateur, de la norminette, du terminal ou de Git : il est traduit et expliqué.',()=>ERRS.length+' erreurs'],
+ ['norme','Vérifier la Norme','Colle ton fichier .c : les erreurs de Norme les plus fréquentes sont repérées et expliquées.',()=>'']]],
+['comprendre',[
+ ['guides','Guides','Les marches à suivre pas à pas, avec les commandes à copier.',()=>GUIDES.length+' guides'],
+ ['memo','Aide-mémoire','Les commandes et les règles à connaître par cœur.',()=>''],
+ ['glossaire','Glossaire','Les mots du C, du terminal et de 42, expliqués simplement.',()=>GLOSS.length+' mots']]],
+['s’informer',[
+ ['veille','Veille','Les actus tech, dev et cyber des trois derniers jours.',()=>A.some(x=>!lus[x.id])?'nouveau':''],
+ ['liens','Liens','Cours, plateformes, compétitions et références.',()=>'']]]
+];
+function renderHub(){$('#hub').innerHTML=HUB.map(g=>'<h3 class="hubh">'+esc(g[0])+'</h3><div class="hub">'+g[1].map(t=>{const m=t[3]();return '<a class="card tool" href="#'+t[0]+'"><span class="tn">'+esc(t[1])+(m?'<em'+(m==='nouveau'||/à revoir/.test(m)?' class="hot"':'')+'>'+esc(m)+'</em>':'')+'</span><span class="td">'+esc(t[2])+'</span></a>'}).join('')+'</div>').join('')}
+
+/* ---------- terminal d'entraînement ---------- */
+const HOME='/home/eliott',PISC=HOME+'/piscine';
+const NOTES='Le shell lit et lance tes commandes.\nLa Piscine de 42 commence par le shell.\nUn fichier texte contient des lignes.\nbash et zsh sont deux shells.\nLe nombre 42 revient souvent.\nBon courage !\n';
+const tFresh=()=>({cwd:HOME,old:HOME,hist:[],fs:{t:'d',c:{
+  home:{t:'d',c:{eliott:{t:'d',c:{'.secret':{t:'f',d:'Bravo : tu as trouvé le fichier caché !\n'},'notes.txt':{t:'f',d:NOTES},'script.sh':{t:'f',d:'#!/bin/sh\necho "Salut depuis le script"\n'},vieux:{t:'d',c:{'a.txt':{t:'f',d:'ancien\n'},'b.txt':{t:'f',d:'ancien\n'}}},Documents:{t:'d',c:{}}}}}},
+  tmp:{t:'d',c:{}},etc:{t:'d',c:{hostname:{t:'f',d:'labo42\n'}}},bin:{t:'d',c:{}}}}});
+let TM=lsGet('term');if(!TM||!TM.fs)TM=tFresh();
+const tDone=id=>!!obj(S.term).done&&!!S.term.done[id];
+const tSave=()=>lsSet('term',{cwd:TM.cwd,old:TM.old,hist:TM.hist.slice(-60),fs:TM.fs});
+function tAbs(p){if(p==null||p==='')return TM.cwd;if(p==='~'||p.startsWith('~/'))p=HOME+p.slice(1);const parts=(p.startsWith('/')?[]:TM.cwd.split('/').filter(Boolean));for(const s of p.split('/')){if(!s||s==='.')continue;if(s==='..')parts.pop();else parts.push(s)}return '/'+parts.join('/')}
+function tNode(abs){let n=TM.fs;for(const s of abs.split('/').filter(Boolean)){if(!n||n.t!=='d'||!n.c[s])return null;n=n.c[s]}return n}
+function tParent(abs){const i=abs.lastIndexOf('/');return {dir:tNode(abs.slice(0,i)||'/'),name:abs.slice(i+1)}}
+const tShort=p=>p===HOME?'~':p.startsWith(HOME+'/')?'~'+p.slice(HOME.length):p;
+const tPs=()=>'<span class="tu">eliott@labo42</span>:<span class="tp">'+esc(tShort(TM.cwd))+'</span>$ ';
+function tLex(line){const out=[];let i=0,cur='',has=false,q=null;const push=()=>{if(has){out.push({w:cur});cur='';has=false}};
+  while(i<line.length){const c=line[i];
+    if(q){if(c===q){q=null}else if(c==='\\'&&q==='"'&&i+1<line.length){cur+=line[++i]}else cur+=c;i++;continue}
+    if(c==='"'||c==="'"){q=c;has=true;i++;continue}
+    if(c==='\\'&&i+1<line.length){cur+=line[i+1];has=true;i+=2;continue}
+    if(/\s/.test(c)){push();i++;continue}
+    if(c==='|'){push();out.push({op:'|'});i++;continue}
+    if(c==='>'){push();if(line[i+1]==='>'){out.push({op:'>>'});i+=2}else{out.push({op:'>'});i++}continue}
+    if(c===';'){push();out.push({op:';'});i++;continue}
+    if(c==='~'&&!has&&(i+1===line.length||line[i+1]==='/'||/\s/.test(line[i+1]))){cur+=HOME;has=true;i++;continue}
+    cur+=c;has=true;i++}
+  if(q)return {err:'bash: guillemet '+q+' jamais fermé'};push();return {tok:out}}
+const flagsOf=a=>{const f=new Set(),r=[];for(const x of a){if(/^-[a-zA-Z]+$/.test(x))for(const ch of x.slice(1))f.add(ch);else r.push(x)}return {f,r}};
+const lines=s=>s===''?[]:s.replace(/\n$/,'').split('\n');
+const perm=(n)=>{const m=n.m||(n.t==='d'?'755':'644');const rwx=d=>['---','--x','-w-','-wx','r--','r-x','rw-','rwx'][+d];return (n.t==='d'?'d':'-')+rwx(m[0])+rwx(m[1])+rwx(m[2])};
+const TCMD={
+  pwd:()=>({out:TM.cwd+'\n'}),
+  whoami:()=>({out:'eliott\n'}),
+  hostname:()=>({out:'labo42\n'}),
+  date:()=>({out:new Date().toLocaleString('fr-FR',{dateStyle:'full',timeStyle:'short'})+'\n'}),
+  echo:a=>{let n=false;if(a[0]==='-n'){n=true;a=a.slice(1)}return {out:a.join(' ')+(n?'':'\n')}},
+  clear:()=>({clear:true}),
+  ls:a=>{const {f,r}=flagsOf(a);const targets=r.length?r:[''];let out='',html='',err='';
+    targets.forEach((p,idx)=>{const abs=tAbs(p),n=tNode(abs);if(!n){err+='ls: cannot access \''+p+'\': No such file or directory\n';return}
+      if(targets.length>1){out+=(idx?'\n':'')+p+':\n';html+=(idx?'\n':'')+esc(p)+':\n'}
+      if(n.t==='f'){out+=p+'\n';html+=esc(p)+'\n';return}
+      let names=Object.keys(n.c).filter(x=>f.has('a')||!x.startsWith('.')).sort((x,y)=>x.replace(/^\./,'').localeCompare(y.replace(/^\./,'')));
+      if(f.has('a'))names=['.','..'].concat(names);
+      const nodeOf=x=>x==='.'?n:x==='..'?(tNode(tAbs(abs+'/..'))||n):n.c[x];
+      const fmt=x=>nodeOf(x).t==='d'?'<span class="td2">'+esc(x)+'</span>':esc(x);
+      if(f.has('l')){const rows=names.map(x=>{const k=nodeOf(x);return [perm(k),k.t==='d'?'2':'1','eliott eliott',String(k.t==='d'?4096:(k.d||'').length).padStart(5),'déc.  5 08:00',x]});out+='total '+rows.length*4+'\n'+rows.map(z=>z.join(' ')).join('\n')+(rows.length?'\n':'');html+='total '+rows.length*4+'\n'+rows.map((z,i)=>esc(z.slice(0,5).join(' '))+' '+fmt(names[i])).join('\n')+(rows.length?'\n':'')}
+      else{out+=names.join('  ')+(names.length?'\n':'');html+=names.map(fmt).join('  ')+(names.length?'\n':'')}});
+    return {out,html,err}},
+  cd:a=>{const p=a[0];let abs;if(!p)abs=HOME;else if(p==='-')abs=TM.old;else abs=tAbs(p);const n=tNode(abs);if(!n)return {err:'bash: cd: '+p+': No such file or directory\n'};if(n.t!=='d')return {err:'bash: cd: '+p+': Not a directory\n'};TM.old=TM.cwd;TM.cwd=abs;return {out:p==='-'?abs+'\n':''}},
+  mkdir:a=>{const {f,r}=flagsOf(a);if(!r.length)return {err:'mkdir: missing operand\n'};let err='';
+    for(const p of r){const abs=tAbs(p);if(f.has('p')){let n=TM.fs;for(const s of abs.split('/').filter(Boolean)){if(!n.c[s])n.c[s]={t:'d',c:{}};else if(n.c[s].t!=='d'){err+='mkdir: cannot create directory \''+p+'\': Not a directory\n';break}n=n.c[s]}continue}
+      const {dir,name}=tParent(abs);if(!dir||dir.t!=='d'){err+='mkdir: cannot create directory \''+p+'\': No such file or directory\n';continue}if(dir.c[name]){err+='mkdir: cannot create directory \''+p+'\': File exists\n';continue}dir.c[name]={t:'d',c:{}}}
+    return {err}},
+  touch:a=>{if(!a.length)return {err:'touch: missing file operand\n'};let err='';for(const p of a){const {dir,name}=tParent(tAbs(p));if(!dir||dir.t!=='d'){err+='touch: cannot touch \''+p+'\': No such file or directory\n';continue}if(!dir.c[name])dir.c[name]={t:'f',d:''}}return {err}},
+  cat:(a,inp)=>{if(!a.length)return {out:inp||''};let out='',err='';for(const p of a){const n=tNode(tAbs(p));if(!n)err+='cat: '+p+': No such file or directory\n';else if(n.t==='d')err+='cat: '+p+': Is a directory\n';else out+=n.d}return {out,err}},
+  rm:a=>{const {f,r}=flagsOf(a);if(!r.length)return {err:'rm: missing operand\n'};let err='';for(const p of r){const abs=tAbs(p),n=tNode(abs);if(!n){if(!f.has('f'))err+='rm: cannot remove \''+p+'\': No such file or directory\n';continue}if(n.t==='d'&&!f.has('r')&&!f.has('R')){err+='rm: cannot remove \''+p+'\': Is a directory\n';continue}if(abs===HOME||abs==='/'||TM.cwd.startsWith(abs+'/')||TM.cwd===abs){err+='rm: refusé ici, pour ne pas casser ton terminal d’entraînement\n';continue}const {dir,name}=tParent(abs);delete dir.c[name]}return {err}},
+  rmdir:a=>{let err='';for(const p of a){const abs=tAbs(p),n=tNode(abs);if(!n)err+='rmdir: failed to remove \''+p+'\': No such file or directory\n';else if(n.t!=='d')err+='rmdir: failed to remove \''+p+'\': Not a directory\n';else if(Object.keys(n.c).length)err+='rmdir: failed to remove \''+p+'\': Directory not empty\n';else{const {dir,name}=tParent(abs);delete dir.c[name]}}return {err}},
+  cp:a=>{const {f,r}=flagsOf(a);if(r.length<2)return {err:'cp: missing destination file operand\n'};const src=tNode(tAbs(r[0]));if(!src)return {err:'cp: cannot stat \''+r[0]+'\': No such file or directory\n'};if(src.t==='d'&&!f.has('r')&&!f.has('R'))return {err:'cp: -r not specified; omitting directory \''+r[0]+'\'\n'};
+    let dabs=tAbs(r[1]);const dn=tNode(dabs);if(dn&&dn.t==='d')dabs+='/'+r[0].split('/').filter(Boolean).pop();const {dir,name}=tParent(dabs);if(!dir||dir.t!=='d')return {err:'cp: cannot create regular file \''+r[1]+'\': No such file or directory\n'};dir.c[name]=JSON.parse(JSON.stringify(src));return {}},
+  mv:a=>{if(a.length<2)return {err:'mv: missing destination file operand\n'};const sabs=tAbs(a[0]),src=tNode(sabs);if(!src)return {err:'mv: cannot stat \''+a[0]+'\': No such file or directory\n'};let dabs=tAbs(a[1]);const dn=tNode(dabs);if(dn&&dn.t==='d')dabs+='/'+sabs.split('/').pop();if(dabs===sabs||dabs.startsWith(sabs+'/'))return {err:'mv: cannot move \''+a[0]+'\' to a subdirectory of itself\n'};const {dir,name}=tParent(dabs);if(!dir||dir.t!=='d')return {err:'mv: cannot move \''+a[0]+'\': No such file or directory\n'};const sp=tParent(sabs);delete sp.dir.c[sp.name];dir.c[name]=src;if(TM.cwd===sabs||TM.cwd.startsWith(sabs+'/'))TM.cwd=dabs+TM.cwd.slice(sabs.length);return {}},
+  grep:(a,inp)=>{const {f,r}=flagsOf(a);if(!r.length)return {err:'usage: grep [-i -n -v -c] motif [fichier]\n'};const pat=r[0];let txt=inp||'';if(r[1]){const n=tNode(tAbs(r[1]));if(!n)return {err:'grep: '+r[1]+': No such file or directory\n'};if(n.t==='d')return {err:'grep: '+r[1]+': Is a directory\n'};txt=n.d}
+    const m=x=>f.has('i')?x.toLowerCase().includes(pat.toLowerCase()):x.includes(pat);let L=lines(txt).map((x,i)=>[i+1,x]).filter(z=>f.has('v')?!m(z[1]):m(z[1]));
+    if(f.has('c'))return {out:L.length+'\n',code:L.length?0:1};return {out:L.map(z=>(f.has('n')?z[0]+':':'')+z[1]+'\n').join(''),html:L.map(z=>(f.has('n')?'<span class="tg">'+z[0]+':</span>':'')+esc(z[1]).split(esc(pat)).join('<b class="hl">'+esc(pat)+'</b>')+'\n').join(''),code:L.length?0:1}},
+  wc:(a,inp)=>{const {f,r}=flagsOf(a);let txt=inp||'',nm='';if(r[0]){const n=tNode(tAbs(r[0]));if(!n||n.t==='d')return {err:'wc: '+r[0]+': No such file or directory\n'};txt=n.d;nm=' '+r[0]}
+    const l=(txt.match(/\n/g)||[]).length,w=txt.split(/\s+/).filter(Boolean).length,c=new TextEncoder().encode(txt).length;const parts=[];if(!f.size||f.has('l'))parts.push(l);if(!f.size||f.has('w'))parts.push(w);if(!f.size||f.has('c'))parts.push(c);return {out:parts.join(' ')+nm+'\n'}},
+  head:(a,inp)=>hd(a,inp,true),tail:(a,inp)=>hd(a,inp,false),
+  chmod:a=>{if(a.length<2)return {err:'chmod: missing operand\n'};const n=tNode(tAbs(a[1]));if(!n)return {err:'chmod: cannot access \''+a[1]+'\': No such file or directory\n'};let m=n.m||(n.t==='d'?'755':'644');
+    if(/^[0-7]{3}$/.test(a[0]))m=a[0];else if(/^[ugoa]*[+-][rwx]+$/.test(a[0])){const who=(a[0].match(/^[ugoa]*/)[0]||'a').replace('a','ugo'),add=a[0].includes('+'),bits=a[0].split(/[+-]/)[1];const v={r:4,w:2,x:1};m=m.split('').map((d,i)=>{if(!who.includes('ugo'[i]))return d;let x=+d;for(const b of bits)x=add?(x|v[b]):(x&~v[b]);return String(x)}).join('')}else return {err:'chmod: invalid mode: \''+a[0]+'\'\n'};n.m=m;return {}},
+  tree:a=>{const abs=tAbs(a[0]||''),n=tNode(abs);if(!n||n.t!=='d')return {err:'tree: '+(a[0]||'.')+' [error opening dir]\n'};let out=(a[0]||'.')+'\n',html=esc(a[0]||'.')+'\n',nd=0,nf=0;const walk=(k,pre)=>{const ks=Object.keys(k.c).filter(x=>!x.startsWith('.')).sort();ks.forEach((x,i)=>{const last=i===ks.length-1,c=k.c[x];out+=pre+(last?'└── ':'├── ')+x+'\n';html+=esc(pre+(last?'└── ':'├── '))+(c.t==='d'?'<span class="td2">'+esc(x)+'</span>':esc(x))+'\n';if(c.t==='d'){nd++;walk(c,pre+(last?'    ':'│   '))}else nf++})};walk(n,'');const tail='\n'+nd+' directories, '+nf+' files\n';return {out:out+tail,html:html+tail}},
+  history:()=>({out:TM.hist.map((h,i)=>String(i+1).padStart(4)+'  '+h+'\n').join('')}),
+  help:()=>({out:'Commandes disponibles :\n  pwd ls cd mkdir touch cat echo rm rmdir cp mv\n  grep wc head tail chmod tree history clear\n  whoami hostname date man help\nOpérateurs : | (pipe), > et >> (redirections), ; (enchaîner)\nTape man <commande> pour l’aide détaillée.\n'}),
+  man:a=>{const k=a[0];if(!k)return {err:'Quelle page de manuel ? Exemple : man ls\n'};const m=TMAN[k];return m?{out:k.toUpperCase()+'\n\n'+m+'\n'}:{err:'Pas d’entrée de manuel pour '+k+'\n'}},
+  sudo:()=>({err:'sudo : inutile ici, tu as déjà tous les droits dans ce terminal d’entraînement.\n'}),
+  exit:()=>({out:'Dans un vrai terminal, exit ferme la session. Ici, on continue !\n'})
+};
+function hd(a,inp,head){let n=10,r=[];for(let i=0;i<a.length;i++){if(a[i]==='-n'){n=parseInt(a[++i],10)||0}else if(/^-\d+$/.test(a[i]))n=parseInt(a[i].slice(1),10);else r.push(a[i])}let txt=inp||'';if(r[0]){const k=tNode(tAbs(r[0]));if(!k||k.t==='d')return {err:(head?'head':'tail')+': cannot open \''+r[0]+'\' for reading: No such file or directory\n'};txt=k.d}const L=lines(txt);const s=head?L.slice(0,n):L.slice(Math.max(0,L.length-n));return {out:s.map(x=>x+'\n').join('')}}
+const TMAN={
+pwd:'Affiche le chemin absolu du dossier courant.\nExemple : pwd  →  /home/eliott',
+ls:'Liste le contenu d’un dossier.\n  -a  montre aussi les fichiers cachés (ceux qui commencent par un point)\n  -l  format long : droits, taille, date\nExemples : ls   ls -la   ls Documents',
+cd:'Change de dossier.\n  cd dossier   entre dans un dossier\n  cd ..        remonte d’un niveau\n  cd           (ou cd ~) revient dans ton dossier personnel\n  cd -         revient au dossier précédent',
+mkdir:'Crée un ou plusieurs dossiers.\n  -p  crée aussi les dossiers intermédiaires (mkdir -p a/b/c)',
+touch:'Crée un fichier vide s’il n’existe pas.\nExemple : touch main.c',
+cat:'Affiche le contenu d’un ou plusieurs fichiers, à la suite.\nExemple : cat hello.txt',
+echo:'Affiche son texte. Avec > ou >>, l’écrit dans un fichier.\n  echo Salut > a.txt    remplace le contenu de a.txt\n  echo Salut >> a.txt   ajoute à la fin\n  -n  sans retour à la ligne final',
+rm:'Supprime des fichiers, sans corbeille.\n  -r  supprime un dossier et tout son contenu\n  -f  ne signale pas les fichiers absents\nAttention : aucune annulation possible.',
+rmdir:'Supprime un dossier vide.',
+cp:'Copie un fichier : cp source destination.\n  -r  copie un dossier entier\nSi la destination est un dossier, la copie va dedans.',
+mv:'Déplace ou renomme : mv ancien nouveau.\nSi la destination est un dossier, le fichier va dedans.',
+grep:'Affiche les lignes qui contiennent un motif.\n  -i  ignore les majuscules\n  -n  affiche les numéros de ligne\n  -v  affiche les lignes qui NE contiennent PAS le motif\n  -c  compte les lignes trouvées\nExemples : grep 42 notes.txt   cat notes.txt | grep -n shell',
+wc:'Compte les lignes, mots et octets.\n  -l lignes   -w mots   -c octets\nExemple : wc -l notes.txt',
+head:'Affiche les premières lignes (10 par défaut).\n  -n N  affiche N lignes',
+tail:'Affiche les dernières lignes (10 par défaut).\n  -n N  affiche N lignes',
+chmod:'Change les droits d’un fichier.\n  chmod 755 f   rwx pour toi, r-x pour le groupe et les autres\n  chmod 644 f   rw- pour toi, r-- pour les autres\n  chmod +x f    ajoute le droit d’exécution\nr = 4, w = 2, x = 1 : on additionne pour chaque groupe.',
+tree:'Affiche l’arborescence d’un dossier.',
+history:'Affiche les commandes déjà tapées. La flèche du haut les rappelle.',
+clear:'Efface l’écran.',
+man:'Affiche l’aide d’une commande : man ls. Dans un vrai terminal, q pour quitter et /mot pour chercher.'
+};
+const TCHECK={
+m1:c=>c.cmds.includes('pwd'),
+m2:c=>c.cmds.includes('ls'),
+m3:c=>c.segs.some(s=>s[0]==='ls'&&s.slice(1).some(x=>/^-[a-zA-Z]*a/.test(x))),
+m4:()=>{const n=tNode(PISC);return n&&n.t==='d'},
+m5:()=>TM.cwd===PISC,
+m6:()=>{const n=tNode(PISC+'/main.c');return n&&n.t==='f'},
+m7:()=>{const n=tNode(PISC+'/hello.txt')||tNode(TM.cwd+'/hello.txt');return n&&n.d==='Hello\n'},
+m8:()=>{const n=tNode(PISC+'/hello.txt')||tNode(TM.cwd+'/hello.txt');return n&&n.d==='Hello\n42\n'},
+m9:c=>c.cmds.includes('cat')&&/Hello/.test(c.out),
+m10:()=>{const a=tNode(PISC+'/copie.txt')||tNode(TM.cwd+'/copie.txt');return a&&a.t==='f'&&/Hello/.test(a.d)},
+m11:()=>{const d=tNode(PISC)||tNode(TM.cwd);return d&&d.c&&d.c['bonjour.txt']&&!d.c['copie.txt']},
+m12:c=>{const d=tNode(PISC)||tNode(TM.cwd);return c.cmds.includes('rm')&&d&&d.c&&!d.c['bonjour.txt']},
+m13:()=>TM.cwd===HOME,
+m14:c=>TM.cwd==='/tmp'&&c.segs.some(s=>s[0]==='cd'&&String(s[1]||'').startsWith('/')),
+m15:c=>TM.cwd===HOME&&c.segs.some(s=>s[0]==='cd'&&(!s[1]||s[1]===HOME)),
+m16:c=>c.cmds.includes('grep')&&c.out===NOTES.split('\n').filter(l=>l.includes('shell')).map(l=>l+'\n').join(''),
+m17:c=>c.cmds.includes('wc')&&/^\s*6\b/.test(c.out),
+m18:c=>c.pipe&&c.cmds.includes('grep')&&c.out===NOTES.split('\n').filter(l=>l.includes('42')).map(l=>l+'\n').join(''),
+m19:()=>{const n=tNode(HOME+'/script.sh');return n&&n.m==='755'},
+m20:c=>c.cmds.includes('rm')&&!tNode(HOME+'/vieux')
+};
+let tHintOn=false,hIdx=-1;
+function tCur(){return MISSIONS.find(m=>!tDone(m[0]))}
+function tPrint(html,cls){const o=$('#tOut'),d=document.createElement('div');if(cls)d.className=cls;d.innerHTML=html;o.appendChild(d);while(o.childNodes.length>300)o.removeChild(o.firstChild);const t=$('#term');t.scrollTop=t.scrollHeight}
+function tRun(line){const raw=line;TM.hist.push(raw);hIdx=-1;tPrint(tPs()+esc(raw));
+  if(!raw.trim()){tSave();return}
+  const lx=tLex(raw);if(lx.err){tPrint(esc(lx.err),'te');tSave();return}
+  const ctx={cmds:[],segs:[],out:'',pipe:false};
+  const groups=[[]];for(const t of lx.tok){if(t.op===';')groups.push([]);else groups[groups.length-1].push(t)}
+  for(const g of groups){if(!g.length)continue;const pipes=[[]];for(const t of g){if(t.op==='|')pipes.push([]);else pipes[pipes.length-1].push(t)}if(pipes.length>1)ctx.pipe=true;
+    let inp=null,res={};
+    for(let i=0;i<pipes.length;i++){const seg=pipes[i];let redir=null,args=[];for(let j=0;j<seg.length;j++){const t=seg[j];if(t.op==='>'||t.op==='>>'){const f=seg[j+1];if(!f||f.op){res={err:'bash: erreur de syntaxe près de « '+t.op+' »\n'};redir=false;break}redir={op:t.op,f:f.w};j++}else args.push(t.w)}
+      if(redir===false)break;if(!args.length){res={err:'bash: commande vide\n'};break}
+      const name=args[0],fn=TCMD[name];ctx.cmds.push(name);ctx.segs.push(args);
+      res=fn?fn(args.slice(1),inp):{err:'bash: '+name+': command not found\n'};res=res||{};
+      if(res.clear){$('#tOut').innerHTML='';res={}}
+      if(redir){const abs=tAbs(redir.f),{dir,name:nm}=tParent(abs);if(!dir||dir.t!=='d')res.err=(res.err||'')+'bash: '+redir.f+': No such file or directory\n';else if(dir.c[nm]&&dir.c[nm].t==='d')res.err=(res.err||'')+'bash: '+redir.f+': Is a directory\n';else{const old=dir.c[nm]&&redir.op==='>>'?dir.c[nm].d:'';dir.c[nm]=Object.assign(dir.c[nm]||{t:'f'},{d:old+(res.out||'')})}res.out='';res.html=''}
+      if(res.err)tPrint(esc(res.err),'te');
+      inp=res.out||'';}
+    if(res.out){ctx.out=res.out;tPrint(res.html!=null&&res.html!==''?res.html:esc(res.out))}}
+  tSave();
+  const m=tCur();if(m&&TCHECK[m[0]]&&TCHECK[m[0]](ctx)){if(!S.term||!S.term.done)S.term={done:{}};S.term.done[m[0]]=todayS();tHintOn=false;
+    tPrint('<b>✓ mission réussie : '+esc(m[1])+'</b><br>'+inline(m[3]),'tok');touchState();}
+  $('#tPs').innerHTML=tPs();renderTermMission()}
+function renderTermMission(){const box=$('#tMission');if(!box)return;const m=tCur(),n=MISSIONS.filter(x=>tDone(x[0])).length;
+  box.innerHTML=m?'<p class="meta">mission '+(MISSIONS.indexOf(m)+1)+'/'+MISSIONS.length+'</p><p class="q">'+esc(m[1])+'</p><p>'+inline(m[2])+'</p>'+(tHintOn?'<div class="hint"><b>indice</b>'+inline(m[4])+'</div>':'<button class="btn" data-thint="1">Un indice</button>')+'<div class="pbar"><i style="width:'+(n/MISSIONS.length*100)+'%"></i></div>'
+    :'<p class="q">Les 20 missions sont réussies.</p><p class="mute" style="margin:0">Continue à t’entraîner librement, puis passe au vrai terminal sur ton PC : les commandes sont les mêmes.</p>';
+  $('#tList').innerHTML=MISSIONS.map((x,i)=>'<li class="'+(tDone(x[0])?'ok':'')+'"><span>'+(tDone(x[0])?'[x]':'[ ]')+'</span>'+(i+1)+'. '+esc(x[1])+'</li>').join('')}
+function renderTerm(){if(!$('#tPs'))return;$('#tPs').innerHTML=tPs();renderTermMission();if(!$('#tOut').childNodes.length)tPrint('Bienvenue dans le terminal d’entraînement. Tape <b>help</b> pour la liste des commandes.','tok')}
+
+/* ---------- décodeur d'erreurs ---------- */
+function decode(txt){const res=[],seen=new Set();
+  for(const raw of String(txt).split('\n')){const l=raw.trim();if(!l)continue;
+    const nm=l.match(/Error:\s*([A-Z_0-9]+)\s*\(line:\s*(\d+),\s*col:\s*(\d+)\)/);
+    if(nm){res.push({k:'norm',code:nm[1],line:+nm[2],col:+nm[3],raw:l});continue}
+    if(/: (OK|Error)!?$/.test(l))continue;
+    const e=ERRS.find(x=>new RegExp(x[2],'i').test(l));if(!e)continue;
+    const loc=l.match(/([\w./-]+\.[ch]):(\d+)(?::(\d+))?/);const key=e[0]+(loc?loc[0]:'');if(seen.has(key))continue;seen.add(key);
+    res.push({k:'err',e,raw:l,loc})}
+  return res}
+function renderDecode(){const t=$('#eIn').value,box=$('#eOut');if(!t.trim()){box.innerHTML='';return}
+  const r=decode(t);
+  if(!r.length){box.innerHTML='<div class="card"><p class="q">Je ne reconnais pas ce message.</p><p class="mute" style="margin:0">Colle la ligne qui contient « error », « Error: » ou le message du terminal en entier. Sinon, cherche-le dans la liste ci-dessous, ou montre-le à Claude.</p></div>';return}
+  box.innerHTML='<p class="mute">'+r.length+' message'+(r.length>1?'s':'')+' reconnu'+(r.length>1?'s':'')+'. Corrige toujours le premier d’abord : les suivants en découlent souvent.</p>'+r.map(x=>{
+    if(x.k==='norm'){const n=NORMFR[x.code];return '<div class="card dec n"><p class="meta">norminette · ligne '+x.line+', colonne '+x.col+'</p><p class="q">'+esc(n?n[0]:x.code)+'</p><p><code>'+esc(x.code)+'</code></p><p>'+(n?inline(n[1]):'Code peu courant : cherche-le dans le PDF de la Norme, ou montre-le à Claude.')+'</p></div>'}
+    const e=x.e;return '<div class="card dec"><p class="meta">'+esc(e[1])+(x.loc?' · '+esc(x.loc[1])+', ligne '+x.loc[2]+(x.loc[3]?', colonne '+x.loc[3]:''):'')+'</p><p class="q">'+esc(e[3])+'</p><p class="lab">ce que ça veut dire</p><p>'+inline(e[4])+'</p><p class="lab">comment corriger</p><p>'+inline(e[5])+'</p></div>'}).join('')}
+function renderErrAll(){const cats=[...new Set(ERRS.map(e=>e[1]))];
+  $('#eAll').innerHTML=cats.map(c=>'<details class="card" data-k="ea-'+esc(c)+'"><summary><span class="sumt">'+esc(c)+'<small>'+ERRS.filter(e=>e[1]===c).length+' messages</small></span></summary>'+ERRS.filter(e=>e[1]===c).map(e=>'<div class="erow"><b>'+esc(e[3])+'</b><code class="ex">'+esc(e[6])+'</code><p>'+inline(e[4])+'</p><p><span class="lab">corriger</span> '+inline(e[5])+'</p></div>').join('')+'</details>').join('')+
+  '<details class="card" data-k="ea-norm"><summary><span class="sumt">norminette<small>'+Object.keys(NORMFR).length+' codes</small></span></summary>'+Object.keys(NORMFR).map(k=>'<div class="erow"><b>'+esc(NORMFR[k][0])+'</b><code class="ex">'+esc(k)+'</code><p>'+inline(NORMFR[k][1])+'</p></div>').join('')+'</details>'}
+
+/* ---------- vérificateur de Norme (approximation de norminette) ---------- */
+const DECL=/^[\t ]+(?:(?:const|static|unsigned|signed|long|short|volatile|register)\s+)*(?:int|char|short|long|float|double|void|size_t|ssize_t|t_\w+|struct\s+\w+|enum\s+\w+|union\s+\w+|unsigned|signed|bool)\b[^;()]*?\**\s*[a-zA-Z_]\w*\s*(?:\[[^\]]*\])?\s*(?:=[^;]*)?(?:,[^;]*)?;\s*$/;
+function normCheck(src){const out=[],add=(l,code,x)=>out.push({l,code,x:x||''});
+  let L=src.replace(/\r\n?/g,'\n').split('\n');const endsBlank=/\n\n$/.test(src);if(L.length&&L[L.length-1]==='')L.pop();
+  let inC=false;const cm=[];const S2=L.map((line,idx)=>{let r='',i=0,q=null,had=false;
+    while(i<line.length){const ch=line[i],n2=line.slice(i,i+2);
+      if(inC){had=true;if(n2==='*/'){inC=false;r+='  ';i+=2}else{r+=' ';i++}continue}
+      if(q){if(ch==='\\'){r+='__';i+=2;continue}if(ch===q){q=null;r+=ch}else r+='_';i++;continue}
+      if(n2==='/*'){inC=true;had=true;r+='  ';i+=2;continue}
+      if(n2==='//'){had=true;r+=' '.repeat(line.length-i);break}
+      if(ch==='"'||ch==="'"){q=ch;r+=ch;i++;continue}
+      r+=ch;i++}
+    cm[idx]=had;return r});
+  const hdr=L.length>=11&&/^\/\* \*{10,}/.test(L[0])&&/^\/\* \*{10,}.*\*\/$/.test(L[10]);
+  if(!hdr)add(1,'INVALID_HEADER');
+  const width=s=>{let w=0;for(const c of s)w=c==='\t'?w+4-w%4:w+1;return w};
+  let depth=0,fn=null,nfn=0,prevCode='';
+  for(let i=0;i<L.length;i++){const l=L[i],s=S2[i],ln=i+1,code=s.trim();
+    if(width(l)>80)add(ln,'LINE_TOO_LONG',width(l)+' colonnes');
+    if(l!==''&&l.trim()==='')add(ln,'SPACE_EMPTY_LINE');else if(/[ \t]$/.test(l))add(ln,'SPC_BEFORE_NL');
+    if(l===''&&i>0&&L[i-1]==='')add(ln,'CONSECUTIVE_NEWLINES');
+    if(code&&/^ +/.test(l)&&!(cm[i]&&!s.trim()))add(ln,'SPC_INSTEAD_TAB');
+    if(code){
+      const kw=code.match(/\b(for|switch|case|goto|do)\b/);if(kw)add(ln,'FORBIDDEN_CS',kw[1]);
+      if(/\?/.test(code))add(ln,'TERNARY_FBIDDEN');
+      if(/\b(if|while|return)\(/.test(code))add(ln,'SPACE_AFTER_KW',code.match(/\b(if|while|return)\(/)[1]);
+      if(/\breturn\s*[^\s;(]/.test(code))add(ln,'RETURN_PARENTHESIS');
+      if((code.match(/;/g)||[]).length>1&&!/\bfor\b/.test(code))add(ln,'TOO_MANY_INSTR');
+      if(/\S {2,}\S/.test(code))add(ln,'CONSECUTIVE_SPC');
+      if(/[{}]/.test(code)&&code!=='{'&&code!=='}'&&!/\b(struct|enum|union)\b/.test(code)&&!/^\}\s*\w*\s*;$/.test(code)&&!/=\s*\{/.test(code))add(ln,'BRACE_NEWLINE');
+      if(/\b(if|while)\s*\(.*[^=!<>]=[^=].*\)/.test(code))add(ln,'ASSIGN_IN_CONTROL');
+    }
+    if(depth===0&&code&&!code.startsWith('#')&&/^[a-zA-Z_].*\)\s*$/.test(code)&&!/;\s*$/.test(code)&&(S2[i+1]||'').trim()==='{'){
+      nfn++;const m=s.match(/^(.*?)([a-zA-Z_]\w*)\s*\((.*)\)\s*$/);
+      if(m){const before=l.slice(0,l.indexOf(m[2]+'(')).replace(/\*+$/,'');if(/ $/.test(before)&&!/\t$/.test(before))add(ln,'SPACE_BEFORE_FUNC');else if(!/\t$/.test(before))add(ln,'MISSING_TAB_FUNC');
+        const p=m[3].trim();if(p==='')add(ln,'NO_ARGS_VOID');else if(p!=='void'&&p.split(',').length>4)add(ln,'TOO_MANY_ARGS',p.split(',').length+' paramètres');
+        if(/[A-Z]/.test(m[2]))add(ln,'FORBIDDEN_CHAR_NAME',m[2])}
+      if(nfn===6)add(ln,'TOO_MANY_FUNCS');
+      fn={start:i,open:i+1,decl:0,phase:0,cols:[]};}
+    else if(depth===0&&code&&/;\s*$/.test(code)&&!/\(/.test(code)&&!/^(typedef|struct|enum|union|#|static|const|extern)\b/.test(code)&&/^[a-z_A-Z]/.test(code)&&!/^\}/.test(code))add(ln,'GLOBAL_VAR_DETECTED');
+    if(fn&&depth>=1&&i>fn.open){
+      const isDecl=depth===1&&DECL.test(l);
+      if(cm[i])add(ln,'WRONG_SCOPE_COMMENT');
+      if(fn.phase===0){if(isDecl){fn.decl++;fn.cols.push([ln,l]);
+          const body=l.replace(/^[\t ]+/,'');if(/=/.test(body)&&!/\b(static|const)\b/.test(body))add(ln,'DECL_ASSIGN_LINE');
+          if(/,/.test(body.replace(/\[[^\]]*\]|\([^)]*\)/g,'')))add(ln,'MULT_DECL_LINE');
+          if(/\*\s+[a-zA-Z_]/.test(body))add(ln,'SPC_AFTER_POINTER');
+          if(!/\t/.test(body.replace(/;.*$/,'')))add(ln,'MISSING_TAB_VAR');
+          const nm=body.match(/\**([a-zA-Z_]\w*)\s*(?:\[[^\]]*\])?\s*(?:=[^;]*)?;/);if(nm&&/[A-Z]/.test(nm[1]))add(ln,'FORBIDDEN_CHAR_NAME',nm[1]);
+          const vla=body.match(/\[\s*([^\]\s]+)\s*\]/);if(vla&&!/^\d+$/.test(vla[1])&&!/^[A-Z_][A-Z0-9_]*$/.test(vla[1]))add(ln,'VLA_FORBIDDEN');
+          continue}
+        fn.phase=1;
+        if(fn.decl){if(l!=='')add(ln,'NL_AFTER_VAR_DECL');else continue}}
+      if(l===''&&depth>=1)add(ln,'EMPTY_LINE_FUNCTION');
+      else if(isDecl)add(ln,'VAR_DECL_START_FUNC');
+      if(code&&code!=='{'&&code!=='}'&&/^\t*/.test(l)&&!/^\t* /.test(l)){
+        const tabs=l.match(/^\t*/)[0].length,pc=prevCode.trim();
+        const cont=pc&&!/[;{}]$/.test(pc)&&!/^(\}\s*)?(if|while|else)\b/.test(pc);
+        const ctl=/^(\}\s*)?(if|while|else)\b/.test(pc)&&!/;$/.test(pc);
+        const exp=depth+(ctl?1:0);
+        if(!cont&&!/^(case|default)\b/.test(code)){if(tabs<exp)add(ln,'TOO_FEW_TAB');else if(tabs>exp)add(ln,'TOO_MANY_TAB')}}}
+    const o=(code.match(/\{/g)||[]).length,c=(code.match(/\}/g)||[]).length;depth+=o-c;
+    if(fn&&depth===0&&c>0&&i>fn.open){const n=i-fn.open-1;if(n>25)add(fn.start+1,'TOO_MANY_LINES',n+' lignes');
+      if(fn.decl>5)add(fn.start+1,'TOO_MANY_VARS_FUNC',fn.decl+' variables');
+      const cols=fn.cols.map(z=>{const b=z[1].replace(/;.*$/,''),m=b.match(/^(.*?[\t ])\**[a-zA-Z_]\w*\s*(\[[^\]]*\])?\s*(=.*)?$/);return m?width(m[1]):null}).filter(x=>x!=null);
+      if(cols.length>1&&new Set(cols).size>1)add(fn.cols[0][0],'MISALIGNED_VAR_DECL');
+      if(i+1<L.length&&L[i+1]!=='')add(i+2,'NEWLINE_PRECEDES_FUNC');
+      fn=null}
+    if(code)prevCode=code}
+  if(endsBlank)add(L.length,'EMPTY_LINE_EOF');
+  const seen=new Set();return out.filter(e=>{const k=e.l+e.code;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.l-b.l)}
+const showTabs=l=>{let w=0,r='';const tr=/[ \t]+$/.exec(l),cut=tr?tr.index:l.length;[...l].forEach((c,i)=>{if(c==='\t'){const n=4-w%4;r+='<span class="tb">→'+'\u00a0'.repeat(n-1)+'</span>';w+=n}else if(c===' '&&(i>=cut||l[i+1]===' '||l[i-1]===' '||/^ *$/.test(l.slice(0,i+1)))){r+='<span class="sp">·</span>';w++}else{r+=esc(c);w++}});return r};
+function renderNorm(){const src=$('#nIn').value,box=$('#nOut');if(!src.trim()){box.innerHTML='';return}
+  const r=normCheck(src),L=src.replace(/\r\n?/g,'\n').split('\n');
+  box.innerHTML=(r.length?'<p class="nsum bad"><b>'+r.length+'</b> erreur'+(r.length>1?'s':'')+' trouvée'+(r.length>1?'s':'')+(groupNorm(r).length<r.length?', '+groupNorm(r).length+' règles différentes':'')+'. Corrige de haut en bas. Dans les extraits, → est une tabulation et · un espace.</p>':'<p class="nsum ok">Aucune erreur parmi les règles vérifiées. Passe quand même <code>norminette</code> : c’est elle qui décide.</p>')+
+    groupNorm(r).map(g=>{const e=g[0],n=NORMFR[e.code]||[e.code,''];const ls=g.map(x=>x.l);return '<div class="card dec n"><p class="meta">'+(ls.length>1?'lignes '+ls.slice(0,8).join(', ')+(ls.length>8?'…':''):'ligne '+e.l)+' · <code>'+esc(e.code)+'</code>'+(e.x&&ls.length===1?' · '+esc(e.x):'')+'</p><p class="q">'+esc(n[0])+(ls.length>1?' ('+ls.length+' fois)':'')+'</p>'+(L[e.l-1]!=null&&L[e.l-1]!==''?'<pre class="nl"><code>'+showTabs(L[e.l-1])+'</code></pre>':'')+'<p>'+inline(n[1])+'</p></div>'}).join('')}
+function groupNorm(r){const m=new Map();for(const e of r){if(!m.has(e.code))m.set(e.code,[]);m.get(e.code).push(e)}return [...m.values()].sort((a,b)=>a[0].l-b[0].l)}
+const NORM_EX='int main()\n{\n    int i = 0;\n    char c;\n    // affiche les chiffres\n    for (i = 0; i < 10; i++)\n    {\n        c = \'0\' + i;\n        write(1, &c, 1);\n    }\n    return 0;\n}\n';
+
+/* ---------- lire du code ---------- */
+let qCur=null,qPick=null;
+function qNext(){const pend=QUIZ.filter(q=>S.quiz[q.id]!==1);const wrong=pend.filter(q=>S.quiz[q.id]===0);const fresh=pend.filter(q=>S.quiz[q.id]==null);qCur=(fresh[0]||wrong[0]||null);qPick=null;renderQuiz()}
+function renderQuiz(){const box=$('#qCard');if(!box)return;const ok=QUIZ.filter(q=>S.quiz[q.id]===1).length;
+  if(!qCur){box.innerHTML='<p class="q">'+(ok===QUIZ.length?'Bravo : les '+QUIZ.length+' programmes sont lus sans erreur.':'Prêt ?')+'</p><p class="mute">'+ok+'/'+QUIZ.length+' réussis.</p>'+(ok<QUIZ.length?'<button class="btn primary full" data-quiz="next">Commencer</button>':'<button class="btn full" data-quiz="reset">Tout recommencer</button>');return}
+  const i=QUIZ.indexOf(qCur),done=qPick!=null;
+  box.innerHTML='<p class="meta">programme '+(i+1)+'/'+QUIZ.length+' · '+ok+' réussi'+(ok>1?'s':'')+'</p><p class="q">Qu’affiche ce programme'+(qCur.id==='q20'?' lancé avec <code>./a.out salut 42</code>':'')+' ?</p><pre class="qcode"><code>'+esc(qCur.code.replace(/\t/g,'    '))+'</code></pre><div class="opts">'+
+    qCur.opts.map((o,k)=>'<button class="opt'+(done?(k===qCur.a?' good':k===qPick?' bad':''):'')+'" data-qa="'+k+'"'+(done?' disabled':'')+'><code>'+esc(o)+'</code></button>').join('')+'</div>'+
+    (done?'<div class="'+(qPick===qCur.a?'a':'hint')+'"><b>'+(qPick===qCur.a?'Exact.':'Pas tout à fait : la bonne réponse est '+esc(qCur.opts[qCur.a])+'.')+'</b> '+inline(qCur.why)+'</div><button class="btn primary full" data-quiz="next">Programme suivant</button>':'<p class="mute small">Prends le temps de suivre le programme ligne par ligne, sur papier si besoin.</p>')}
+
+/* ---------- examen blanc ---------- */
+const XLV=[['ex1','ex2','ex3'],['ex4','ex5','ex6'],['ex7','ex8'],['ex9','ex10']];
+let X=lsGet('exam');
+const xSave=()=>lsSet('exam',X);
+const xLeft=()=>X?Math.max(0,X.start+X.dur*60000-Date.now()):0;
+function xPick(lv,tried){const pool=XLV[lv].filter(id=>!tried.includes(id));const p=pool.length?pool:XLV[lv];return p[Math.floor(Math.random()*p.length)]}
+function xStart(dur){X={start:Date.now(),dur,lv:0,cur:xPick(0,[]),tried:[],ok:[],ko:0,chk:[]};xSave();renderExam()}
+function xFinish(){if(!X)return;const min=Math.max(1,Math.round(Math.min(Date.now()-X.start,X.dur*60000)/60000));S.exams.push({d:todayS(),dur:X.dur,lv:X.ok.length,tot:XLV.length,min,ko:X.ko});X.end={min,lv:X.ok.length};X.done=true;xSave();touchState()}
+function renderExam(){const box=$('#xCard');if(!box)return;
+  if(X&&!X.done&&xLeft()<=0)xFinish();
+  if(!X){box.innerHTML='<p class="q">Comment ça marche</p><ul class="ul"><li>Un exercice par niveau, du plus simple au plus dur : '+XLV.length+' niveaux.</li><li>Pas d’indice, pas d’internet, pas de cours : seulement ton éditeur, le terminal et <code>man</code>.</li><li>Quand ton code marche, coche les vérifications, puis valide pour passer au niveau suivant. Si tu bloques, change d’exercice : tu restes au même niveau.</li><li>Sois honnête : c’est toi que tu entraînes.</li></ul><p class="lab">durée</p><div class="seg3"><button class="btn" data-xs="60">1 h</button><button class="btn" data-xs="120">2 h</button><button class="btn primary" data-xs="240">4 h</button></div>';renderExamHist();return}
+  if(X.done){box.innerHTML='<p class="q">Examen terminé : niveau '+X.end.lv+'/'+XLV.length+'</p><p>En '+hm(X.end.min)+', avec '+X.ko+' exercice'+(X.ko>1?'s':'')+' changé'+(X.ko>1?'s':'')+'.</p><p class="mute">'+(X.end.lv===XLV.length?'Tous les niveaux sont passés : refais-le en moins de temps, ou attaque les exercices suivants de ton parcours.':'Note ce qui t’a bloqué dans ton journal, retravaille-le, et retente dans quelques jours.')+'</p><button class="btn primary full" data-xj="1">Noter cette séance dans le journal</button><button class="btn full" data-xr="1">Fermer</button>';renderExamHist();return}
+  const x=EXOS.find(e=>e.id===X.cur),left=xLeft(),h=Math.floor(left/3600000),m=Math.floor(left/60000)%60,s=Math.floor(left/1000)%60;
+  const C3=['Ça compile avec <code>cc -Wall -Wextra -Werror</code>, sans avertissement.','J’ai testé avec un main, y compris les cas limites (vide, 0, négatif…).','Je n’utilise que les fonctions autorisées, et le fichier porte le bon nom.'];
+  box.innerHTML='<div class="xtop"><span>niveau '+(X.lv+1)+'/'+XLV.length+'</span><b id="xClock">'+(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'</b></div><div class="pbar"><i style="width:'+(X.lv/XLV.length*100)+'%"></i></div>'+
+    '<p class="q">'+esc(x.f)+'</p><dl class="xdl"><dt>Fichier à rendre</dt><dd><code>'+esc(x.file)+'</code></dd><dt>Prototype</dt><dd>'+pre(x.proto)+'</dd><dt>Consigne</dt><dd>'+inline(x.but)+'</dd><dt>Fonctions autorisées</dt><dd>'+esc(x.auth)+'</dd><dt>Exemple</dt><dd>'+pre(x.ex)+'</dd></dl>'+
+    '<p class="lab">avant de valider</p>'+C3.map((c,i)=>'<button class="ck" data-xc="'+i+'" aria-pressed="'+(X.chk.includes(i)?'true':'false')+'"><span class="box"></span><span class="t">'+c+'</span></button>').join('')+
+    '<div class="two" style="margin-top:12px"><button class="btn" data-xk="1">Changer d’exercice</button><button class="btn primary" data-xv="1"'+(X.chk.length<3?' disabled':'')+'>Réussi</button></div><button class="btn full" style="margin-top:10px" data-xe="1">Terminer l’examen</button>';
+  renderExamHist()}
+function renderExamHist(){const el=$('#xHist');if(!el)return;const L=S.exams.slice().reverse();el.innerHTML=L.length?L.slice(0,10).map(e=>'<div class="hb"><span class="lb">'+esc(fmtD(e.d))+'</span><span class="tr"><i style="width:'+(e.lv/e.tot*100)+'%"></i></span><span class="v">'+e.lv+'/'+e.tot+'</span></div>').join(''):'<p class="mute" style="margin:0">Aucun examen blanc pour l’instant.</p>'}
+setInterval(()=>{if(X&&!X.done&&curView==='examen'){const c=$('#xClock');if(xLeft()<=0)renderExam();else if(c){const l=xLeft(),h=Math.floor(l/3600000),m=Math.floor(l/60000)%60,s=Math.floor(l/1000)%60;c.textContent=(h?h+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}}},1000);
+
+/* ---------- glossaire ---------- */
+function renderGloss(){const q=($('#gIn').value||'').trim().toLowerCase();const L=GLOSS.filter(g=>!q||(g[0]+' '+g[1]).toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0],'fr'));
+  $('#gList').innerHTML=L.length?L.map(g=>'<div class="card gl"><b>'+inline(g[0])+'</b><p>'+inline(g[1])+'</p>'+(g[2]?'<p class="mute small">'+inline(g[2])+'</p>':'')+'</div>').join(''):'<p class="empty">Aucun mot trouvé. Essaie un autre terme, ou cherche dans le décodeur d’erreurs.</p>'}
+
+/* ---------- widget ---------- */
+const WIDGET_LOADER=GUIDES.find(g=>/widget/i.test(g.t)).s[1][1];
+
+/* ---------- terminal : saisie ---------- */
+function tKey(k){const inp=$('#tIn');
+  if(k==='up'){if(!TM.hist.length)return;hIdx=hIdx<0?TM.hist.length-1:Math.max(0,hIdx-1);inp.value=TM.hist[hIdx];inp.focus();return}
+  if(k==='tab'){tComplete();inp.focus();return}
+  if(k==='clear'){tRun('clear');return}
+  const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;inp.value=inp.value.slice(0,a)+k+inp.value.slice(b);inp.focus();inp.setSelectionRange(a+k.length,a+k.length)}
+function tComplete(){const inp=$('#tIn'),v=inp.value,m=v.match(/(\S*)$/),w=m[1],first=!/\s/.test(v.trim())&&!v.endsWith(' ');
+  let cands=[],base='',pre=w;
+  if(first&&!w.includes('/'))cands=Object.keys(TCMD).filter(c=>c.startsWith(w)).map(c=>[c,false]);
+  else{const sl=w.lastIndexOf('/');base=sl>=0?w.slice(0,sl+1):'';pre=w.slice(sl+1);const d=tNode(tAbs(base||'.'));if(d&&d.t==='d')cands=Object.keys(d.c).filter(x=>x.startsWith(pre)&&(pre.startsWith('.')||!x.startsWith('.'))).map(x=>[x,d.c[x].t==='d'])}
+  if(!cands.length)return;
+  if(cands.length===1){const c=cands[0];inp.value=v.slice(0,v.length-w.length)+base+c[0]+(c[1]?'/':' ');return}
+  let cp=cands[0][0];for(const c of cands)while(!c[0].startsWith(cp))cp=cp.slice(0,-1);
+  if(cp.length>pre.length)inp.value=v.slice(0,v.length-w.length)+base+cp;else tPrint(cands.map(c=>c[1]?'<span class="td2">'+esc(c[0])+'</span>':esc(c[0])).join('  '))}
+$('#tForm').addEventListener('submit',e=>{e.preventDefault();const i=$('#tIn');const v=i.value;i.value='';tRun(v);i.focus()});
+$('#tIn').addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();tKey('up')}else if(e.key==='ArrowDown'){e.preventDefault();if(hIdx>=0){hIdx++;if(hIdx>=TM.hist.length){hIdx=-1;e.target.value=''}else e.target.value=TM.hist[hIdx]}}else if(e.key==='Tab'){e.preventDefault();tComplete()}else if(e.key==='l'&&e.ctrlKey){e.preventDefault();tRun('clear')}});
+$('#term').addEventListener('click',e=>{if(!e.target.closest('a')&&!window.getSelection().toString())$('#tIn').focus()});
+/* ---------- erreurs, norme, glossaire, widget : événements ---------- */
+$('#eGo').addEventListener('click',renderDecode);
+$('#eClr').addEventListener('click',()=>{$('#eIn').value='';$('#eOut').innerHTML='';$('#eIn').focus()});
+$('#nGo').addEventListener('click',renderNorm);
+$('#nEx').addEventListener('click',()=>{$('#nIn').value=NORM_EX;renderNorm()});
+$('#nClr').addEventListener('click',()=>{$('#nIn').value='';$('#nOut').innerHTML=''});
+$('#nIn').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const t=e.target,a=t.selectionStart,b=t.selectionEnd;t.value=t.value.slice(0,a)+'\t'+t.value.slice(b);t.setSelectionRange(a+1,a+1)}});
+$('#gIn').addEventListener('input',renderGloss);
+$('#wScript').addEventListener('click',()=>copy(WIDGET_LOADER,'Script copié : colle-le dans un nouveau script Scriptable.'));
+$('#wCode').addEventListener('click',()=>{if(!cfg.token||!cfg.repo){toast('Active d’abord la synchronisation (juste au-dessus) : le widget en a besoin.');return}copy('L42SYNC-'+enc(JSON.stringify({r:cfg.repo,k:cfg.token})),'Code copié : colle-le dans Scriptable quand le widget le demande. Ne le partage pas.')});
 
 /* ---------- actions ---------- */
 let toastT=null,undoFn=null;
@@ -990,7 +1630,19 @@ function toggle(id){
   else if(S.checks[id])delete S.checks[id];
   else{S.checks[id]=true;const m=/^gate(\d)$/.exec(id);if(m)toast(Number(m[1])<PHASES.length-1?'Phase '+m[1]+' validée. Place à la phase '+(Number(m[1])+1)+' !':'Dernier test validé. Bravo !')}
   touchState()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-nt],[data-st],[data-pj],[data-ph],[data-mode],[data-flt],[data-ed],[data-del],[data-sy],[data-goex],[data-hint],[data-srs],[data-cp],[data-hd],[data-copyweek]');if(!b)return;const D=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-nt],[data-st],[data-pj],[data-ph],[data-mode],[data-flt],[data-ed],[data-del],[data-sy],[data-goex],[data-hint],[data-srs],[data-cp],[data-hd],[data-copyweek],[data-thint],[data-tk],[data-treset],[data-quiz],[data-qa],[data-xs],[data-xc],[data-xk],[data-xv],[data-xe],[data-xj],[data-xr]');if(!b)return;const D=b.dataset;
+  if(D.thint){tHintOn=true;renderTermMission();return}
+  if(D.tk){tKey(D.tk);return}
+  if(D.treset){TM=tFresh();tSave();$('#tOut').innerHTML='';if(D.treset==='all'){S.term={done:{}};touchState()}renderTerm();toast(D.treset==='all'?'Missions et fichiers remis à zéro.':'Fichiers remis à zéro : tes missions réussies sont gardées.');return}
+  if(D.quiz){if(D.quiz==='reset'){S.quiz={};touchState()}qNext();return}
+  if(D.qa!=null&&qCur&&qPick==null){qPick=+D.qa;S.quiz[qCur.id]=qPick===qCur.a?1:0;touchState();return}
+  if(D.xs){xStart(+D.xs);return}
+  if(D.xc!=null&&X){const k=+D.xc;X.chk=X.chk.includes(k)?X.chk.filter(z=>z!==k):X.chk.concat(k);xSave();renderExam();return}
+  if(D.xk&&X){X.tried.push(X.cur);X.ko++;X.cur=xPick(X.lv,X.tried);X.chk=[];xSave();renderExam();return}
+  if(D.xv&&X){X.ok.push(X.cur);X.lv++;X.chk=[];X.tried=[];if(X.lv>=XLV.length)xFinish();else{X.cur=xPick(X.lv,[]);xSave()}renderExam();window.scrollTo(0,0);return}
+  if(D.xe&&X){xFinish();renderExam();return}
+  if(D.xj&&X&&X.end){putEntry({id:'x'+Date.now().toString(36),kind:'s',d:todayS(),min:X.end.min,topic:'C',did:'Examen blanc : niveau '+X.end.lv+'/'+XLV.length,block:'',learned:''});X=null;xSave();renderExam();toast('Séance ajoutée à ton journal.');return}
+  if(D.xr){X=null;xSave();renderExam();return}
   if(D.goex){e.preventDefault();goEx(D.goex);return}
   if(D.hint){const n=Math.min(3,(Number(S.hints[D.hint])||0)+1);S.hints[D.hint]=n;touchState();return}
   if(D.srs){srsAct(D.srs);return}
@@ -1095,15 +1747,20 @@ $('#tStop').addEventListener('click',()=>{const ms=elapsed();if(ms<60000){T={run
 setInterval(tick,1000);
 
 /* ---------- navigation ---------- */
-const VIEWS=['accueil','parcours','notions','projets','exercices','reviser','guides','memo','veille','liens','journal','profil'];
-const GROUP={accueil:'accueil',parcours:'parcours',notions:'parcours',projets:'parcours',exercices:'apprendre',reviser:'apprendre',guides:'apprendre',memo:'apprendre',veille:'apprendre',liens:'apprendre',journal:'journal',profil:'profil'};
-const SUBS={parcours:[['parcours','Phases'],['notions','Notions'],['projets','Projets']],apprendre:[['exercices','Exercices'],['reviser','Réviser'],['guides','Guides'],['memo','Aide-mémoire'],['veille','Veille'],['liens','Liens']]};
-function paintSubs(){const unr=A.some(x=>!lus[x.id]);document.querySelectorAll('nav.sub').forEach(n=>{n.innerHTML=SUBS[n.dataset.g].map(x=>'<a href="#'+x[0]+'"'+(x[0]===curView?' aria-current="page"':'')+'>'+x[1]+(x[0]==='veille'&&unr&&curView!=='veille'?'<span class="u"></span>':'')+(x[0]==='reviser'&&srsDue().length?'<span class="u"></span>':'')+'</a>').join('')})}
+const VIEWS=['accueil','parcours','notions','projets','apprendre','exercices','reviser','terminal','lire','examen','erreurs','norme','guides','memo','glossaire','veille','liens','journal','profil'];
+const GROUP={accueil:'accueil',parcours:'parcours',notions:'parcours',projets:'parcours',apprendre:'apprendre',exercices:'apprendre',reviser:'apprendre',terminal:'apprendre',lire:'apprendre',examen:'apprendre',erreurs:'apprendre',norme:'apprendre',guides:'apprendre',memo:'apprendre',glossaire:'apprendre',veille:'apprendre',liens:'apprendre',journal:'journal',profil:'profil'};
+const SUBS={parcours:[['parcours','Phases'],['notions','Notions'],['projets','Projets']],apprendre:[['apprendre','☰ Tout'],['exercices','Exercices'],['reviser','Réviser'],['terminal','Terminal'],['lire','Lire du code'],['examen','Examen'],['erreurs','Erreurs'],['norme','Norme'],['guides','Guides'],['memo','Aide-mémoire'],['glossaire','Glossaire'],['veille','Veille'],['liens','Liens']]};
+function paintSubs(){const unr=A.some(x=>!lus[x.id]);document.querySelectorAll('nav.sub').forEach(n=>{n.innerHTML=SUBS[n.dataset.g].map(x=>'<a href="#'+x[0]+'"'+(x[0]===curView?' aria-current="page"':'')+'>'+x[1]+(x[0]==='veille'&&unr&&curView!=='veille'?'<span class="u"></span>':'')+(x[0]==='reviser'&&srsDue().length?'<span class="u"></span>':'')+'</a>').join('');const c=n.querySelector('[aria-current=page]');if(c&&n.closest('.view.on'))n.scrollLeft=Math.max(0,c.offsetLeft-n.clientWidth/2+c.clientWidth/2)})}
 function route(){const h=location.hash.slice(1),v=VIEWS.indexOf(h)>-1?h:'accueil';const was=curView;curView=v;
   for(const x of VIEWS)$('#v-'+x).classList.toggle('on',x===v);
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===GROUP[v]?'page':'false'));
   paintSubs();
   if(v==='reviser'&&!Q.length)srsStart();
+  if(v==='apprendre')renderHub();
+  if(v==='terminal'){renderTerm();setTimeout(()=>{const t=$('#term');t.scrollTop=t.scrollHeight},0)}
+  if(v==='lire'&&!qCur)renderQuiz();
+  if(v==='examen')renderExam();
+  if(v==='glossaire')renderGloss();
   if(v==='profil'){renderProfil();requestAnimationFrame(()=>{const w=$('#hWrap');w.scrollLeft=w.scrollWidth})}
   if(v==='veille'){if(was!=='veille')fresh=new Set();markRead();renderVeille();loadActus()}else if(was==='veille'){fresh=new Set();renderVeille()}
   if(pendingEx){const el=document.getElementById('x-'+pendingEx);pendingEx=null;if(el){el.scrollIntoView({block:'start'});return}}
@@ -1112,7 +1769,7 @@ addEventListener('hashchange',route);
 
 /* ---------- démarrage ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='refresh'){loadActus();if(on())sync('wake')}})}
-resetForm();renderRes();renderGuides();renderMemo();render();renderMentor();route();tick();paintSync();loadActus();
+resetForm();renderRes();renderGuides();renderMemo();renderErrAll();renderGloss();render();renderMentor();route();tick();paintSync();loadActus();
 if(on())setTimeout(()=>sync('start'),600);
 }
 </script>
