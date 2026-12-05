@@ -1,6 +1,6 @@
 {
-  "actif": true,
-  "depuis": "2026-12-04",
+  "actif": false,
+  "depuis": "2026-12-05",
   "garder": ["veille", "seance", "mentor"],
-  "note": "Mis à jour le 4 décembre 2026 à la demande de l'élève : rappels de séance (lundi au jeudi 18 h, samedi et dimanche 17 h), bilan du mentor le dimanche soir et actus importantes de la veille. Le résumé du jour n'existe plus. Pour couper un type, retire-le de « garder »."
+  "note": "Réactivé le 5 décembre 2026 à la demande de l'élève : toutes les notifications partent (rappels de séance, bilan du mentor le dimanche, actus importantes de la veille). Pour remettre en pause, mettre actif à true : seuls les types de « garder » partiront."
 }
