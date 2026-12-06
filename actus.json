@@ -1,5 +1,57 @@
 [
   {
+    "id": "2026-12-06-educonnect",
+    "date": "2026-12-06",
+    "ts": "2026-12-06T22:48:01+01:00",
+    "cat": "Cyber",
+    "theme": "fuite",
+    "importance": 3,
+    "titre": "EduConnect : les données d'élèves mises en ligne",
+    "resume": "Le 6 décembre, un pirate se faisant appeler « same » a publié gratuitement sur un forum de cybercriminels un fichier d'environ 3,69 millions de comptes d'élèves EduConnect, le service de connexion de l'Éducation nationale. On y trouve les noms, identifiants, codes d'établissement, classes, adresses e-mail et des mots de passe, certains en clair.\n\nSelon FrenchBreaches, il s'agit des données de la fuite révélée en avril 2026 : le ministère avait alors confirmé un vol, après la prise de contrôle d'un compte d'agent et l'exploitation d'une faille. On ne sait pas encore si tout le fichier vient de cette fuite ni si les mots de passe fonctionnent encore. Le ministère n'a pas réagi à cette nouvelle publication.",
+    "pourquoi": "Tu es lycéen : ton propre compte EduConnect peut être dans ce fichier, donc change ce mot de passe et ne le réutilise nulle part ailleurs. C'est aussi un exemple concret de pourquoi un mot de passe ne doit jamais être stocké en clair, mais haché : tu le verras en sécurité et en C.",
+    "cours": "",
+    "source": "FrenchBreaches",
+    "url": "https://frenchbreaches.com/blog/educonnect-piratage-donnees-eleves-publication-gratuite-dark-web",
+    "schemas": [
+      {
+        "type": "dates",
+        "titre": "De la fuite à la publication gratuite",
+        "items": [
+          {
+            "date": "Fin 2025",
+            "t": "Compte d'un agent piraté",
+            "ton": "attaque"
+          },
+          {
+            "date": "12 avril",
+            "t": "Fuite révélée",
+            "ton": "neutre"
+          },
+          {
+            "date": "14 avril",
+            "t": "Le ministère confirme",
+            "ton": "neutre"
+          },
+          {
+            "date": "6 décembre",
+            "t": "Fichier publié gratuitement",
+            "ton": "attaque"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Ce que tu peux faire",
+        "items": [
+          "Changer ton mot de passe EduConnect",
+          "Changer aussi tout autre compte qui utilise le même mot de passe",
+          "Te méfier des e-mails qui citent ton lycée ou ta classe",
+          "Utiliser un gestionnaire de mots de passe, un mot de passe par site"
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-06-fbi-ia",
     "date": "2026-12-06",
     "ts": "2026-12-06T19:43:45+01:00",
