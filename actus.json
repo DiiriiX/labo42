@@ -1,5 +1,58 @@
 [
   {
+    "id": "2026-12-06-avatacar",
+    "date": "2026-12-06",
+    "ts": "2026-12-06T14:42:42+01:00",
+    "cat": "Cyber",
+    "theme": "fuite",
+    "importance": 2,
+    "titre": "Avatacar : données de clients volées",
+    "resume": "Avatacar, un site français qui vend des pneus, des pièces auto et de l'entretien dans des garages partenaires, a confirmé une cyberattaque à ses clients par e-mail. Une personne non autorisée est entrée dans son système informatique et a copié des données. La date de l'intrusion et le nombre de clients touchés ne sont pas connus.\n\nLes pirates ont récupéré les noms, adresses, e-mails, numéros de téléphone, l'historique d'achats et des informations sur les véhicules. Les cartes bancaires ne sont pas touchées, car elles sont gardées par les prestataires de paiement. Avatacar dit avoir corrigé les failles et renforcé les contrôles d'accès.",
+    "pourquoi": "Avec ces vraies informations (voiture, achats), un pirate peut écrire des faux messages très crédibles : c'est la base du phishing ciblé, un sujet central en cybersécurité. Ça montre aussi pourquoi un site ne doit jamais stocker lui-même les cartes bancaires : moins on garde de données, moins on en perd.",
+    "cours": "",
+    "source": "Cyberattaque.org",
+    "url": "https://www.cyberattaque.org/avatacar-une-cyberattaque-expose-les-donnees-des-clients-et-de-leurs-vehicules/",
+    "schemas": [
+      {
+        "type": "cibles",
+        "titre": "Ce que les pirates ont copié",
+        "centre": {
+          "t": "Clients Avatacar",
+          "d": "Données extraites du système",
+          "ton": "attaque"
+        },
+        "autour": [
+          {
+            "t": "Nom et adresse"
+          },
+          {
+            "t": "E-mail et téléphone"
+          },
+          {
+            "t": "Historique d'achats"
+          },
+          {
+            "t": "Infos sur le véhicule"
+          },
+          {
+            "t": "Cartes bancaires",
+            "d": "Non touchées"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Les bons réflexes pour les clients",
+        "items": [
+          "Se méfier des fausses factures ou faux remboursements Avatacar",
+          "Ne jamais payer via un lien reçu par e-mail ou SMS",
+          "Vérifier un rendez-vous garage en passant par le site officiel",
+          "Changer son mot de passe s'il est utilisé ailleurs"
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-06-mixpanel",
     "date": "2026-12-06",
     "ts": "2026-12-06T11:48:21+01:00",
