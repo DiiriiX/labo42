@@ -1,5 +1,73 @@
 [
   {
+    "id": "2026-12-06-mixpanel",
+    "date": "2026-12-06",
+    "ts": "2026-12-06T11:48:21+01:00",
+    "cat": "Cyber",
+    "theme": "intrusion",
+    "importance": 2,
+    "titre": "Mixpanel : nouvelle intrusion confirmée",
+    "resume": "Mixpanel, un service qui mesure ce que font les visiteurs sur les sites et les applis, confirme une nouvelle cyberattaque. Un pirate a exploité une faille dans un composant open source utilisé par sa fonction d'envoi de fichiers médias. L'activité malveillante a commencé le 26 novembre, a été repérée le 30 et la faille a été corrigée le 1er décembre.\n\nMixpanel a déconnecté tous les utilisateurs, renouvelé ses identifiants internes et coupé les accès des applis connectées. On ne sait pas encore quels clients ni quelles données sont touchés. Le service est utilisé par plus de 29 000 entreprises, dont plusieurs centaines en France selon une estimation de Cyberattaque.org.",
+    "pourquoi": "Une faille dans un composant open source réutilisé suffit à ouvrir la porte : c'est pour ça qu'on vérifie toujours les fichiers envoyés par les utilisateurs, une règle que tu appliqueras dès tes premiers programmes. Ça montre aussi le travail de réponse à incident : détecter, corriger, puis couper les accès et renouveler les secrets.",
+    "cours": "",
+    "source": "Cyberattaque.org",
+    "url": "https://www.cyberattaque.org/mixpanel-une-cyberattaque-menace-les-donnees-de-centaines-dentreprises-francaises/",
+    "schemas": [
+      {
+        "type": "dates",
+        "titre": "La chronologie de l'attaque",
+        "items": [
+          {
+            "date": "26 novembre",
+            "t": "Début de l'intrusion",
+            "ton": "attaque"
+          },
+          {
+            "date": "30 novembre",
+            "t": "Activité suspecte repérée",
+            "ton": "neutre"
+          },
+          {
+            "date": "1er décembre",
+            "t": "Faille trouvée et corrigée",
+            "ton": "defense"
+          },
+          {
+            "date": "4 décembre",
+            "t": "Clients prévenus",
+            "ton": "neutre"
+          }
+        ]
+      },
+      {
+        "type": "chaine",
+        "titre": "Comment Mixpanel a réagi",
+        "etapes": [
+          {
+            "t": "Faille open source",
+            "d": "Dans l'envoi de fichiers médias",
+            "ton": "attaque"
+          },
+          {
+            "t": "Tous déconnectés",
+            "d": "Sessions des utilisateurs fermées",
+            "ton": "defense"
+          },
+          {
+            "t": "Secrets renouvelés",
+            "d": "Identifiants internes changés",
+            "ton": "defense"
+          },
+          {
+            "t": "Accès OAuth coupés",
+            "d": "Applis connectées révoquées",
+            "ton": "defense"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-06-artex-chine",
     "date": "2026-12-06",
     "ts": "2026-12-06T07:49:10+01:00",
