@@ -1,5 +1,111 @@
 [
   {
+    "id": "2026-12-06-fbi-ia",
+    "date": "2026-12-06",
+    "ts": "2026-12-06T19:43:45+01:00",
+    "cat": "Cyber",
+    "theme": "ia",
+    "importance": 2,
+    "titre": "Le FBI alerte sur les attaques menées par IA",
+    "resume": "Le FBI a publié le 5 décembre une alerte : des pirates utilisent l'IA pour automatiser leurs attaques contre des administrations et des entreprises dans le monde, au moins depuis octobre 2026. Ils se servent notamment d'ARTEX, un outil de test d'intrusion open source qui fait agir des agents IA.\n\nLe FBI partage une liste de 102 adresses IP liées à ces attaques et des traces à repérer, comme le User-Agent « artex-auth-pentest ». Il prévient que ces agents peuvent changer de signature ou se faire passer pour des scanners de sécurité, et conseille aux défenseurs d'automatiser eux aussi leurs réponses.",
+    "pourquoi": "Les adresses IP et les User-Agent sont des notions réseau que tu verras vite : ce sont les traces qu'un défenseur cherche dans les journaux (logs) avec le terminal. Ça montre aussi que le métier change : face à des attaques automatisées par IA, la défense doit être automatisée elle aussi.",
+    "cours": "",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
+    "schemas": [
+      {
+        "type": "chiffres",
+        "titre": "L'alerte du FBI en chiffres",
+        "items": [
+          {
+            "n": "102",
+            "t": "adresses IP signalées",
+            "ton": "attaque"
+          },
+          {
+            "n": "Oct. 2026",
+            "t": "début des campagnes",
+            "ton": "neutre"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Ce que le FBI conseille aux défenseurs",
+        "items": [
+          "Couper et isoler automatiquement un compte ou une machine piratés",
+          "Remplacer les identifiants permanents par des jetons de courte durée",
+          "Limiter le nombre de requêtes sur les API et surveiller les pics",
+          "Exposer le moins de services possible sur Internet"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-06-principal",
+    "date": "2026-12-06",
+    "ts": "2026-12-06T19:43:45+01:00",
+    "cat": "Cyber",
+    "theme": "intrusion",
+    "importance": 2,
+    "titre": "Principal : un assureur coupe tous ses systèmes",
+    "resume": "Principal Financial Group, un grand groupe américain d'assurance et de services financiers, a repéré une « activité suspecte » dans son informatique le 2 décembre au soir. Il a alors coupé tous ses systèmes : site web, espaces clients, appli mobile et centres d'appels ont été en panne plusieurs jours.\n\nL'entreprise dit que son enquête n'a trouvé aucun impact sur les données ou les comptes des clients. Elle n'a pas dit quel type d'attaque elle a subi ni comment les pirates sont entrés. Les services sont remis en route petit à petit.",
+    "pourquoi": "Tout débrancher, c'est la réaction d'urgence classique pour empêcher un pirate de se propager sur le réseau, même si ça bloque les clients. C'est exactement le travail des équipes de réponse aux incidents, un des métiers de défense qui t'intéressent.",
+    "cours": "",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/",
+    "schemas": [
+      {
+        "type": "dates",
+        "titre": "Le déroulé de l'incident",
+        "items": [
+          {
+            "date": "2 décembre",
+            "t": "Activité suspecte repérée",
+            "ton": "attaque"
+          },
+          {
+            "date": "Après le 2",
+            "t": "Tous les systèmes coupés",
+            "ton": "defense"
+          },
+          {
+            "date": "6 décembre",
+            "t": "Incident confirmé",
+            "ton": "neutre"
+          }
+        ]
+      },
+      {
+        "type": "cibles",
+        "titre": "Les services mis hors ligne",
+        "centre": {
+          "t": "Principal Financial",
+          "d": "Systèmes coupés par sécurité",
+          "ton": "defense"
+        },
+        "autour": [
+          {
+            "t": "Site web"
+          },
+          {
+            "t": "Espaces clients"
+          },
+          {
+            "t": "Appli mobile"
+          },
+          {
+            "t": "Centres d'appels"
+          },
+          {
+            "t": "Données clients",
+            "d": "Aucun impact trouvé"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-06-avatacar",
     "date": "2026-12-06",
     "ts": "2026-12-06T14:42:42+01:00",
