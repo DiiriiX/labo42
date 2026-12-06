@@ -1,5 +1,63 @@
 [
   {
+    "id": "2026-12-06-artex-chine",
+    "date": "2026-12-06",
+    "ts": "2026-12-06T07:49:10+01:00",
+    "cat": "Cyber",
+    "theme": "intrusion",
+    "importance": 2,
+    "titre": "CIA et FBI : la piste de pirates chinois",
+    "resume": "Selon le New York Times, qui cite des responsables américains, des pirates liés à la Chine sont soupçonnés d'être derrière les intrusions déjà révélées fin novembre dans les réseaux de la CIA et du FBI. Ils auraient utilisé Artex, un outil de piratage à base d'IA qui automatise les attaques et permet de viser plusieurs organisations très vite, l'une après l'autre.\n\nRien n'est confirmé officiellement : la Maison Blanche, la CISA et le FBI n'ont pas commenté. L'ambassade de Chine à Washington dément et dit s'opposer au piratage. Un élu américain demande de renforcer la CISA, l'agence de cyberdéfense, affaiblie par des suppressions de postes.",
+    "pourquoi": "Des outils d'IA qui enchaînent seuls les étapes d'une attaque, c'est exactement ce que les défenseurs devront détecter et bloquer dans le métier que tu vises. Ça montre aussi qu'en cybersécurité on distingue toujours ce qui est confirmé de ce qui est seulement rapporté, un réflexe à prendre dès maintenant.",
+    "cours": "",
+    "source": "Reuters (via GMA News), d'après le New York Times",
+    "url": "https://www.gmanetwork.com/news/topstories/world/1011787/china-linked-hackers-behind-ai-powered-breaches-at-us-agencies-nyt-reports/story/",
+    "schemas": [
+      {
+        "type": "chaine",
+        "titre": "Ce que rapporte le New York Times",
+        "etapes": [
+          {
+            "t": "Outil d'IA Artex",
+            "d": "Automatise les cyberattaques",
+            "ton": "attaque"
+          },
+          {
+            "t": "Cibles en série",
+            "d": "Plusieurs organisations à la suite",
+            "ton": "attaque"
+          },
+          {
+            "t": "CIA et FBI touchés",
+            "d": "Intrusions révélées fin novembre",
+            "ton": "cible"
+          },
+          {
+            "t": "Piste chinoise",
+            "d": "Soupçon, pas de confirmation",
+            "ton": "neutre"
+          }
+        ]
+      },
+      {
+        "type": "dates",
+        "titre": "La chronologie",
+        "items": [
+          {
+            "date": "Fin novembre",
+            "t": "Intrusions CIA et FBI",
+            "ton": "attaque"
+          },
+          {
+            "date": "5 décembre",
+            "t": "Article du New York Times",
+            "ton": "neutre"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-05-cryptographie-ia",
     "date": "2026-12-05",
     "ts": "2026-12-05T22:44:22+01:00",
