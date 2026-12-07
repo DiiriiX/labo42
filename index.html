@@ -505,8 +505,8 @@ body.wide main{max-width:1440px}
 #mvTa::selection{background:rgba(74,222,128,.25);color:transparent}
 #mvTa::placeholder{color:var(--mute)}
 .wt,.ws{position:relative}
-.wt::before{content:"→";position:absolute;left:1px;top:0;color:#3d5446}
-.ws::before{content:"·";position:absolute;left:0;width:1ch;text-align:center;top:0;color:#4d6656}
+.wt::before{content:"→";position:absolute;left:1px;top:0;color:#6b8a76}
+.ws::before{content:"·";position:absolute;left:0;width:1ch;text-align:center;top:0;color:#7a9686}
 .ed.nows .wt::before,.ed.nows .ws::before{content:none}
 .trl{background:rgba(240,113,120,.22)}
 .badch{background:var(--r);color:#0b0e0c;border-radius:2px}
@@ -518,11 +518,31 @@ body.wide main{max-width:1440px}
 @media (min-width:1000px){.mvgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}.mvright{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto}#mvTa{min-height:62vh}}
 @media (max-width:640px){.edhl,#mvTa,.gut{font-size:16px}.mvbtns .primary{margin-left:0;width:100%}.mvtop{flex-wrap:wrap}.mvt{order:3;flex-basis:100%}.mvq{margin-left:auto}#mvTitle{font-size:21px}}
 </style>
+<style>
+.mvlink{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.mvlink .lk{color:var(--acc);font:700 13px var(--mono)}
+.linkb{margin-left:6px;min-height:32px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 12.5px var(--mono);cursor:pointer}
+.ed.drop{outline:2px dashed var(--acc);outline-offset:2px}
+.cmpws{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}
+.cmpws .edhl.static{border:1px solid var(--line);border-radius:6px;background:#070a08;padding:8px 10px;font-size:13px;max-height:none}
+.cmpws span{font:700 12.5px var(--mono)}.okt{color:var(--acc)}
+@media (max-width:640px){.cmpws{grid-template-columns:1fr}}
+</style>
 <section class="view" id="v-moulinette">
   <div class="mvtop"><a class="btn" href="#exercices">‹ Exercices</a><div class="mvt"><h2 class="h2" id="mvTitle" style="margin:0">moulinette</h2><p class="small" id="mvSub" style="margin:2px 0 0"></p></div><span class="mvq" id="mvQuota"></span></div>
+  <details class="card howto" data-k="mvwhy"><summary><span class="sumt">Comprendre la moulinette<small>le principe, et pourquoi les espaces comptent</small></span></summary>
+    <p class="lab">le principe</p>
+    <ol class="howl"><li>Tu écris ton fichier sur ton PC, dans VS Code.</li><li>L’appli en reçoit une <b>copie</b> (collée, ou relue avec « Ouvrir mon fichier ») et l’envoie à une machine de correction chez GitHub.</li><li>Cette machine fait ce que fait la moulinette de 42 : la norminette lit ton fichier caractère par caractère, puis le compilateur le compile avec un main de test caché, puis chaque test compare ce que ton programme affiche à ce qui est attendu.</li><li>Le résultat revient dans l’appli, avec chaque erreur expliquée.</li></ol>
+    <p class="small">La moulinette ne voit <b>que la copie</b> envoyée. Si tu modifies ton fichier dans VS Code après l’avoir collé, l’appli ne le sait pas : recolle-le, ou relie ton fichier avec « Ouvrir mon fichier » pour qu’il soit relu automatiquement.</p>
+    <p class="lab">espaces ou tabulations</p>
+    <p class="small">Une tabulation et quatre espaces se ressemblent à l’écran, mais ce ne sont pas les mêmes caractères : une tabulation est <b>un seul</b> caractère, quatre espaces en font quatre. La norminette ne regarde pas l’apparence, elle lit les caractères, et la Norme veut des tabulations. VS Code, lui, met souvent 4 espaces quand tu appuies sur Tab. Voici la même ligne écrite des deux façons, comme l’éditeur de l’appli les montre :</p>
+    <div class="cmpws"><div><span class="kot">✗ 4 espaces</span><pre class="edhl static" id="mvWsBad"></pre></div><div><span class="okt">✓ 1 tabulation</span><pre class="edhl static" id="mvWsGood"></pre></div></div>
+    <p class="lab">régler VS Code une fois pour toutes</p>
+    <ol class="howl"><li>Ouvre ton fichier <code>.c</code>. En bas à droite de la fenêtre, clique sur <b>« Espaces : 4 »</b> (ou « Spaces: 4 »).</li><li>Dans la liste qui s’ouvre, choisis <b>« Mettre en retrait avec des tabulations »</b> (« Indent Using Tabs »), puis la taille 4.</li><li>Clique de nouveau en bas à droite (c’est maintenant écrit « Taille des tabulations : 4 ») et choisis <b>« Convertir la mise en retrait en tabulations »</b> (« Convert Indentation to Tabs ») : les espaces déjà présents deviennent des tabulations.</li><li>Enregistre (Ctrl + S). Pour que ce soit le réglage par défaut, ouvre les paramètres (Ctrl + virgule) et décoche « Editor: Insert Spaces » et « Editor: Detect Indentation ».</li></ol>
+  </details>
   <details class="card howto" id="mvHow"><summary><span class="sumt">Comment rendre ton exercice<small>3 étapes, à lire la première fois</small></span></summary>
     <ol class="howl">
-      <li><b>Mets ton fichier dans la zone de code.</b> Exactement ce que contiendrait <code id="mvFile"></code> : l’en-tête 42 tout en haut (bouton « En-tête 42 »), puis <code>#include &lt;unistd.h&gt;</code>, puis ta fonction. <b>Pas de main</b>, pas de test, pas d’autre commentaire.</li>
+      <li><b>Mets ton fichier dans la zone de code</b>, avec « Ouvrir mon fichier » (le plus simple : il sera relu à chaque fois) ou en le collant. Exactement ce que contiendrait <code id="mvFile"></code> : l’en-tête 42 tout en haut (bouton « En-tête 42 »), puis <code>#include &lt;unistd.h&gt;</code>, puis ta fonction. <b>Pas de main</b>, pas de test, pas d’autre commentaire.</li>
       <li><b>Regarde les espaces.</b> Dans la zone de code, une tabulation apparaît comme une petite flèche grise, un espace comme un petit point. En début de ligne, la Norme veut des flèches, jamais des points. Les flèches et les points sont seulement affichés : ils ne font pas partie de ton code. « Réparer les espaces » convertit tout seul les espaces de début de ligne, et « Vérifier la Norme » repère les erreurs tout de suite, sans utiliser d’essai.</li>
       <li><b>Lance la moulinette.</b> Comme à 42 : norminette officielle, fonctions interdites, compilation avec <code>-Wall -Wextra -Werror</code>, puis tests cachés. En général, le résultat arrive en moins d’une minute. Une seule erreur, et c’est 0 : lis l’explication, corrige, relance. À 100/100, l’exercice est validé.</li>
     </ol>
@@ -535,7 +555,8 @@ body.wide main{max-width:1440px}
         <p class="small" id="mvProto" style="margin:6px 0 10px"></p>
         <div class="ed" id="mvEd"><div class="gut" id="mvGut" aria-hidden="true"></div><div class="edw"><pre class="edhl" id="mvHl" aria-hidden="true"></pre><textarea id="mvTa" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code du fichier à rendre" placeholder="Colle ou écris ici tout le contenu de ton fichier"></textarea></div></div>
         <div class="mvwarn" id="mvWarn" hidden></div>
-        <div class="mvbtns"><button class="btn" id="mvHead">En-tête 42</button><button class="btn" id="mvFix">Réparer les espaces</button><button class="btn" id="mvCheck">Vérifier la Norme</button><button class="btn primary" id="mvRun">Lancer la moulinette</button></div>
+        <p class="mvlink" id="mvLink"></p>
+        <div class="mvbtns"><button class="btn" id="mvOpen">Ouvrir mon fichier</button><input type="file" id="mvFileIn" accept=".c,.h,text/plain" hidden><button class="btn" id="mvHead">En-tête 42</button><button class="btn" id="mvFix">Réparer les espaces</button><button class="btn" id="mvCheck">Vérifier la Norme</button><button class="btn primary" id="mvRun">Lancer la moulinette</button></div>
       </div>
       <details class="card" data-k="mvex"><summary><span class="sumt">Exemple de fichier valide<small>un autre exercice, ft_putchar, pour voir la forme attendue</small></span></summary>
         <div class="ed ro"><div class="edw"><pre class="edhl static" id="mvExCode"></pre></div></div>
@@ -630,7 +651,7 @@ a.tool:active{border-color:var(--acc)}
 .mlist{list-style:none;margin:0;padding:0;font:13.5px/1.9 var(--mono);color:var(--mute)}
 .mlist li span{margin-right:8px}.mlist li.ok{color:var(--ink)}.mlist li.ok span{color:var(--acc)}
 textarea.code{width:100%;display:block;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:13px/1.5 var(--mono);min-height:200px;tab-size:4;white-space:pre;overflow-x:auto}
-.dec .lab,.erow .lab,#xCard .lab,.start .lab{display:block;font:700 12.5px var(--mono);color:var(--acc);margin:12px 0 2px}
+.dec .lab,.erow .lab,#xCard .lab,.start .lab,.howto .lab{display:block;font:700 12.5px var(--mono);color:var(--acc);margin:12px 0 2px}
 .dec.n{border-color:color-mix(in srgb,var(--y) 40%,var(--line))}
 .dec p{margin:6px 0 0}
 .erow{padding:12px 0;border-top:1px solid var(--line)}
@@ -2033,7 +2054,7 @@ function renderMv(){const x=EXOS.find(e=>e.id===MV_EX)||EXOS[0];MV_EX=x.id;
   $('#mvProto').innerHTML='Prototype attendu : <code>'+esc(x.proto)+'</code> · fonctions autorisées : '+esc(x.auth);
   const ta=$('#mvTa');if(document.activeElement!==ta)ta.value=mCode(x.id);
   const how=$('#mvHow');if(!how.dataset.set){how.dataset.set='1';how.open=!lsGet('mvSeen')}
-  $('#mvExCode').innerHTML=hlCode(MV_EXAMPLE);
+  $('#mvExCode').innerHTML=hlCode(MV_EXAMPLE);$('#mvWsBad').innerHTML=hlCode('{\n    char\tc;\n}');$('#mvWsGood').innerHTML=hlCode('{\n\tchar\tc;\n}');mvRestoreLink();
   mvPaint();renderMvRes()}
 function renderMvRes(){const el=$('#mvRes');if(!el)return;const h=moulHTML(MV_EX);
   el.innerHTML=(mvLocal?'<div class="mvpre"><p class="lab">vérification rapide</p>'+(mvLocal.length?'<p class="small">'+mvLocal.length+' erreur'+(mvLocal.length>1?'s':'')+' repérée'+(mvLocal.length>1?'s':'')+' (numéros en rouge dans la marge). C’est une estimation : la moulinette utilise la vraie norminette.</p>'+groupNorm(mvLocal).map(g=>{const k=NORMFR[g[0].code]||[g[0].code,''];return '<p class="small"><code>'+esc(g[0].code)+'</code> ligne'+(g.length>1?'s ':' ')+g.map(e=>e.l).slice(0,8).join(', ')+' · '+esc(k[0])+'<br><span class="mute">'+inline(k[1])+'</span></p>'}).join(''):'<p class="small">Aucune erreur repérée : tu peux lancer la moulinette.</p>')+'</div>':'')+
@@ -2050,6 +2071,39 @@ function mvSetup(){const ta=$('#mvTa');
   $('#mvRun').addEventListener('click',()=>{mvLocal=null;moulRun(MV_EX);setTimeout(()=>{if(innerWidth<1000)$('#mvRes').scrollIntoView({behavior:'smooth',block:'start'})},200)});
   $('#mvExCopy').addEventListener('click',()=>copy(MV_EXAMPLE,'Exemple copié, avec de vraies tabulations.'));
   $('#mvHow').addEventListener('toggle',e=>{if(!e.target.open)lsSet('mvSeen',1)})}
+
+
+/* ---------- moulinette : fichier relié (relu depuis le disque à chaque vérification) ---------- */
+const FH={};let mvLinkMsg='';
+const canPick=()=>typeof window.showOpenFilePicker==='function';
+function idb(){return new Promise((ok,ko)=>{const r=indexedDB.open('labo42-fichiers',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})}
+async function idbPut(k,v){try{const db=await idb();await new Promise(r=>{const t=db.transaction('h','readwrite');v==null?t.objectStore('h').delete(k):t.objectStore('h').put(v,k);t.oncomplete=r;t.onerror=r})}catch(e){}}
+async function idbGet(k){try{const db=await idb();return await new Promise(r=>{const q=db.transaction('h').objectStore('h').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}}
+function mvSetText(t,from){const ta=$('#mvTa');ta.value=t.replace(/\r\n?/g,'\n');lsSet('mcode-'+MV_EX,ta.value);mvLocal=null;mvPaint();renderMvRes();
+  const x=EXOS.find(e=>e.id===MV_EX),d=new Date();mvLinkMsg=from?'<b>'+esc(from)+'</b> relu à '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+(from!==x.file?' · attention : l’exercice attend un fichier nommé <code>'+esc(x.file)+'</code>':''):'';renderLink()}
+function renderLink(){const el=$('#mvLink');if(!el)return;const h=FH[MV_EX];
+  el.innerHTML=h?'<span class="lk">● fichier relié</span> '+(mvLinkMsg||'<b>'+esc(h.name)+'</b>')+'. Enregistre dans VS Code (Ctrl + S), puis vérifie ou lance : la moulinette relit ton fichier toute seule. <button class="linkb" id="mvUnlink">Délier</button>'
+    :canPick()?'Astuce : touche « Ouvrir mon fichier » et choisis ton <code>.c</code>. L’appli le relira à chaque vérification, plus besoin de copier-coller.':'Ton navigateur ne peut pas relire un fichier tout seul : après chaque modification, rouvre-le avec « Ouvrir mon fichier », ou recolle-le. (Sur PC, Chrome ou Edge savent le relire automatiquement.)';
+  const u=$('#mvUnlink');if(u)u.onclick=()=>{delete FH[MV_EX];idbPut(MV_EX,null);mvLinkMsg='';renderLink();toast('Fichier délié : tu peux de nouveau coller du code à la main.')}}
+async function mvReadLinked(){const h=FH[MV_EX];if(!h)return true;
+  try{if(h.queryPermission&&(await h.queryPermission({mode:'read'}))!=='granted'){if((await h.requestPermission({mode:'read'}))!=='granted'){toast('Accès au fichier refusé : la zone de code garde l’ancienne version.');return true}}
+    const f=await h.getFile();mvSetText(await f.text(),f.name);return true}
+  catch(e){delete FH[MV_EX];idbPut(MV_EX,null);renderLink();toast('Impossible de relire ton fichier (déplacé ou renommé ?). Rouvre-le.');return true}}
+async function mvOpen(){if(canPick()){try{const [h]=await window.showOpenFilePicker({types:[{description:'Fichier C',accept:{'text/plain':['.c','.h']}}],multiple:false});FH[MV_EX]=h;idbPut(MV_EX,h);const f=await h.getFile();mvSetText(await f.text(),f.name);toast('Fichier relié : il sera relu à chaque vérification.')}catch(e){if(e&&e.name!=='AbortError')toast('Ouverture impossible : '+(e.message||e))}}
+  else $('#mvFileIn').click()}
+async function mvRestoreLink(){if(FH[MV_EX]||!canPick())return renderLink();const h=await idbGet(MV_EX);if(h){FH[MV_EX]=h;mvLinkMsg=''}renderLink()}
+function mvFileSetup(){
+  $('#mvOpen').addEventListener('click',mvOpen);
+  $('#mvFileIn').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(f){mvSetText(await f.text(),f.name)}e.target.value=''});
+  const ed=$('#mvEd');ed.addEventListener('dragover',e=>{e.preventDefault();ed.classList.add('drop')});ed.addEventListener('dragleave',()=>ed.classList.remove('drop'));
+  ed.addEventListener('drop',async e=>{e.preventDefault();ed.classList.remove('drop');const it=e.dataTransfer.items&&e.dataTransfer.items[0];
+    if(it&&it.getAsFileSystemHandle){try{const h=await it.getAsFileSystemHandle();if(h&&h.kind==='file'){FH[MV_EX]=h;idbPut(MV_EX,h);const f=await h.getFile();mvSetText(await f.text(),f.name);toast('Fichier relié : il sera relu à chaque vérification.');return}}catch(x){}}
+    const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)mvSetText(await f.text(),f.name)});
+  // relire le fichier relié juste avant chaque vérification
+  const chk=$('#mvCheck'),run=$('#mvRun');
+  chk.addEventListener('click',async e=>{if(FH[MV_EX]&&!chk.dataset.fresh){e.stopImmediatePropagation();await mvReadLinked();chk.dataset.fresh='1';chk.click();delete chk.dataset.fresh}},true);
+  run.addEventListener('click',async e=>{if(FH[MV_EX]&&!run.dataset.fresh){e.stopImmediatePropagation();await mvReadLinked();run.dataset.fresh='1';run.click();delete run.dataset.fresh}},true);
+  addEventListener('focus',()=>{if(curView==='moulinette'&&FH[MV_EX]&&document.activeElement!==$('#mvTa'))mvReadLinked()})}
 
 /* ---------- actions ---------- */
 let toastT=null,undoFn=null;
@@ -2215,7 +2269,7 @@ addEventListener('hashchange',route);
 
 /* ---------- démarrage ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='refresh'){loadActus();if(on())sync('wake')}})}
-window.__l42ready=true;mvSetup();setTimeout(()=>{for(const ex in MPEND){MOUL[ex]={st:'wait',id:MPEND[ex].id,t0:MPEND[ex].t0};moulPoll(ex)}},1500);$('#login42').addEventListener('change',e=>{S.settings.login=e.target.value.replace(/[^a-z0-9_-]/gi,'').slice(0,12);e.target.value=S.settings.login;touchState()});loadDefiSent();resetForm();renderRes();renderGuides();renderMemo();renderErrAll();renderGloss();render();
+window.__l42ready=true;mvSetup();mvFileSetup();setTimeout(()=>{for(const ex in MPEND){MOUL[ex]={st:'wait',id:MPEND[ex].id,t0:MPEND[ex].t0};moulPoll(ex)}},1500);$('#login42').addEventListener('change',e=>{S.settings.login=e.target.value.replace(/[^a-z0-9_-]/gi,'').slice(0,12);e.target.value=S.settings.login;touchState()});loadDefiSent();resetForm();renderRes();renderGuides();renderMemo();renderErrAll();renderGloss();render();
 if(!lsGet('tour'))setTimeout(()=>{if(location.hash===''||location.hash==='#accueil')tourShow(0)},600);
 setTimeout(maintainGel,900);
 $('#celeOk').addEventListener('click',()=>{$('#cele').hidden=true});$('#cele').addEventListener('click',e=>{if(e.target.id==='cele')$('#cele').hidden=true});
