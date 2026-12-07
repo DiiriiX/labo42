@@ -1,5 +1,99 @@
 [
   {
+    "id": "2026-12-07-exchange-owa",
+    "date": "2026-12-07",
+    "ts": "2026-12-07T07:49:01+01:00",
+    "cat": "Cyber",
+    "theme": "faille",
+    "importance": 3,
+    "titre": "Exchange : une faille de webmail exploitée",
+    "resume": "Microsoft a annoncé le 6 décembre une faille déjà exploitée (CVE-2026-145693, note 9,3/10) dans Exchange Server, son serveur de messagerie installé dans les entreprises. Il suffit d'envoyer un e-mail piégé : si la victime l'ouvre dans le webmail Outlook Web Access (OWA), du code JavaScript du pirate s'exécute dans son navigateur.\n\nIl n'y a pas encore de correctif. Microsoft réactive une protection provisoire, la même qu'en mai, et prévient que les anciennes versions Exchange 2016 et 2019 resteront vulnérables pour toujours. La version en ligne, Exchange Online, n'est pas touchée.",
+    "pourquoi": "C'est un exemple de faille XSS : une donnée (ici un e-mail) mal filtrée devient du code exécuté, comme quand un programme C fait confiance à une entrée sans la vérifier. Ça montre aussi le travail de défense quand aucun correctif n'existe : appliquer une parade temporaire et vérifier qu'elle est bien active sur chaque serveur.",
+    "cours": "",
+    "source": "Microsoft (blog Exchange)",
+    "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
+    "schemas": [
+      {
+        "type": "chaine",
+        "titre": "Comment l'attaque fonctionne",
+        "etapes": [
+          {
+            "t": "E-mail piégé envoyé",
+            "d": "Aucun compte nécessaire",
+            "ton": "attaque"
+          },
+          {
+            "t": "Ouvert dans OWA",
+            "d": "Le webmail d'Exchange",
+            "ton": "cible"
+          },
+          {
+            "t": "JavaScript exécuté",
+            "d": "Dans le navigateur de la victime",
+            "ton": "attaque"
+          },
+          {
+            "t": "Protection provisoire",
+            "d": "En attendant le correctif",
+            "ton": "defense"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Ce que Microsoft conseille",
+        "items": [
+          "Laisser actif le service de protection d'urgence d'Exchange",
+          "Mettre à jour les serveurs au moins vers la version de juin 2026",
+          "Vérifier avec Exchange Health Checker que la parade est appliquée",
+          "Quitter Exchange 2016 et 2019, qui ne seront plus corrigés"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-07-lg-energy",
+    "date": "2026-12-07",
+    "ts": "2026-12-07T07:49:01+01:00",
+    "cat": "Cyber",
+    "theme": "rancon",
+    "importance": 2,
+    "titre": "LG Energy Solution : toutes les usines à l'arrêt",
+    "resume": "Le fabricant coréen de batteries LG Energy Solution, qui fournit notamment Tesla, a arrêté la production de toutes ses usines dans le monde le 6 décembre après une cyberattaque repérée tôt ce jour-là. L'entreprise l'a annoncé le 7 décembre dans un document officiel.\n\nSelon le Korea Herald, il s'agirait d'un rançongiciel, mais l'entreprise ne l'a pas confirmé et n'a nommé aucun pirate. Les usines redémarreront une par une après des contrôles de sécurité, sans date annoncée.",
+    "pourquoi": "Ça montre qu'une attaque informatique peut stopper des usines bien réelles, pas seulement des ordinateurs. Isoler les réseaux et vérifier chaque site avant de redémarrer, c'est le travail des équipes de réponse à incident, un métier possible en cybersécurité.",
+    "cours": "",
+    "source": "TeslAnt",
+    "url": "https://teslant.com/fr/news/lg-energy-solution-cyberattack-halts-every-plant-tesla-cell-supplier-2026-12",
+    "schemas": [
+      {
+        "type": "dates",
+        "titre": "Le fil de l'attaque",
+        "items": [
+          {
+            "date": "6 décembre",
+            "t": "Attaque repérée",
+            "ton": "attaque"
+          },
+          {
+            "date": "6 décembre",
+            "t": "Toutes les usines arrêtées",
+            "ton": "attaque"
+          },
+          {
+            "date": "7 décembre",
+            "t": "Annonce officielle",
+            "ton": "neutre"
+          },
+          {
+            "date": "À venir",
+            "t": "Redémarrage usine par usine",
+            "ton": "defense"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-06-educonnect",
     "date": "2026-12-06",
     "ts": "2026-12-06T22:48:01+01:00",
