@@ -1150,7 +1150,7 @@ TOO_MANY_INSTR:["Plusieurs instructions sur une ligne","Une seule instruction pa
 FORBIDDEN_CS:["Structure de contrôle interdite","`for`, `switch`, `case` et `goto` sont interdits (`do … while` aussi, d’après la Norme). Réécris la boucle avec `while`."],
 TERNARY_FBIDDEN:["Ternaire interdit","`a ? b : c` est interdit. Utilise un `if` / `else`."],
 RETURN_PARENTHESIS:["Valeur de retour sans parenthèses","Écris `return (0);`, pas `return 0;`. (Sans valeur : `return ;`.)"],
-SPACE_AFTER_KW:["Espace manquant après un mot-clé","Mets un espace après `if`, `while`, `return`… : `if (i < 0)`, `return (i);`."],
+SPACE_AFTER_KW:["Espace manquant après un mot-clé","Mets un espace après chaque mot-clé (`if`, `while`, `return`, `break`…), même juste avant un point-virgule : `if (i < 0)`, `return (i);`, `return ;`, `break ;`."],
 NO_ARGS_VOID:["Fonction sans paramètre : écris void","Une fonction qui ne prend rien s’écrit `int\tmain(void)`, pas `int\tmain()`."],
 WRONG_SCOPE_COMMENT:["Commentaire dans une fonction","Les commentaires sont interdits à l’intérieur des fonctions. Place-les au-dessus de la fonction."],
 BRACE_NEWLINE:["Accolade sur la mauvaise ligne","Les accolades `{` et `}` sont seules sur leur ligne (sauf structures, enum, union)."],
