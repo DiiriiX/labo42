@@ -1,5 +1,119 @@
 [
   {
+    "id": "2026-12-07-clinique-bizet",
+    "date": "2026-12-07",
+    "ts": "2026-12-07T14:43:18+01:00",
+    "cat": "Cyber",
+    "theme": "rancon",
+    "importance": 2,
+    "titre": "Clinique Bizet : près de 150 opérations annulées",
+    "resume": "La clinique Bizet, un établissement privé du 16e arrondissement de Paris, a subi une cyberattaque avec demande de rançon dans la nuit du 6 au 7 décembre. Tous les logiciels des soignants et la téléphonie étaient encore coupés lundi midi.\n\nToutes les opérations prévues ont été annulées, soit près de 150. Les patients ont été prévenus par leur médecin, ou envoyés dans d'autres établissements quand l'opération ne pouvait pas attendre. Une cellule de crise est en place, et la clinique ne sait pas encore si ses sauvegardes sont utilisables.",
+    "pourquoi": "C'est le scénario typique du rançongiciel : les machines sont bloquées et tout dépend de sauvegardes propres, rangées hors d'atteinte du pirate. Défendre un hôpital, c'est un des métiers de la cybersécurité qui a le plus d'impact sur la vie réelle.",
+    "cours": "",
+    "source": "franceinfo (France Inter)",
+    "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/info-radio-france-une-clinique-privee-parisienne-victime-d-une-cyberattaque-pres-de-150-operations-annulees_8318238.html",
+    "schemas": [
+      {
+        "type": "chaine",
+        "titre": "Ce qui s'est passé",
+        "etapes": [
+          {
+            "t": "Attaque de nuit",
+            "d": "Du dimanche 6 au lundi 7 décembre",
+            "ton": "attaque"
+          },
+          {
+            "t": "Rançon demandée",
+            "d": "Les systèmes sont bloqués",
+            "ton": "attaque"
+          },
+          {
+            "t": "Logiciels et téléphones",
+            "d": "Encore coupés lundi midi",
+            "ton": "cible"
+          },
+          {
+            "t": "Opérations annulées",
+            "d": "Patients prévenus ou transférés",
+            "ton": "cible"
+          },
+          {
+            "t": "Cellule de crise",
+            "d": "Sauvegardes en cours de vérification",
+            "ton": "defense"
+          }
+        ]
+      },
+      {
+        "type": "chiffres",
+        "titre": "En chiffres",
+        "items": [
+          {
+            "n": "~150",
+            "t": "opérations annulées",
+            "ton": "attaque"
+          },
+          {
+            "n": "16e",
+            "t": "arrondissement de Paris",
+            "ton": "neutre"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-07-universite-brest",
+    "date": "2026-12-07",
+    "ts": "2026-12-07T14:43:18+01:00",
+    "cat": "Cyber",
+    "theme": "fuite",
+    "importance": 2,
+    "titre": "Université de Brest : 30 000 e-mails publiés",
+    "resume": "Un pirate qui se fait appeler « Chimera » a publié gratuitement, sur un forum de cybercriminels, un fichier de 30 645 lignes présenté comme venant de l'Université de Bretagne Occidentale (UBO), à Brest. On y trouve des noms, prénoms, identifiants de comptes et adresses e-mail, surtout d'étudiants.\n\nLe fichier ne contient ni mot de passe, ni notes, ni données bancaires. Beaucoup d'identifiants semblent dater des promotions 2020 à 2022. L'université n'a pas encore confirmé, et on ne sait pas d'où viennent les données.",
+    "pourquoi": "Avec un nom et une adresse d'étudiant, un pirate peut écrire un faux mail très crédible (bourse, stage, compte bloqué) : c'est l'hameçonnage ciblé. Quand tu seras à 42, garde le réflexe de vérifier l'expéditeur avant de cliquer, même si le message parle de ton école.",
+    "cours": "",
+    "source": "Cyberattaque.org",
+    "url": "https://www.cyberattaque.org/universite-de-brest-plus-de-30-000-adresses-email-detudiants-en-fuite/",
+    "schemas": [
+      {
+        "type": "cibles",
+        "titre": "Ce que contient le fichier",
+        "centre": {
+          "t": "Fichier publié",
+          "d": "Revendiqué par « Chimera »",
+          "ton": "attaque"
+        },
+        "autour": [
+          {
+            "t": "Noms et prénoms"
+          },
+          {
+            "t": "Adresses e-mail",
+            "d": "26 527 en etudiant.univ-brest.fr"
+          },
+          {
+            "t": "Identifiants de comptes",
+            "d": "Comptes de l'université"
+          },
+          {
+            "t": "Numéros internes"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Les bons réflexes",
+        "items": [
+          "Se méfier des mails sur une bourse, un stage ou un compte bloqué",
+          "Vérifier l'adresse de l'expéditeur avant de cliquer",
+          "Aller soi-même sur l'ENT plutôt que suivre le lien du mail",
+          "Ne jamais donner son mot de passe par mail"
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-07-oxatis",
     "date": "2026-12-07",
     "ts": "2026-12-07T11:43:25+01:00",
