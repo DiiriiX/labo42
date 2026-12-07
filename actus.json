@@ -1,5 +1,119 @@
 [
   {
+    "id": "2026-12-07-hashicorp-github",
+    "date": "2026-12-07",
+    "ts": "2026-12-07T22:43:14+01:00",
+    "cat": "Dev",
+    "theme": "intrusion",
+    "importance": 2,
+    "titre": "HashiCorp : des clés de publication volées",
+    "resume": "Le 5 décembre, des pirates ont pris le contrôle de deux comptes « bots » de HashiCorp sur GitHub, l'éditeur des outils Terraform, Vault et Packer. Ils s'en sont servis pour lancer des scripts automatiques (des workflows) qui volaient des identifiants dans 12 dépôts de code.\n\nSelon la société Aikido, ils ont récupéré des clés de publication et de signature des logiciels, plusieurs jetons GitHub et un jeton du site des développeurs. Aucun code piégé n'a été trouvé dans les versions publiées, mais Aikido conseille de ne pas installer de nouvelle version tant que HashiCorp n'a pas changé ses clés.",
+    "pourquoi": "Tu vas utiliser Git tous les jours à 42 : ici, ce sont des comptes et des jetons d'accès, pas une faille dans le code, qui ont ouvert la porte. Une clé de signature volée permet de faire passer un faux logiciel pour un vrai, c'est pour ça qu'on protège ses jetons comme des mots de passe.",
+    "cours": "",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+    "schemas": [
+      {
+        "type": "chaine",
+        "titre": "Comment l'attaque s'est déroulée",
+        "etapes": [
+          {
+            "t": "Deux comptes bots piratés",
+            "d": "Sur le GitHub de HashiCorp",
+            "ton": "attaque"
+          },
+          {
+            "t": "Workflows malveillants",
+            "d": "Lancés dans 12 dépôts",
+            "ton": "attaque"
+          },
+          {
+            "t": "Identifiants copiés",
+            "d": "Clés de signature, jetons",
+            "ton": "attaque"
+          },
+          {
+            "t": "Versions figées",
+            "d": "En attendant de nouvelles clés",
+            "ton": "defense"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Ce que conseille Aikido",
+        "items": [
+          "Garder ses versions actuelles et couper les mises à jour auto",
+          "Conserver les fichiers de verrouillage de Terraform (lock files)",
+          "Attendre que HashiCorp ait changé ses clés avant d'installer du neuf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-07-doordash",
+    "date": "2026-12-07",
+    "ts": "2026-12-07T22:43:14+01:00",
+    "cat": "Cyber",
+    "theme": "fuite",
+    "importance": 2,
+    "titre": "DoorDash : 274 millions d'e-mails exposés",
+    "resume": "DoorDash, le géant américain de la livraison de repas, a été piraté par des attaquants qui, selon l'entreprise, ont utilisé des outils d'IA pour exploiter une faille. Le groupe de rançongiciel « The Cabal » a revendiqué l'attaque le 4 décembre et publié un extrait de 6,9 millions de lignes.\n\nLe site Have I Been Pwned a confirmé 273,9 millions d'adresses e-mail uniques, dont environ 120 millions jamais vues dans d'anciennes fuites. Noms, téléphones et adresses de livraison sont aussi concernés, mais pas les mots de passe ni les cartes bancaires selon DoorDash.",
+    "pourquoi": "Les attaquants avaient sondé les systèmes de DoorDash dès le 22 octobre : repérer ces scans dans les journaux, c'est le travail des équipes de défense. Have I Been Pwned est aussi un bon réflexe : tu peux y vérifier si ton adresse e-mail est apparue dans une fuite.",
+    "cours": "",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/",
+    "schemas": [
+      {
+        "type": "chiffres",
+        "titre": "La fuite en chiffres",
+        "items": [
+          {
+            "n": "273,9 M",
+            "t": "e-mails uniques",
+            "ton": "attaque"
+          },
+          {
+            "n": "120,5 M",
+            "t": "jamais vus avant",
+            "ton": "attaque"
+          },
+          {
+            "n": "6,9 M",
+            "t": "lignes publiées en extrait",
+            "ton": "attaque"
+          }
+        ]
+      },
+      {
+        "type": "dates",
+        "titre": "La chronologie",
+        "items": [
+          {
+            "date": "22 octobre",
+            "t": "Premier sondage des systèmes",
+            "ton": "attaque"
+          },
+          {
+            "date": "25 novembre",
+            "t": "Nouveau sondage",
+            "ton": "attaque"
+          },
+          {
+            "date": "3 décembre",
+            "t": "DoorDash annonce l'attaque",
+            "ton": "neutre"
+          },
+          {
+            "date": "4 décembre",
+            "t": "The Cabal revendique",
+            "ton": "attaque"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-07-megalis-bretagne",
     "date": "2026-12-07",
     "ts": "2026-12-07T19:42:57+01:00",
