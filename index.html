@@ -492,6 +492,7 @@ body.wide main{max-width:1440px}
 .mvtop{display:flex;align-items:center;gap:12px;margin-bottom:12px}.mvt{flex:1;min-width:0}
 .mvq{font:500 12.5px var(--mono);color:var(--mute);white-space:nowrap}
 .mvbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mvopts{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
 .mvws{display:flex;align-items:center;gap:6px;font:500 13px var(--mono);color:var(--mute);cursor:pointer;min-height:36px}
 .ed{display:grid;grid-template-columns:auto minmax(0,1fr);border:1px solid var(--line);border-radius:8px;background:#070a08;overflow:hidden}
 .ed.ro{grid-template-columns:minmax(0,1fr)}
@@ -542,7 +543,7 @@ body.wide main{max-width:1440px}
   </details>
   <details class="card howto" id="mvHow"><summary><span class="sumt">Comment rendre ton exercice<small>3 étapes, à lire la première fois</small></span></summary>
     <ol class="howl">
-      <li><b>Mets ton fichier dans la zone de code</b>, avec « Ouvrir mon fichier » (le plus simple : il sera relu à chaque fois) ou en le collant. Exactement ce que contiendrait <code id="mvFile"></code> : l’en-tête 42 tout en haut (bouton « En-tête 42 »), puis <code>#include &lt;unistd.h&gt;</code>, puis ta fonction. <b>Pas de main</b>, pas de test, pas d’autre commentaire.</li>
+      <li><b>Mets ton fichier dans la zone de code</b>, avec « Ouvrir mon fichier » (le plus simple : il sera relu à chaque fois) ou en le collant. Exactement ce que contiendrait <code id="mvFile"></code> : l’en-tête 42 tout en haut (l’appli l’ajoute toute seule si ton fichier n’en a pas : case « en-tête 42 auto »), puis <code>#include &lt;unistd.h&gt;</code>, puis ta fonction. <b>Pas de main</b>, pas de test, pas d’autre commentaire.</li>
       <li><b>Regarde les espaces.</b> Dans la zone de code, une tabulation apparaît comme une petite flèche grise, un espace comme un petit point. En début de ligne, la Norme veut des flèches, jamais des points. Les flèches et les points sont seulement affichés : ils ne font pas partie de ton code. « Réparer les espaces » convertit tout seul les espaces de début de ligne, et « Vérifier la Norme » repère les erreurs tout de suite, sans utiliser d’essai.</li>
       <li><b>Lance la moulinette.</b> Comme à 42 : norminette officielle, fonctions interdites, compilation avec <code>-Wall -Wextra -Werror</code>, puis tests cachés. En général, le résultat arrive en moins d’une minute. Une seule erreur, et c’est 0 : lis l’explication, corrige, relance. À 100/100, l’exercice est validé.</li>
     </ol>
@@ -551,7 +552,7 @@ body.wide main{max-width:1440px}
   <div class="mvgrid">
     <div class="mvleft">
       <div class="card">
-        <div class="mvbar"><span class="lab" style="margin:0">ton fichier</span><label class="mvws"><input type="checkbox" id="mvWs" checked> voir les espaces</label></div>
+        <div class="mvbar"><span class="lab" style="margin:0">ton fichier</span><span class="mvopts"><label class="mvws"><input type="checkbox" id="mvAuto" checked> en-tête 42 auto</label><label class="mvws"><input type="checkbox" id="mvWs" checked> voir les espaces</label></span></div>
         <p class="small" id="mvProto" style="margin:6px 0 10px"></p>
         <div class="ed" id="mvEd"><div class="gut" id="mvGut" aria-hidden="true"></div><div class="edw"><pre class="edhl" id="mvHl" aria-hidden="true"></pre><textarea id="mvTa" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Code du fichier à rendre" placeholder="Colle ou écris ici tout le contenu de ton fichier"></textarea></div></div>
         <div class="mvwarn" id="mvWarn" hidden></div>
@@ -1268,7 +1269,7 @@ const STARTS={"ex1": {"q": ["Quelle fonction autorisée affiche quelque chose ? 
 
 /* ---------- état local ---------- */
 const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours',notif:{},login:''},moul:{},act:{},defi:{},gel:{n:1,used:[],last:''},srs:{},hints:{},quiz:{},term:{},exams:[],old:[],updated:''});
-function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours',notif:obj(s.notif),login:String(s.login||'').slice(0,12)},moul:obj(o.moul),act:obj(o.act),defi:obj(o.defi),gel:(()=>{const g=o.gel&&typeof o.gel==='object'?o.gel:{n:1,used:[],last:''};return {n:Math.max(0,Math.min(2,Number(g.n)||0)),used:Array.isArray(g.used)?g.used.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],last:String(g.last||'')}})(),srs:obj(o.srs),hints:obj(o.hints),quiz:obj(o.quiz),term:obj(o.term),exams:Array.isArray(o.exams)?o.exams.filter(x=>x&&typeof x==='object'):[],old:Array.isArray(o.old)?o.old.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],updated:String(o.updated||'')}}
+function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours',notif:obj(s.notif),login:String(s.login||'').slice(0,12),autoHead:s.autoHead!==false},moul:obj(o.moul),act:obj(o.act),defi:obj(o.defi),gel:(()=>{const g=o.gel&&typeof o.gel==='object'?o.gel:{n:1,used:[],last:''};return {n:Math.max(0,Math.min(2,Number(g.n)||0)),used:Array.isArray(g.used)?g.used.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],last:String(g.last||'')}})(),srs:obj(o.srs),hints:obj(o.hints),quiz:obj(o.quiz),term:obj(o.term),exams:Array.isArray(o.exams)?o.exams.filter(x=>x&&typeof x==='object'):[],old:Array.isArray(o.old)?o.old.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],updated:String(o.updated||'')}}
 function normJ(o){o=obj(o);const r={};for(const k in o){if(!/^\d{4}-\d{2}$/.test(k))continue;const m=obj(o[k]);r[k]={entries:Array.isArray(m.entries)?m.entries.filter(e=>e&&typeof e==='object'&&e.id&&e.d):[],u:String(m.u||'')}}return r}
 const LS='labo42.parcours.';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch(e){return null}};
@@ -2052,6 +2053,7 @@ function renderMv(){const x=EXOS.find(e=>e.id===MV_EX)||EXOS[0];MV_EX=x.id;
   $('#mvTitle').textContent='moulinette · '+x.id;$('#mvSub').innerHTML='<code>'+esc(x.file)+'</code> · '+esc(x.f);$('#mvFile').textContent=x.file;
   $('#mvQuota').textContent=moulDay()+'/'+MOUL_MAX+' aujourd’hui';
   $('#mvProto').innerHTML='Prototype attendu : <code>'+esc(x.proto)+'</code> · fonctions autorisées : '+esc(x.auth);
+  $('#mvAuto').checked=S.settings.autoHead!==false;
   const ta=$('#mvTa');if(document.activeElement!==ta)ta.value=mCode(x.id);
   const how=$('#mvHow');if(!how.dataset.set){how.dataset.set='1';how.open=!lsGet('mvSeen')}
   $('#mvExCode').innerHTML=hlCode(MV_EXAMPLE);$('#mvWsBad').innerHTML=hlCode('{\n    char\tc;\n}');$('#mvWsGood').innerHTML=hlCode('{\n\tchar\tc;\n}');mvRestoreLink();
@@ -2065,10 +2067,11 @@ function mvSetup(){const ta=$('#mvTa');
   ta.addEventListener('scroll',mvSync);
   ta.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const a=ta.selectionStart,b=ta.selectionEnd;ta.value=ta.value.slice(0,a)+'\t'+ta.value.slice(b);ta.setSelectionRange(a+1,a+1);ta.dispatchEvent(new Event('input'))}});
   $('#mvWs').addEventListener('change',e=>{$('#mvEd').classList.toggle('nows',!e.target.checked)});
+  $('#mvAuto').addEventListener('change',e=>{S.settings.autoHead=e.target.checked;touchState();if(e.target.checked&&mvAutoHead())toast('En-tête 42 ajouté.')});
   $('#mvHead').addEventListener('click',()=>{const x=EXOS.find(e=>e.id===MV_EX);ta.value=header42(x.file,ta.value);ta.dispatchEvent(new Event('input'));toast('En-tête 42 ajouté avec ton login ('+(S.settings.login||'DiriX')+').')});
   $('#mvFix').addEventListener('click',()=>{const before=ta.value;ta.value=mvFix(ta.value);ta.dispatchEvent(new Event('input'));toast(before===ta.value?'Rien à réparer dans les espaces.':'Espaces de début de ligne convertis en tabulations, espaces de fin de ligne supprimés.')});
-  $('#mvCheck').addEventListener('click',()=>{mvLocal=normCheck(ta.value.endsWith('\n')?ta.value:ta.value+'\n');mvPaint();renderMvRes();if(innerWidth<1000)$('#mvRes').scrollIntoView({behavior:'smooth',block:'start'})});
-  $('#mvRun').addEventListener('click',()=>{mvLocal=null;moulRun(MV_EX);setTimeout(()=>{if(innerWidth<1000)$('#mvRes').scrollIntoView({behavior:'smooth',block:'start'})},200)});
+  $('#mvCheck').addEventListener('click',()=>{mvAutoHead();mvLocal=normCheck(ta.value.endsWith('\n')?ta.value:ta.value+'\n');mvPaint();renderMvRes();if(innerWidth<1000)$('#mvRes').scrollIntoView({behavior:'smooth',block:'start'})});
+  $('#mvRun').addEventListener('click',()=>{mvAutoHead();mvLocal=null;moulRun(MV_EX);setTimeout(()=>{if(innerWidth<1000)$('#mvRes').scrollIntoView({behavior:'smooth',block:'start'})},200)});
   $('#mvExCopy').addEventListener('click',()=>copy(MV_EXAMPLE,'Exemple copié, avec de vraies tabulations.'));
   $('#mvHow').addEventListener('toggle',e=>{if(!e.target.open)lsSet('mvSeen',1)})}
 
@@ -2079,7 +2082,9 @@ const canPick=()=>typeof window.showOpenFilePicker==='function';
 function idb(){return new Promise((ok,ko)=>{const r=indexedDB.open('labo42-fichiers',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})}
 async function idbPut(k,v){try{const db=await idb();await new Promise(r=>{const t=db.transaction('h','readwrite');v==null?t.objectStore('h').delete(k):t.objectStore('h').put(v,k);t.oncomplete=r;t.onerror=r})}catch(e){}}
 async function idbGet(k){try{const db=await idb();return await new Promise(r=>{const q=db.transaction('h').objectStore('h').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}catch(e){return null}}
-function mvSetText(t,from){const ta=$('#mvTa');ta.value=t.replace(/\r\n?/g,'\n');lsSet('mcode-'+MV_EX,ta.value);mvLocal=null;mvPaint();renderMvRes();
+const hasHead=c=>{const L=String(c).replace(/\r\n?/g,'\n').split('\n');return L.length>=11&&/^\/\* \*{70,} \*\/$/.test(L[0])&&/^\/\* \*{70,} \*\/$/.test(L[10])};
+function mvAutoHead(){const ta=$('#mvTa');if(S.settings.autoHead===false||!ta.value.trim()||hasHead(ta.value))return false;const x=EXOS.find(e=>e.id===MV_EX);ta.value=header42(x.file,ta.value);lsSet('mcode-'+MV_EX,ta.value);mvLocal=null;mvPaint();return true}
+function mvSetText(t,from){const ta=$('#mvTa');ta.value=t.replace(/\r\n?/g,'\n');if(S.settings.autoHead!==false&&ta.value.trim()&&!hasHead(ta.value)){const x=EXOS.find(e=>e.id===MV_EX);ta.value=header42(x.file,ta.value)}lsSet('mcode-'+MV_EX,ta.value);mvLocal=null;mvPaint();renderMvRes();
   const x=EXOS.find(e=>e.id===MV_EX),d=new Date();mvLinkMsg=from?'<b>'+esc(from)+'</b> relu à '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+(from!==x.file?' · attention : l’exercice attend un fichier nommé <code>'+esc(x.file)+'</code>':''):'';renderLink()}
 function renderLink(){const el=$('#mvLink');if(!el)return;const h=FH[MV_EX];
   el.innerHTML=h?'<span class="lk">● fichier relié</span> '+(mvLinkMsg||'<b>'+esc(h.name)+'</b>')+'. Enregistre dans VS Code (Ctrl + S), puis vérifie ou lance : la moulinette relit ton fichier toute seule. <button class="linkb" id="mvUnlink">Délier</button>'
