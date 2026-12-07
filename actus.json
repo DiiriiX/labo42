@@ -1,5 +1,58 @@
 [
   {
+    "id": "2026-12-07-oxatis",
+    "date": "2026-12-07",
+    "ts": "2026-12-07T11:43:25+01:00",
+    "cat": "Cyber",
+    "theme": "fuite",
+    "importance": 2,
+    "titre": "Oxatis : l'hébergeur de boutiques piraté",
+    "resume": "Oxatis, une société de Marseille qui héberge les sites de vente en ligne de petites entreprises françaises, confirme qu'un pirate a copié une partie de sa base de données. L'intrusion a été repérée le 28 novembre : Oxatis a coupé l'accès du pirate, corrigé les failles utilisées, porté plainte et prévenu la CNIL.\n\nLes clients de plusieurs boutiques sont touchés, comme ceux de Naolib (les transports de Nantes). Selon les messages envoyés, les noms, e-mails, adresses, commandes et mots de passe de comptes ont été copiés, ainsi que des clés d'accès aux services de paiement ou de livraison. Le nombre de personnes concernées n'est pas connu.",
+    "pourquoi": "Une seule faille chez un hébergeur suffit à toucher des centaines de sites à la fois : c'est l'attaque de la « chaîne d'approvisionnement ». Les clés API volées montrent aussi pourquoi un développeur doit pouvoir changer vite ses secrets, et ne jamais les laisser traîner dans son code ou sur Git.",
+    "cours": "",
+    "source": "Selectronic (d'après Cyberattaque.org)",
+    "url": "https://www.selectronic.fr/web/oxatis-cyberattaque-boutiques-en-ligne/",
+    "schemas": [
+      {
+        "type": "cibles",
+        "titre": "Ce qui a été copié",
+        "centre": {
+          "t": "Base de données Oxatis",
+          "d": "Hébergeur de boutiques en ligne",
+          "ton": "attaque"
+        },
+        "autour": [
+          {
+            "t": "Identité et contacts",
+            "d": "Nom, e-mail, téléphone, adresse"
+          },
+          {
+            "t": "Commandes",
+            "d": "Historique des achats"
+          },
+          {
+            "t": "Mots de passe",
+            "d": "Comptes clients (chiffrés)"
+          },
+          {
+            "t": "Clés API",
+            "d": "Paiement, livraison, marketing"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Les conseils donnés aux clients",
+        "items": [
+          "Changer le mot de passe du compte, et partout où il était réutilisé",
+          "Utiliser un gestionnaire de mots de passe",
+          "Se méfier d'un message qui cite une vraie commande",
+          "Taper soi-même l'adresse de la boutique, sans cliquer sur le lien"
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-07-exchange-owa",
     "date": "2026-12-07",
     "ts": "2026-12-07T07:49:01+01:00",
