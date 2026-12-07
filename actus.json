@@ -1,5 +1,73 @@
 [
   {
+    "id": "2026-12-07-megalis-bretagne",
+    "date": "2026-12-07",
+    "ts": "2026-12-07T19:42:57+01:00",
+    "cat": "Cyber",
+    "theme": "fuite",
+    "importance": 2,
+    "titre": "Mégalis Bretagne : 84 000 comptes revendiqués",
+    "resume": "Le groupe de pirates BlackHatSect0r affirme avoir pénétré Mégalis Bretagne, l'organisme public qui fournit des services numériques à plus de 2 100 collectivités bretonnes. Il dit être entré par un environnement de pré-production (une copie de test du service) et avoir copié des bases de données et des milliers de fichiers.\n\nIl revendique 84 340 comptes avec leurs mots de passe hachés et 2 410 fichiers, dont des pièces d'identité, des RIB et des fiches de paie. Mégalis n'a pas encore confirmé. C'est le même groupe qui s'en est pris à Gironde Numérique la semaine dernière.",
+    "pourquoi": "Un serveur de test oublié est une porte d'entrée classique : on le protège moins, mais il contient souvent de vraies données. Les mots de passe y sont hachés en SSHA512, une notion de cryptographie que tu croiseras en sécurité : hacher n'est pas chiffrer, et un mot de passe faible peut quand même être retrouvé.",
+    "cours": "",
+    "source": "Cyberattaque.org",
+    "url": "https://www.cyberattaque.org/megalis-bretagne-84-340-comptes-utilisateurs-et-des-milliers-de-documents-en-fuite/",
+    "schemas": [
+      {
+        "type": "chiffres",
+        "titre": "Ce que revendiquent les pirates",
+        "items": [
+          {
+            "n": "84 340",
+            "t": "comptes utilisateurs",
+            "ton": "attaque"
+          },
+          {
+            "n": "51 044",
+            "t": "mots de passe hachés",
+            "ton": "attaque"
+          },
+          {
+            "n": "2 410",
+            "t": "fichiers volés",
+            "ton": "attaque"
+          },
+          {
+            "n": "2 145",
+            "t": "entités clientes",
+            "ton": "cible"
+          }
+        ]
+      },
+      {
+        "type": "chaine",
+        "titre": "Le scénario annoncé",
+        "etapes": [
+          {
+            "t": "Serveur de pré-production",
+            "d": "Une copie de test du service",
+            "ton": "cible"
+          },
+          {
+            "t": "Accès des pirates",
+            "d": "Revendiqué par BlackHatSect0r",
+            "ton": "attaque"
+          },
+          {
+            "t": "Bases et fichiers copiés",
+            "d": "Comptes, pièces d'identité, RIB",
+            "ton": "attaque"
+          },
+          {
+            "t": "Archive mise en vente",
+            "d": "Non confirmé par Mégalis",
+            "ton": "neutre"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-07-clinique-bizet",
     "date": "2026-12-07",
     "ts": "2026-12-07T14:43:18+01:00",
