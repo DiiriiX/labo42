@@ -1,5 +1,172 @@
 [
   {
+    "id": "2026-12-08-openssh-ecdsa",
+    "date": "2026-12-08",
+    "ts": "2026-12-08T11:44:55+01:00",
+    "cat": "Dev",
+    "theme": "dev",
+    "importance": 2,
+    "titre": "OpenSSH : ssh-keygen change de clé par défaut",
+    "resume": "Le 3 décembre, le développeur d'OpenSSH Damien Miller a modifié ssh-keygen, l'outil qui crée les clés SSH. Lancé sans option, il fabriquera bientôt une clé ECDSA sur la courbe P-384 au lieu d'une clé Ed25519, le choix par défaut depuis 2023.\n\nLe changement est pour l'instant dans la version de développement : OpenSSH 10.6p2, la dernière version stable, crée encore des clés Ed25519. Il suit un appel de la NSA, le 2 décembre, à accélérer le passage à la cryptographie post-quantique. Les clés Ed25519 existantes continuent de marcher et ssh-keygen -t ed25519 en crée toujours.",
+    "pourquoi": "Tu vas créer une clé SSH pour pousser ton code sur Git et te connecter aux machines de 42 : c'est exactement cette commande. Savoir choisir le type de clé avec -t, c'est un réflexe de base en terminal et en sécurité.",
+    "cours": "",
+    "source": "IT-Connect",
+    "url": "https://www.it-connect.fr/openssh-ssh-keygen-ed25519-ecdsa-p384/",
+    "schemas": [
+      {
+        "type": "dates",
+        "titre": "Ce qui a changé",
+        "items": [
+          {
+            "date": "Octobre 2023",
+            "t": "Ed25519 par défaut",
+            "ton": "neutre"
+          },
+          {
+            "date": "2 décembre",
+            "t": "Appel de la NSA",
+            "ton": "neutre"
+          },
+          {
+            "date": "3 décembre",
+            "t": "P-384 dans la version dev",
+            "ton": "cible"
+          },
+          {
+            "date": "Prochaine",
+            "t": "Arrivée en version stable",
+            "ton": "neutre"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Pour tes clés SSH",
+        "items": [
+          "Tes clés Ed25519 actuelles restent valables, inutile de les refaire",
+          "Choisis le type toi-même : ssh-keygen -t ed25519 ou -t ecdsa",
+          "Ne partage jamais ta clé privée, seulement le fichier .pub"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-08-telegram-vocal",
+    "date": "2026-12-08",
+    "ts": "2026-12-08T11:44:55+01:00",
+    "cat": "Cyber",
+    "theme": "faille",
+    "importance": 2,
+    "titre": "Telegram : un message vocal piégé",
+    "resume": "Le 7 décembre, le chercheur Kirill Firsov (FearsOff) a révélé une faille dans Telegram : un message vocal piégé permettait de lancer du code choisi par le pirate sur l'appareil. Il suffisait que la victime appuie sur « Lecture », et toutes les plateformes étaient concernées avec une version vulnérable.\n\nSelon Pavel Durov, le patron de Telegram, le bug venait de FFmpeg, la bibliothèque libre qui décode l'audio et la vidéo, corrigée cet été dans FFmpeg 8.1.2. Telegram dit que le correctif est déjà en place. Aucune attaque réelle n'a été signalée.",
+    "pourquoi": "FFmpeg est écrit en C : un fichier audio mal formé qui fait déborder la mémoire, c'est le genre d'erreur que tu apprendras à éviter à la Piscine. Et ça montre qu'une seule bibliothèque partagée par plein d'applis peut toutes les exposer.",
+    "cours": "",
+    "source": "IT-Connect",
+    "url": "https://www.it-connect.fr/telegram-faille-rce-message-vocal-ffmpeg/",
+    "schemas": [
+      {
+        "type": "chaine",
+        "titre": "Comment l'attaque marchait",
+        "etapes": [
+          {
+            "t": "Vocal piégé envoyé",
+            "d": "Par le pirate, sur Telegram",
+            "ton": "attaque"
+          },
+          {
+            "t": "La victime clique sur Lecture",
+            "d": "Pas d'attaque sans ce clic",
+            "ton": "cible"
+          },
+          {
+            "t": "FFmpeg décode le son",
+            "d": "Le bug se déclenche",
+            "ton": "attaque"
+          },
+          {
+            "t": "Code lancé sur l'appareil",
+            "d": "Vol de données possible",
+            "ton": "attaque"
+          },
+          {
+            "t": "Correctif déjà en place",
+            "d": "FFmpeg 8.1.2 et Telegram à jour",
+            "ton": "defense"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-08-munich-re",
+    "date": "2026-12-08",
+    "ts": "2026-12-08T11:44:55+01:00",
+    "cat": "Cyber",
+    "theme": "intrusion",
+    "importance": 2,
+    "titre": "Munich Re coupe ses systèmes après une attaque",
+    "resume": "Le réassureur allemand Munich Re, l'assureur des assureurs, a détecté la semaine dernière des cyberattaques contre plusieurs sociétés du groupe. Par précaution, il a coupé dans le monde entier ses systèmes reliés à Internet, y compris chez l'assureur ERGO et le gestionnaire MEAG.\n\nDepuis le 7 décembre, il les rallume petit à petit, les plus importants d'abord, sans date de retour complet. Munich Re cherche à savoir si des données de clients sont sorties. On ne sait pas encore qui a attaqué.",
+    "pourquoi": "Couper tout ce qui touche Internet, puis redémarrer étape par étape, c'est la réponse à incident que font les équipes de défense. C'est le métier de ceux qui contrent une attaque en cours.",
+    "cours": "",
+    "source": "Reuters via Global Banking & Finance Review",
+    "url": "https://www.globalbankingandfinance.com/munich-re-bringing-services-online-cyberattack/",
+    "schemas": [
+      {
+        "type": "cibles",
+        "titre": "Ce qui a été coupé",
+        "centre": {
+          "t": "Munich Re",
+          "d": "Attaques la semaine dernière",
+          "ton": "attaque"
+        },
+        "autour": [
+          {
+            "t": "Munich Re",
+            "d": "Réassurance"
+          },
+          {
+            "t": "ERGO",
+            "d": "Assurance, ventes en ligne"
+          },
+          {
+            "t": "MEAG",
+            "d": "Gestion d'actifs"
+          },
+          {
+            "t": "Données clients",
+            "d": "Fuite en cours de vérification"
+          }
+        ]
+      },
+      {
+        "type": "chaine",
+        "titre": "La réponse à l'incident",
+        "etapes": [
+          {
+            "t": "Attaques détectées",
+            "d": "Plusieurs sociétés du groupe",
+            "ton": "attaque"
+          },
+          {
+            "t": "Systèmes coupés",
+            "d": "Tout ce qui touche Internet",
+            "ton": "defense"
+          },
+          {
+            "t": "Enquête et autorités",
+            "d": "Des données sont-elles sorties ?",
+            "ton": "neutre"
+          },
+          {
+            "t": "Redémarrage par étapes",
+            "d": "Depuis le 7 décembre",
+            "ton": "defense"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-08-android-automotive",
     "date": "2026-12-08",
     "ts": "2026-12-08T07:43:10+01:00",
