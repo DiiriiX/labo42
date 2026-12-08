@@ -1,5 +1,111 @@
 [
   {
+    "id": "2026-12-08-patch-tuesday",
+    "date": "2026-12-08",
+    "ts": "2026-12-08T22:44:06+01:00",
+    "cat": "Cyber",
+    "theme": "maj",
+    "importance": 2,
+    "titre": "Windows : plus de 1 300 failles corrigées",
+    "resume": "Microsoft a publié le 8 décembre son dernier « Patch Tuesday » de 2026, la grosse mise à jour de sécurité mensuelle. Selon Tenable, elle corrige 1 323 failles dans 293 produits (Windows, Office, SQL Server, Hyper-V…), dont 102 jugées critiques.\n\nDeux failles étaient déjà connues du public avant le correctif : l'une dans Entra Connect Sync, l'autre dans le Narrateur de Windows. Les deux permettent d'obtenir plus de droits sur la machine. Le mois précédent, Microsoft en avait corrigé 1 093.",
+    "pourquoi": "Près de la moitié de ces failles sont des « élévations de privilèges » : un programme déjà présent sur la machine devient administrateur, souvent à cause d'erreurs mémoire comme celles qu'on peut faire en C. Le bon réflexe reste simple : installer les mises à jour dès qu'elles sortent.",
+    "cours": "",
+    "source": "Tenable (via Security Boulevard)",
+    "url": "https://securityboulevard.com/2026/12/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693/",
+    "schemas": [
+      {
+        "type": "chiffres",
+        "titre": "Le Patch Tuesday de décembre",
+        "items": [
+          {
+            "n": "1 323",
+            "t": "failles corrigées",
+            "ton": "defense"
+          },
+          {
+            "n": "102",
+            "t": "failles critiques",
+            "ton": "attaque"
+          },
+          {
+            "n": "42,6 %",
+            "t": "élévations de privilèges",
+            "ton": "attaque"
+          },
+          {
+            "n": "293",
+            "t": "produits concernés",
+            "ton": "cible"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Les bons réflexes",
+        "items": [
+          "Lancer Windows Update et redémarrer l'ordinateur",
+          "Mettre aussi à jour Office et les autres logiciels Microsoft",
+          "Ne pas repousser les mises à jour de sécurité pendant des semaines"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-08-familywall",
+    "date": "2026-12-08",
+    "ts": "2026-12-08T22:44:06+01:00",
+    "cat": "Cyber",
+    "theme": "fuite",
+    "importance": 2,
+    "titre": "FamilyWall : 14 millions de comptes revendiqués",
+    "resume": "Le groupe de pirates « Kotik » affirme avoir volé les données de plus de 14,3 millions d'utilisateurs de FamilyWall, une appli française d'organisation familiale (agenda, listes, partage de photos). Il annonce 8,2 Go de fichiers et a publié des extraits, dont certains concernent des enfants.\n\nNoms, e-mails, téléphones, adresses, dates de naissance et liens vers des photos figureraient dans le lot. Ces extraits ne prouvent pas que tout est authentique, et rien ne montre que les positions GPS ou les conversations ont été touchées. L'entreprise n'a pas encore réagi.",
+    "pourquoi": "C'est un cas typique de « revendication » : en cybersécurité, on apprend à vérifier une fuite avant d'y croire, en analysant les échantillons. Si ta famille utilise FamilyWall, méfie-toi des messages qui reprendraient vos vraies infos pour paraître crédibles (phishing).",
+    "cours": "",
+    "source": "Cyberattaque.org",
+    "url": "https://www.cyberattaque.org/familywall-143-millions-de-parents-et-leurs-enfants-revendiques/",
+    "schemas": [
+      {
+        "type": "cibles",
+        "titre": "Les données revendiquées",
+        "centre": {
+          "t": "Appli FamilyWall",
+          "d": "Revendiqué par Kotik, non confirmé",
+          "ton": "attaque"
+        },
+        "autour": [
+          {
+            "t": "Noms et prénoms"
+          },
+          {
+            "t": "E-mails et téléphones"
+          },
+          {
+            "t": "Adresses postales"
+          },
+          {
+            "t": "Dates de naissance"
+          },
+          {
+            "t": "Liens vers des photos"
+          },
+          {
+            "t": "Données d'enfants"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Les bons réflexes",
+        "items": [
+          "Se méfier des e-mails ou SMS qui citent la famille ou l'appli",
+          "Changer le mot de passe FamilyWall s'il sert ailleurs",
+          "Activer la double authentification quand elle existe",
+          "Vérifier son adresse e-mail sur haveibeenpwned.com"
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-08-ol-supporters",
     "date": "2026-12-08",
     "ts": "2026-12-08T19:42:52+01:00",
