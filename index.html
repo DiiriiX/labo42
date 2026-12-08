@@ -1032,10 +1032,10 @@ const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
 
 const PHASES=[
 {n:'S’équiper',w:'Maintenant · 1 semaine',gate:'Créer, compiler, exécuter et pousser un fichier C sur GitHub, sans aide',tasks:[
-['p0a','Installer Linux, ou WSL sous Windows'],['p0b','Installer VS Code et Git'],['p0c','Créer un compte GitHub et le dépôt « apprentissage »'],['p0d','Faire vimtutor une fois (30 min)'],['p0e','Faire le test de 20 minutes du plan et envoyer ton code à Claude'],['p0f','OverTheWire Bandit, niveaux 0 à 5','https://overthewire.org/wargames/bandit/'],['p0g','Learn Git Branching, section Introduction','https://learngitbranching.js.org/?locale=fr_FR'],['p0h','Demander au prof de NSI une équipe pour Passe ton hack d’abord']]},
+['p0a','Installer Linux, ou WSL sous Windows'],['p0b','Installer VS Code et Git'],['p0c','Créer un compte GitHub et le dépôt « apprentissage »'],['p0d','Faire vimtutor une fois (30 min)'],['p0e','Faire le test de 20 minutes du plan et envoyer ton code à Claude'],['p0f','OverTheWire Bandit, niveaux 0 à 5','https://overthewire.org/wargames/bandit/'],['p0g','Learn Git Branching, section Introduction','https://learngitbranching.js.org/?locale=fr_FR']]},
 {n:'C et terminal',w:'Déc. 2026 à févr. 2027',gate:'ft_strlen, ft_strcmp, ft_putnbr et ft_atoi en moins d’une heure, sans internet ni IA',tasks:[
 ['ex1','ft_print_alphabet : l’alphabet en minuscules',0,'Dix premiers exercices (write et while uniquement)'],['ex2','ft_print_numbers : les chiffres de 0 à 9'],['ex3','ft_is_negative : affiche N ou P'],['ex4','ft_swap(int *a, int *b) : échange deux entiers'],['ex5','ft_strlen : longueur d’une chaîne'],['ex6','ft_putstr : affiche une chaîne'],['ex7','ft_rev_int_tab : inverse un tableau sur place'],['ex8','ft_strcmp : comme la vraie strcmp'],['ex9','ft_putnbr : tout int, y compris -2147483648'],['ex10','ft_atoi : espaces, signes, chiffres'],
-['p1a','CS50x, semaine 1 (le C)','https://cs50.harvard.edu/x/','Cours et plateformes'],['p1b','CS50x, semaine 2'],['p1c','France-IOI, niveau 1','https://www.france-ioi.org/'],['p1d','Bandit, niveaux 6 à 10'],['p1e','Questionnaire Prologin envoyé (avant le 23 janvier)','https://concours.prologin.org/'],['p1f','Passe ton hack d’abord (18 janv. au 5 févr.)'],['p1g','Automate the Boring Stuff : bases de Python, une séance par semaine','https://automatetheboringstuff.com/'],
+['p1a','CS50x, semaine 1 (le C)','https://cs50.harvard.edu/x/','Cours et plateformes'],['p1b','CS50x, semaine 2'],['p1c','France-IOI, niveau 1','https://www.france-ioi.org/'],['p1d','Bandit, niveaux 6 à 10'],['p1e','Questionnaire Prologin envoyé (avant le 23 janvier)','https://concours.prologin.org/'],['p1g','Automate the Boring Stuff : bases de Python, une séance par semaine','https://automatetheboringstuff.com/'],
 ['P1','Projet P1 : afficheur hexadécimal',0,'Projets'],['P2','Projet P2 : jeu de la vie']]},
 {n:'Mémoire et algorithmes',w:'Mars à mai 2027',gate:'Une liste chaînée sans fuite mémoire selon valgrind, et la pile et le tas expliqués',tasks:[
 ['p2a','CS50x, semaine 3',0,'Cours et plateformes'],['p2b','CS50x, semaine 4'],['p2c','CS50x, semaine 5'],['p2d','France-IOI, niveau 2'],['p2e','France-IOI, niveau 3'],['p2f','Bandit jusqu’au niveau 20'],['p2g','Python : fonctions, listes, dictionnaires, fichiers, modules'],
@@ -1064,13 +1064,13 @@ const ST={todo:'À faire',doing:'En cours',done:'Terminé'};
 const PLAN={cours:[['2 h','1 h de Python, 30 min de lecture de code, 30 min de bilan'],['45 min','Exercices de C (France-IOI ou CS50)'],['45 min','Terminal et Git (Bandit)'],['1 h 30','Projet en cours'],['45 min','Exercices de C'],['Repos','Seulement 10 min de fiches (Apprendre › Réviser)'],['3 h','2 h de projet, 1 h de cours CS50']],
 vacances:[['30 min','Bilan de la semaine'],['4 h','2 h de notion et d’exercices, 2 h de projet'],['4 h','2 h de notion et d’exercices, 2 h de projet'],['4 h','2 h de notion et d’exercices, 2 h de projet'],['4 h','2 h de notion et d’exercices, 2 h de projet'],['4 h','2 h de notion et d’exercices, 2 h de projet'],['2 h','Python ou exploration d’un domaine']]};
 
-const DATES=[['2027-01-18','Début de Passe ton hack d’abord','En équipe, inscription par ton lycée'],['2027-01-23','Fin de la qualification Prologin','Questionnaire en ligne'],['2027-02-05','Fin de Passe ton hack d’abord','']];
+const DATES=[['2027-01-23','Fin de la qualification Prologin','Questionnaire en ligne']];
 const LATER=[['Janv. à juin','Check-in à 42 Lyon','Un samedi par mois, à réserver'],['Été 2027','Piscine','Juillet, août ou septembre']];
 
 const RES=[
 ['Ton plan',[['Plan d’apprentissage détaillé','https://claude.ai/artifact/AxXLvCXGy79vDeQ7YtSjHm','Le document complet, avec toutes les explications']]],
 ['À utiliser maintenant',[['CS50x (Harvard)','https://cs50.harvard.edu/x/','Le meilleur cours d’introduction gratuit, commence par le C'],['France-IOI','https://www.france-ioi.org/','Algorithmique progressive en français'],['OverTheWire Bandit','https://overthewire.org/wargames/bandit/','Le terminal Linux sous forme de jeu'],['Learn Git Branching','https://learngitbranching.js.org/?locale=fr_FR','Git visualisé et interactif, en français'],['Automate the Boring Stuff','https://automatetheboringstuff.com/','Python appliqué, gratuit en ligne']]],
-['Compétitions',[['Prologin','https://concours.prologin.org/','Qualification jusqu’au 23 janvier 2027'],['Passe ton hack d’abord','https://eduscol.education.fr/3679/education-et-cybersecurite','Challenge cyber des lycéens, du 18 janvier au 5 février 2027'],['France Cybersecurity Challenge','https://cyber.gouv.fr/france-cybersecurity-challenge','Le CTF de l’ANSSI chaque printemps, 14-25 ans']]],
+['Compétitions',[['Prologin','https://concours.prologin.org/','Qualification jusqu’au 23 janvier 2027'],['France Cybersecurity Challenge','https://cyber.gouv.fr/france-cybersecurity-challenge','Le CTF de l’ANSSI chaque printemps, 14-25 ans']]],
 ['Références',[['Beej’s Guide to C','https://beej.us/guide/bgc/','Tutoriel C gratuit et à jour'],['cppreference, partie C','https://en.cppreference.com/w/c','Référence de la bibliothèque standard'],['Documentation Python','https://docs.python.org/fr/3/','En français, avec le tutoriel officiel'],['Pro Git','https://git-scm.com/book/fr/v2','Le livre de Git, en français'],['Norminette','https://github.com/42School/norminette','Le vérificateur de style de 42']]],
 ['Plus tard',[['The Missing Semester (MIT)','https://missing.csail.mit.edu/','Les outils du développeur'],['Root-Me','https://www.root-me.org/','Challenges de sécurité, français et gratuit'],['Exercism','https://exercism.org/','Exercices avec retours de mentors'],['Nand to Tetris','https://www.nand2tetris.org/','Construire un ordinateur de zéro'],['Neural Networks: Zero to Hero','https://karpathy.ai/zero-to-hero.html','Des réseaux de neurones en code'],['raylib','https://www.raylib.com/','Bibliothèque de jeu en C'],['Godot','https://godotengine.org/','Moteur de jeu libre et gratuit'],['Wokwi','https://wokwi.com/','Simulateur Arduino et ESP32']]]];
 
@@ -2885,6 +2885,72 @@ PJF.splice(4,0,['cyber','Cyber']);
 ROUTES.splice(5,1,['Route Cyber','La sécurité informatique, légalement, du terminal jusqu’à l’exploitation.',['P64','P63','P3','P69','P8','P65','P66','P67','P7','P68','P62','P15','P70']]);
 ROUTES.splice(1,0,['Route 100 % C','Uniquement du C, du plus simple au plus dur.',['P54','P52','P41','P53','P6','P1','P2','P55','P44','P56','P43','P42','P57','P58','P59','P4','P60','P46','P45','P11','P51','P62','P18','P61','P9','P14','P70','P21','P23']]);
 
+/* Côté cybersécurité : guide (tutos + exercices) et projets d'automatisation.
+   Tout se fait LÉGALEMENT : sur ton propre labo, ou sur des plateformes faites pour ça. */
+
+LANGS.push({k:'cyber',n:'Cybersécurité (éthique)',c:'#ff5f6d',
+what:'La cybersécurité, c’est comprendre comment les systèmes se font attaquer pour mieux les défendre. Le « piratage éthique » (ou test d’intrusion) consiste à chercher des failles avec autorisation, pour les corriger. La règle unique, tout le temps : tu ne touches qu’à TES machines, ou à des cibles faites pour l’entraînement.',
+why:'C’est une spécialité possible à 42, et il existe des concours pour les jeunes (France Cybersecurity Challenge de l’ANSSI, 14-25 ans). Les bases sont les mêmes que celles que tu apprends déjà : terminal, réseau, C et Python. Et un bon défenseur doit comprendre l’attaque.',
+setup:['La règle d’or : n’analyse et n’attaque QUE ce qui t’appartient, ou une cible prévue pour l’entraînement. Sans autorisation écrite, c’est un délit puni par la loi (en France, articles 323-1 et suivants du code pénal).','Monte un labo à toi avec VirtualBox : une VM « attaquante » (Kali Linux) et une VM-cible volontairement vulnérable (Metasploitable 2, ou une image de VulnHub), reliées par un réseau privé « hôte uniquement ».','Ou crée un compte sur une plateforme légale qui fournit les cibles : TryHackMe, Hack The Box, Root-Me (en français), picoCTF.','Ne publie jamais une solution, un mot de passe de niveau ou un « flag ».'],
+ex:'# Vérifier si un port est ouvert — sur TA machine (localhost)\nimport socket\n\ncible = "127.0.0.1"   # ta machine, ou une VM de TON labo\ns = socket.socket()\ns.settimeout(0.5)\nif s.connect_ex((cible, 22)) == 0:\n    print("port 22 ouvert")\ns.close()',
+st:[['Le terrain : terminal et Linux','Un attaquant comme un défenseur vit dans le terminal. Sois parfaitement à l’aise avec les commandes, les droits et SSH.','Fais OverTheWire Bandit (projet P64) et la salle « Linux Fundamentals » de TryHackMe.'],
+['Comprendre le réseau','IP, ports, TCP, HTTP, DNS : on ne sécurise bien que ce qu’on comprend. Observe de vrais échanges.','Analyse ton propre trafic avec Wireshark (projet P69), puis la salle « Introductory Networking » de TryHackMe.'],
+['La reconnaissance','Avant tout, on découvre : quelles machines sont allumées, quels ports sont ouverts, quels services tournent. C’est la base, légale sur ton labo.','Scanne TA VM-cible avec nmap, puis recode ce scan toi-même (projets P8 et P71).'],
+['Les failles web','Beaucoup d’attaques passent par le web : injection SQL, XSS. Apprends-les sur des sites faits pour ça, puis corrige-les chez toi.','Fais les labos « Apprentice » de la PortSwigger Web Security Academy (projet P68).'],
+['La cryptographie','Chiffrement, hachage, mots de passe : comprends ce qui protège les données, et pourquoi un mauvais usage casse tout.','Code César et Vigenère et leur casseur (P63), puis ton propre SHA-256 (P62).'],
+['L’exploitation (bases)','Comment un bug mémoire devient une faille. À faire uniquement sur ton propre programme, dans ta VM.','Observe un débordement de tampon avec gdb (projet P70), puis les salles « Buffer Overflow » de TryHackMe.'],
+['La défense (blue team)','L’autre moitié du métier : détecter et bloquer. C’est là que l’automatisation en Python et C compte le plus.','Fais le détecteur d’intrusion (P15), le vérificateur d’intégrité (P67) et la surveillance automatisée (P72).'],
+['Les CTF : s’entraîner pour de vrai','Les « Capture The Flag » sont des défis légaux : tu trouves un flag caché dans un programme, un site ou une capture réseau.','Fais 10 défis sur Root-Me et 10 sur picoCTF (projet P65), puis vise le France Cybersecurity Challenge.']],
+yt:[['rrB13utjYV4','Linux in 100 Seconds','Fireship','en'],['t9EX2RAUoTU','Write a port scanner in Python in 5 minutes','Infosec Institute','en']],
+res:[['TryHackMe : parcours guidés pour débutants','https://tryhackme.com/','Des salles pas à pas, cibles légales fournies'],['Root-Me (en français)','https://www.root-me.org/','Centaines de défis classés par thème'],['picoCTF','https://picoctf.org/','CTF créé par l’université Carnegie Mellon pour les débutants'],['Hack The Box Academy','https://academy.hackthebox.com/','Modules théorie + pratique'],['France Cybersecurity Challenge (ANSSI)','https://cyber.gouv.fr/france-cybersecurity-challenge','Le concours officiel, 14-25 ans'],['Le livre de référence de Nmap','https://nmap.org/book/','Tout sur le scan réseau, en détail'],['OWASP Top 10','https://owasp.org/www-project-top-ten/','Les 10 failles web les plus courantes']],
+tr:['Scanner ou attaquer une machine qui n’est pas à toi, sans autorisation écrite, est illégal — même « pour voir ». Reste sur ton labo ou sur les plateformes prévues.','Un VPN ou un pseudo ne te rend pas anonyme ni au-dessus de la loi.','Ne lance jamais un outil téléchargé sans comprendre ce qu’il fait.','Ne publie jamais un flag, un mot de passe de niveau ou la solution d’un défi.','Garde tes VM vulnérables sur un réseau « hôte uniquement », jamais exposées à internet.'],
+pj:['P64','P69','P8','P71','P68','P63','P62','P70','P15','P67','P72','P65','P66']});
+
+PJ.push(
+{id:'P71',t:'Boîte à outils de reconnaissance réseau (sur ton labo)',lv:'Intermédiaire',d:3,dom:'Cybersécurité, automatisation',lg:'Python, puis C',f:['py','c','cyber'],h:'15 h',
+pitch:'Automatiser la découverte d’un réseau : machines allumées, ports ouverts, services — uniquement sur ton propre labo.',
+ctx:'La première étape d’un test d’intrusion est la reconnaissance : savoir ce qui existe sur le réseau. Tu automatises ça en Python — balayage des machines, scan des ports, lecture des bannières de service — puis tu recodes le cœur en C. Tout se passe dans TON labo : des VM que tu as créées, ou une VM volontairement vulnérable (Metasploitable, VulnHub), sur un réseau privé.',
+ob:['Balayage d’hôtes : quelles adresses du sous-réseau répondent','Scan des ports d’une machine, en parallèle (threads) pour aller vite','Lecture de la bannière de service quand il y en a une (version du serveur)','Rapport clair : par machine, les ports ouverts et les services','Comparaison de tes résultats avec nmap','Le cœur du scanner réécrit en C'],
+bo:['Détecter le système d’exploitation à partir des indices réseau','Exporter le rapport en JSON','Planifier un scan de ton labo chaque jour (cron) et signaler les changements'],
+rg:['UNIQUEMENT sur ton propre labo (tes VM) ou une cible prévue pour l’entraînement. Scanner le réseau d’autrui sans autorisation écrite est un délit.','Python (`socket`, `concurrent.futures`), puis C (`socket` POSIX)','Garde tes VM sur un réseau « hôte uniquement »'],
+nt:[['r1',3],['r2',2],['y3',3],['c13',2],['s2',1]],pre:['P8'],
+et:[['Monter le labo','Installe VirtualBox, une VM Kali et une VM-cible vulnérable, sur un réseau « hôte uniquement ».',['Metasploitable 2 est fait exprès pour s’entraîner légalement.','Note l’adresse IP de chaque VM : elles se parlent entre elles, pas vers internet.']],
+['Balayer les hôtes','Trouve quelles adresses du sous-réseau répondent.',['Teste une connexion sur un port courant, ou envoie un ping, pour chaque adresse de 1 à 254.','Lance les tests en parallèle, sinon c’est très long.']],
+['Scanner les ports','Pour une machine, teste une plage de ports (réutilise le projet P8).',['`concurrent.futures.ThreadPoolExecutor` pour la vitesse.','Un délai court avec `settimeout` évite d’attendre les ports fermés.']],
+['Lire les bannières','Beaucoup de services se présentent dès la connexion : lis les premiers octets.',['SSH et les serveurs web annoncent souvent leur version.','Compare avec `nmap -sV` sur la même VM : tu dois retrouver les mêmes services.']],
+['Le rapport et le C','Assemble un rapport par machine, puis réécris le scanner de ports en C.',['La version C utilise `socket`, `connect` et `select` — bon entraînement pour le réseau en C.']]],
+yt:[['t9EX2RAUoTU','Write a port scanner in Python in 5 minutes','Infosec Institute','en']],q:'network reconnaissance python nmap lab',
+res:[['Le livre de Nmap','https://nmap.org/book/','La référence du scan réseau'],['Metasploitable 2 (cible d’entraînement légale)','https://docs.rapid7.com/metasploit/metasploitable-2/'],['socket (documentation Python en français)','https://docs.python.org/fr/3/library/socket.html']],
+fx:[['Labo','Tes VM sur un réseau privé.'],['Balayage','Quelles adresses répondent ?'],['Ports','Pour chaque machine, quels ports sont ouverts ?'],['Bannières','Quel service, quelle version ?'],['Rapport','Un bilan par machine.'],['nmap','On compare pour vérifier.']],
+vis:{k:'term',l:['$ python3 recon.py 192.168.56.0/24','192.168.56.101 actif','  22/tcp   ouvert  ssh    OpenSSH 4.7p1','  80/tcp   ouvert  http   Apache 2.2.8','  3306/tcp ouvert  mysql  MySQL 5.0.51a','Scan du labo terminé (1 machine, 3 ports).']},
+nx:'Passe à la défense : surveiller et automatiser un rapport (P72), ou au détecteur d’intrusion (P15).'},
+
+{id:'P72',t:'Automatiser ta défense : surveillance et rapport',lv:'Intermédiaire',d:3,dom:'Cybersécurité, automatisation',lg:'Python, puis C',f:['py','c','cyber'],h:'15 h',
+pitch:'Un programme qui surveille ta machine, repère les signes d’intrusion et t’envoie un rapport, tout seul.',
+ctx:'Côté défense, l’important est d’automatiser : une machine surveille mieux que toi, sans jamais se fatiguer. Tu écris un gardien pour TA machine (ou ta VM) : il vérifie que tes fichiers n’ont pas changé, surveille les tentatives de connexion ratées, et produit un rapport quotidien. Python pour la logique, cron pour l’automatisation, et le calcul d’empreinte réécrit en C.',
+ob:['Vérification d’intégrité : alerte si un fichier surveillé change (réutilise le projet P67)','Surveillance des connexions : repère les tentatives SSH ratées répétées dans les journaux','Rapport quotidien : fichiers modifiés, tentatives suspectes, résumé','Exécution automatique chaque jour avec cron','Le calcul d’empreinte (SHA-256) appelé depuis ton programme en C'],
+bo:['Alerte immédiate (notification ou message) au-delà d’un seuil','Tableau de bord web local avec l’historique','Détecter aussi les nouveaux programmes qui démarrent au boot'],
+rg:['UNIQUEMENT sur ta machine ou ta VM.','Python (bibliothèque standard, `hashlib`), cron, et C pour le hachage','Les journaux système se lisent souvent avec les droits administrateur : travaille sur ta propre machine'],
+nt:[['s1',2],['s3',1],['y3',3],['y4',3],['c13',2]],pre:['P67'],
+et:[['Reprendre l’intégrité','Repars du vérificateur d’intégrité (P67) : il détecte les fichiers modifiés.',['Garde la base d’empreintes dans un fichier à part.']],
+['Lire les journaux','Repère dans le journal d’authentification les tentatives de connexion ratées.',['Sous Linux, cherche les lignes « Failed password » ; compte-les par adresse.','Lis le fichier ligne par ligne, sans tout charger en mémoire.']],
+['Repérer les abus','Signale une adresse qui rate beaucoup de connexions en peu de temps.',['Un dictionnaire adresse → nombre de tentatives, et un seuil.']],
+['Le rapport','Assemble un rapport : fichiers modifiés, adresses suspectes, résumé daté.',['Écris-le dans un fichier, et affiche l’essentiel dans le terminal.']],
+['Automatiser et le C','Lance le gardien chaque jour avec cron, et fais calculer les empreintes par ton programme C (P62).',['`crontab -e`, puis une ligne pour l’exécuter chaque matin.','Appeler ton binaire C depuis Python : `subprocess.run`.']]],
+yt:[],q:'python security automation log monitoring cron',
+res:[['hashlib (documentation en français)','https://docs.python.org/fr/3/library/hashlib.html'],['crontab (manuel)','https://man7.org/linux/man-pages/man5/crontab.5.html'],['subprocess (documentation en français)','https://docs.python.org/fr/3/library/subprocess.html']],
+fx:[['cron','Chaque matin, le gardien se lance.'],['Intégrité','Il recalcule les empreintes et compare.'],['Journaux','Il compte les connexions ratées.'],['Analyse','Trop de tentatives d’une même adresse ? Suspect.'],['Rapport','Il écrit un bilan daté.'],['C','Le hachage, le plus lourd, est fait en C.']],
+vis:{k:'term',l:['$ python3 gardien.py --rapport','=== Rapport du 8 déc. 2026 ===','Fichiers modifiés : 1','  MODIFIÉ  /etc/hosts','Connexions ratées : 212 depuis 192.168.56.50','  → adresse signalée','Prochaine exécution automatique : demain 7 h']},
+nx:'À 42, la branche cybersécurité et le France Cybersecurity Challenge prolongent tout ça.'}
+);
+
+/* liens dans les parcours */
+(function(){var c=ROUTES.find(function(r){return r[0]==='Route Cyber'});if(c){var a=c[2];
+ if(a.indexOf('P71')<0)a.splice(a.indexOf('P8')+1,0,'P71');
+ if(a.indexOf('P72')<0)a.splice(a.indexOf('P67')+1,0,'P72');}
+ var py=ROUTES.find(function(r){return r[0]==='Route Python'});if(py&&py[2].indexOf('P71')<0)py[2].push('P71','P72');
+})();
+
 
 /* ---------- état local ---------- */
 const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours',notif:{},login:''},moul:{},act:{},defi:{},gel:{n:1,used:[],last:''},srs:{},hints:{},quiz:{},term:{},exams:[],old:[],updated:''});
@@ -3330,6 +3396,7 @@ const HUB=[
  ['memo','Aide-mémoire','Les commandes et les règles à connaître par cœur.',()=>''],
  ['langages?l=malloc','Apprendre malloc','La mémoire dynamique en C : malloc, free, chaînes, tableaux, fuites avec valgrind.',()=>''],
  ['langages?l=raylib','Apprendre raylib','Faire des jeux en C pur : fenêtre, dessin, clavier, collisions, sons.',()=>''],
+ ['langages?l=cyber','Cybersécurité éthique','Scan réseau, failles web, crypto, exploitation et défense — légalement, relié aux projets.',()=>'nouveau'],
  ['langages','Langages','Comment apprendre le C, le terminal, Git, Python, le web et SQL : étapes, vidéos et cours gratuits.',()=>LANGS.length+' guides'],
  ['glossaire','Glossaire','Les mots du C, du terminal et de 42, expliqués simplement.',()=>GLOSS.length+' mots']]],
 ['s’informer',[

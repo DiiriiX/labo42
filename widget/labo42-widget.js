@@ -3,7 +3,7 @@
 // il se met à jour tout seul quand l'appli évolue. Rien à modifier ici.
 const PLAN = {"cours": [["2 h", "1 h de Python, 30 min de lecture de code, 30 min de bilan"], ["45 min", "Exercices de C (France-IOI ou CS50)"], ["45 min", "Terminal et Git (Bandit)"], ["1 h 30", "Projet en cours"], ["45 min", "Exercices de C"], ["Repos", "Seulement 10 min de fiches (Apprendre › Réviser)"], ["3 h", "2 h de projet, 1 h de cours CS50"]], "vacances": [["30 min", "Bilan de la semaine"], ["4 h", "2 h de notion et d’exercices, 2 h de projet"], ["4 h", "2 h de notion et d’exercices, 2 h de projet"], ["4 h", "2 h de notion et d’exercices, 2 h de projet"], ["4 h", "2 h de notion et d’exercices, 2 h de projet"], ["4 h", "2 h de notion et d’exercices, 2 h de projet"], ["2 h", "Python ou exploration d’un domaine"]]};
 const EXOS = [["ex1", "ft_print_alphabet"], ["ex2", "ft_print_numbers"], ["ex3", "ft_is_negative"], ["ex4", "ft_swap"], ["ex5", "ft_strlen"], ["ex6", "ft_putstr"], ["ex7", "ft_rev_int_tab"], ["ex8", "ft_strcmp"], ["ex9", "ft_putnbr"], ["ex10", "ft_atoi"]];
-const DATES = [["2027-01-18", "Début de Passe ton hack d’abord", "En équipe, inscription par ton lycée"], ["2027-01-23", "Fin de la qualification Prologin", "Questionnaire en ligne"], ["2027-02-05", "Fin de Passe ton hack d’abord", ""]];
+const DATES = [["2027-01-23", "Fin de la qualification Prologin", "Questionnaire en ligne"]];
 const KEY = "labo42.widget";
 const C = {bg: "#0b0e0c", card: "#111712", ink: "#d6e2d8", mute: "#84998c", line: "#233128", acc: "#4ade80", y: "#e5c07b", r: "#f07178"};
 const LV = ["#151c17", "#0e4429", "#006d32", "#26a641", "#39d353"];
