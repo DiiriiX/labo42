@@ -439,7 +439,7 @@ ol.setup{margin:10px 0;padding-left:20px}ol.setup li{margin-bottom:12px;font-siz
 <section class="view" id="v-langages">
   <nav class="sub" data-g="parcours" aria-label="Parcours"></nav>
   <h2 class="h2">langages</h2>
-  <p class="lead">Comment apprendre chaque langage : à quoi il sert, par où commencer, les étapes dans l’ordre, des vidéos et des cours gratuits.</p>
+  <p class="lead">Comment apprendre chaque langage, et deux outils clés du C (malloc et raylib) : à quoi ils servent, par où commencer, les étapes dans l’ordre, des vidéos et des cours gratuits.</p>
   <div id="lgD"></div>
 </section>
 
@@ -1536,10 +1536,10 @@ nx:'À 42, ft_printf est un projet du tronc commun.'},
 
 {id:'P4',t:'Premier jeu : Snake ou Pong',lv:'Débutant',d:2,dom:'Jeux',lg:'C + raylib',f:['c'],h:'15 h',tuto:true,
 pitch:'Ton premier jeu avec une fenêtre, des couleurs et le clavier.',
-ctx:'Ton premier vrai jeu avec une fenêtre, des couleurs et le clavier. Tu utilises raylib, une bibliothèque C simple, faite pour apprendre. Choisis Snake ou Pong, et va jusqu’au bout : écran titre, partie, écran de fin. Les vidéos sont en C++ ou en JavaScript : les idées sont les mêmes en C.',
+ctx:'Ton premier vrai jeu avec une fenêtre, des couleurs et le clavier. Tu utilises raylib, une bibliothèque C simple, faite pour apprendre. Choisis Snake ou Pong, et va jusqu’au bout : écran titre, partie, écran de fin. raylib est écrite en C : tout le projet se fait en C pur. J’ai vérifié qu’un Snake complet avec raylib compile en C99, et les jeux officiels de raylib (dont un Snake) sont écrits en C. Les vidéos sont en JavaScript ou en C++ : regarde la logique, puis écris-la en C (voir les règles).',
 ob:['Une fenêtre de 800 × 600 qui tourne à 60 images par seconde','Contrôle au clavier (flèches ou ZQSD)','Collisions : le serpent avec les murs et lui-même, ou la balle avec les raquettes','Score affiché à l’écran','Écran de fin avec « Rejouer »'],
 bo:['Meilleur score sauvegardé dans un fichier','Sons','Adversaire contrôlé par l’ordinateur (Pong)'],
-rg:['C avec raylib (suis le guide d’installation officiel)','Une structure par objet du jeu : `t_snake`, `t_ball`…','La vitesse du jeu ne dépend pas de l’ordinateur : utilise `GetFrameTime()`'],
+rg:['C pur avec raylib : pas de C++ (suis le guide d’installation dans Langages › raylib)','Une structure par objet du jeu : `t_snake`, `t_ball`… à la place des classes des tutos C++','Le corps du serpent : un tableau de positions `Vector2`, à la place du `std::deque` des tutos C++','En C, une valeur de structure s’écrit `(Vector2){1, 0}` et non `Vector2{1, 0}` comme en C++','La vitesse du jeu ne dépend pas de l’ordinateur : utilise `GetFrameTime()`'],
 nt:[['c14',2],['c5',3],['c4',3],['a4',1]],pre:['P2'],
 et:[
 ['Installer raylib','Installe raylib et affiche une fenêtre noire avec un texte.',['La boucle de base : `InitWindow`, puis `while (!WindowShouldClose())` avec `BeginDrawing` et `EndDrawing`.','Si la compilation échoue, lis le message : il manque souvent `-lraylib` à la fin de la commande.']],
@@ -1548,7 +1548,7 @@ et:[
 ['Collisions et score','Détecte les collisions et compte les points.',['`CheckCollisionRecs` compare deux rectangles.','Pour Snake, compare la tête avec chaque morceau du corps.']],
 ['Écrans et finitions','Ajoute un écran titre, un écran de fin et « Rejouer ».',['Une variable `etat` (TITRE, PARTIE, FIN) et un `if` dans la boucle principale suffisent.','Fais tester ton jeu à quelqu’un sans rien lui expliquer, et note où il bloque.']]],
 yt:[['AaGK-fj-BAM','Coding Challenge 3: The Snake Game','The Coding Train','en'],['LGqsnM_WEK4','C++ Snake game using raylib - Beginner Tutorial','Programming With Nick','en'],['VLJlTaFvHo4','Pong Game with C++ and Raylib - Beginner Tutorial','Programming With Nick','en']],q:'raylib snake game C tutorial',
-res:[['raylib : exemples','https://www.raylib.com/examples.html'],['raylib : aide-mémoire des fonctions','https://www.raylib.com/cheatsheet/cheatsheet.html']],
+res:[['raylib : exemples en C','https://www.raylib.com/examples.html'],['raylib : aide-mémoire des fonctions','https://www.raylib.com/cheatsheet/cheatsheet.html'],['Snake officiel de raylib, en C (à lire seulement après ta version)','https://github.com/raysan5/raylib-games/blob/master/classics/src/snake.c']],
 fx:[['Entrées','On lit le clavier.'],['Mise à jour','On déplace les objets selon le temps écoulé.'],['Collisions','On vérifie qui touche quoi.'],['Dessin','On efface et on redessine tout.'],['60 fois par seconde','Cette boucle tourne sans arrêt : c’est la boucle de jeu.']],
 vis:{k:'demo',n:'snake'},
 nx:'Ajoute un adversaire contrôlé par l’ordinateur, puis publie ton jeu sur itch.io.'},
@@ -2521,6 +2521,39 @@ res:[['fr.javascript.info','https://fr.javascript.info/','Le tutoriel moderne co
 tr:['Confondre `=` (affecter) et `===` (comparer).','Utiliser `var` : préfère `let` et `const`.','Oublier que `fetch` prend du temps : sans `await`, la donnée n’est pas encore là.'],
 pj:['P29','P30','P31','P34','P32','P33','P36']},
 
+{k:'malloc',n:'malloc et la mémoire',c:'#c792ea',
+what:'`malloc` réserve de la mémoire pendant que ton programme tourne, sur le tas ; `free` la rend. C’est ce qui permet de créer une chaîne ou un tableau dont tu ne connais la taille qu’à l’exécution.',
+why:'Dès les exercices sur les chaînes allouées (`ft_strdup`, `ft_range`, `ft_split`), la Piscine utilise malloc. Une fuite ou un `free` oublié fait échouer un projet : il faut le maîtriser parfaitement.',
+setup:['`#include <stdlib.h>` pour `malloc` et `free`.','Compile avec `cc -Wall -Wextra -Werror -g fichier.c`.','Pour trouver les fuites : `valgrind --leak-check=full ./a.out`, ou compile avec `-fsanitize=address`.'],
+ex:'#include <stdlib.h>\n\nint\tmain(void)\n{\n\tint\t*tab;\n\tint\ti;\n\n\ttab = malloc(sizeof(int) * 5);\n\tif (tab == NULL)\n\t\treturn (1);\n\ti = 0;\n\twhile (i < 5)\n\t{\n\t\ttab[i] = i * i;\n\t\ti++;\n\t}\n\tfree(tab);\n\treturn (0);\n}',
+st:[['Pile et tas','Une variable locale disparaît à la fin de sa fonction (la pile). Ce que tu réserves avec malloc reste jusqu’au `free` (le tas).','Explique pourquoi renvoyer l’adresse d’un tableau local est un bug.'],
+['malloc et sizeof','`malloc(sizeof(int) * n)` réserve n entiers. malloc peut échouer : vérifie toujours si le résultat vaut `NULL`.','Réserve un tableau de n entiers et remplis-le de 0 à n - 1.'],
+['free','Chaque malloc a exactement un free. On ne libère que ce qui vient de malloc, une seule fois, avec l’adresse d’origine.','Fais exprès un double free et lis le message d’erreur.'],
+['Les chaînes','Une chaîne de n lettres demande n + 1 octets : la place du `\\0`.','Écris `ft_strdup`.'],
+['Tableau de chaînes','Un `char **` : réserve d’abord le tableau de pointeurs, puis chaque chaîne. Libère dans l’ordre inverse.','Écris `ft_split` (projet P41).'],
+['Traquer les fuites','valgrind et `-fsanitize=address` montrent les fuites et les lectures hors de la zone réservée.','Oublie un free exprès et lis le rapport de valgrind.'],
+['Comment malloc marche dedans','malloc découpe de grands blocs demandés au système. Le recoder, c’est le meilleur moyen de tout comprendre.','Le projet P18 : ton propre malloc.']],
+yt:[['KJgsSFOSQv0','C Programming Tutorial for Beginners (partie sur la mémoire dynamique)','freeCodeCamp.org','en'],['sZ8GJ1TiMdk','Writing My Own Malloc in C (pour aller plus loin)','Tsoding Daily','en']],
+res:[['man 3 malloc','https://man7.org/linux/man-pages/man3/malloc.3.html','La référence officielle'],['Valgrind : démarrage rapide','https://valgrind.org/docs/manual/quick-start.html','Pour trouver tes fuites'],['Beej’s Guide to C','https://beej.us/guide/bgc/','Chapitre « Manual Memory Allocation » (en anglais)'],['OpenClassrooms : apprenez à programmer en C','https://openclassrooms.com/fr/courses/19980-apprenez-a-programmer-en-c','Chapitre sur l’allocation dynamique, en français']],
+tr:['Oublier le +1 pour le `\\0`.','Ne pas vérifier si malloc a renvoyé `NULL`.','Utiliser une zone après l’avoir libérée.','Faire `ptr++` puis `free(ptr)` : il faut libérer l’adresse d’origine.','`sizeof(ptr)` donne la taille du pointeur (8), pas celle de la zone.','Oublier les free dans les cas d’erreur, au milieu d’une fonction.'],
+pj:['P41','P43','P42','P51','P18']},
+
+{k:'raylib',n:'raylib (jeux en C)',c:'#ff6b6b',
+what:'Une bibliothèque pour faire des jeux : fenêtre, dessin, clavier, souris, sons. Elle est écrite en C et s’utilise en C pur : aucun besoin de C++.',
+why:'C’est la façon la plus simple de faire de vrais jeux en C (Snake, Pong, raycaster). Les idées sont les mêmes qu’avec la MiniLibX de 42 : boucle de jeu, événements, dessin.',
+setup:['Installe raylib avec le guide officiel de ton système (lien dans « cours gratuits »). Sous Windows 11, WSL affiche aussi les fenêtres.','Compile avec `cc main.c -o jeu -lraylib -lm`. Si l’éditeur de liens se plaint, ajoute `-lGL -lpthread -ldl -lrt -lX11`.','Inclus `#include "raylib.h"` en haut de ton fichier.'],
+ex:'#include "raylib.h"\n\nint\tmain(void)\n{\n\tInitWindow(800, 600, "Mon jeu");\n\tSetTargetFPS(60);\n\twhile (!WindowShouldClose())\n\t{\n\t\tBeginDrawing();\n\t\tClearBackground(BLACK);\n\t\tDrawText("Bonjour raylib !", 300, 280, 20, GREEN);\n\t\tEndDrawing();\n\t}\n\tCloseWindow();\n\treturn (0);\n}',
+st:[['La fenêtre et la boucle','`InitWindow`, puis une boucle `while (!WindowShouldClose())` avec `BeginDrawing` et `EndDrawing`, et `CloseWindow` à la fin.','Compile le premier programme ci-dessus.'],
+['Dessiner','`DrawRectangle`, `DrawCircle`, `DrawLine`, et les couleurs `RED`, `GREEN`… Le point (0, 0) est en haut à gauche.','Dessine un drapeau avec 3 rectangles.'],
+['Le clavier','`IsKeyDown` (touche enfoncée) et `IsKeyPressed` (vient d’être appuyée).','Déplace un carré avec les flèches.'],
+['Le temps','`GetFrameTime()` donne le temps écoulé depuis l’image précédente : multiplie tes vitesses par ce temps.','Fais avancer le carré à 200 pixels par seconde, même si les FPS changent.'],
+['Les collisions','`Rectangle` est une structure C. `CheckCollisionRecs` dit si deux rectangles se touchent.','Un carré qui change de couleur quand il touche un autre.'],
+['Texte et score','`DrawText` et `TextFormat("Score : %d", score)`.','Affiche un compteur qui augmente à chaque collision.'],
+['Images et sons','`LoadTexture` et `InitAudioDevice` avec `LoadSound`, seulement après `InitWindow`. Libère avec `UnloadTexture` et `UnloadSound`.','Ajoute un son quand le score augmente.']],
+yt:[['AaGK-fj-BAM','Coding Challenge 3: The Snake Game (en JavaScript : regarde la logique)','The Coding Train','en'],['LGqsnM_WEK4','C++ Snake game using raylib (en C++ : voir « C ou C++ ? » plus bas)','Programming With Nick','en']],
+res:[['raylib : installation (wiki officiel)','https://github.com/raysan5/raylib/wiki','Choisis la page de ton système (Linux, Windows…)'],['raylib : exemples en C','https://www.raylib.com/examples.html','Plus de 100 exemples en C, avec le code'],['raylib : aide-mémoire des fonctions','https://www.raylib.com/cheatsheet/cheatsheet.html','Toutes les fonctions sur une page'],['raylib-games : jeux classiques en C','https://github.com/raysan5/raylib-games/tree/master/classics','Snake, Tetris, Arkanoid… en C. À lire après avoir fait ta version']],
+tr:['C ou C++ ? raylib est en C. Dans un tuto C++, remplace les classes par des `struct` et des fonctions, `std::deque` par un tableau, et `Vector2{1, 0}` par `(Vector2){1, 0}`.','Dessiner en dehors de `BeginDrawing` et `EndDrawing`.','Charger une image avant `InitWindow` : le programme plante.','Lier la vitesse aux images par seconde au lieu d’utiliser `GetFrameTime()`.'],
+pj:['P4','P45','P11','P14','P19']},
 {k:'sql',n:'SQL',c:'#4fc3f7',
 what:'Le langage des bases de données : tu décris les données que tu veux, et le moteur les trouve pour toi.',
 why:'Presque toutes les applications rangent leurs données dans une base. Les bases du SQL s’apprennent en quelques soirées et servent toute la vie.',
@@ -2851,7 +2884,7 @@ function renderLangs(){const L=LANGS.find(l=>l.k===LG_CUR)||LANGS[0];
   $('#lgD').innerHTML='<div class="card"><h3>par où commencer ?</h3><p style="margin:8px 0 0">'+esc(ORDRE)+'</p></div>'+
   '<details class="card pk-met"><summary><b>La méthode qui marche pour tous les langages</b> <span class="mute">(8 règles)</span></summary><ol class="pk-mo">'+METHOD.map(m=>'<li><b>'+esc(m[0])+'.</b> '+esc(m[1])+'</li>').join('')+'</ol></details>'+
   '<div class="pk-lsel" role="group" aria-label="Choisir un langage">'+LANGS.map(l=>'<button data-lg="'+l.k+'" aria-pressed="'+(l.k===L.k)+'"><i style="background:'+l.c+'"></i>'+esc(l.n)+'</button>').join('')+'</div>'+
-  '<div class="card pk-sec pk-ls" style="border-top:3px solid '+L.c+'"><h3>'+esc(L.n.toLowerCase())+'</h3><p><b>À quoi ça sert.</b> '+inline(L.what)+'</p><p><b>Pourquoi l’apprendre.</b> '+inline(L.why)+'</p>'+
+  '<div class="card pk-sec pk-ls" style="border-top:3px solid '+L.c+'"><h3>'+esc(L.n)+'</h3><p><b>À quoi ça sert.</b> '+inline(L.what)+'</p><p><b>Pourquoi l’apprendre.</b> '+inline(L.why)+'</p>'+
   '<h4>Installer et lancer</h4><ul>'+L.setup.map(s=>'<li>'+inline(s)+'</li>').join('')+'</ul>'+
   '<h4>Ton premier programme</h4><div class="pk-code"><pre>'+esc(L.ex)+'</pre><button class="btn" data-cplg="'+L.k+'">Copier</button></div>'+
   '<h4>Les étapes dans l’ordre</h4><ol>'+L.st.map(s=>'<li><b>'+esc(s[0])+'</b><br>'+inline(s[1])+'<span class="ex">Exercice : '+inline(s[2])+'</span></li>').join('')+'</ol></div>'+
@@ -2985,6 +3018,8 @@ const HUB=[
 ['comprendre',[
  ['guides','Guides','Les marches à suivre pas à pas, avec les commandes à copier.',()=>GUIDES.length+' guides'],
  ['memo','Aide-mémoire','Les commandes et les règles à connaître par cœur.',()=>''],
+ ['langages?l=malloc','Apprendre malloc','La mémoire dynamique en C : malloc, free, chaînes, tableaux, fuites avec valgrind.',()=>''],
+ ['langages?l=raylib','Apprendre raylib','Faire des jeux en C pur : fenêtre, dessin, clavier, collisions, sons.',()=>''],
  ['langages','Langages','Comment apprendre le C, le terminal, Git, Python, le web et SQL : étapes, vidéos et cours gratuits.',()=>LANGS.length+' guides'],
  ['glossaire','Glossaire','Les mots du C, du terminal et de 42, expliqués simplement.',()=>GLOSS.length+' mots']]],
 ['s’informer',[
