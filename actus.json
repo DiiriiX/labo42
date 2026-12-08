@@ -74,7 +74,7 @@
             "ton": "attaque"
           },
           {
-            "t": "La victime clique sur Lecture",
+            "t": "La victime lance la lecture",
             "d": "Pas d'attaque sans ce clic",
             "ton": "cible"
           },
