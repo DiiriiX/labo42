@@ -1,5 +1,57 @@
 [
   {
+    "id": "2026-12-08-ol-supporters",
+    "date": "2026-12-08",
+    "ts": "2026-12-08T19:42:52+01:00",
+    "cat": "Cyber",
+    "theme": "fuite",
+    "importance": 2,
+    "titre": "OL : des données de supporters exposées",
+    "resume": "L'Olympique Lyonnais a prévenu ses supporters le 7 décembre d'une possible fuite de données. Le 25 novembre, des pirates sont entrés chez un prestataire qui gère l'appli officielle du Groupama Stadium : noms, e-mails, téléphones, adresses, dates de naissance et identifiants de billetterie ont pu être exposés.\n\nLe FC Nantes et le FC Lorient, clients du même prestataire, ont aussi alerté leurs fans. Le club dit qu'aucun mot de passe, aucune donnée bancaire ni aucun billet n'est concerné, et qu'aucune preuve de vol n'a été trouvée pour l'instant. L'accès a été bloqué et la CNIL prévenue.",
+    "pourquoi": "C'est une attaque « par le prestataire » : le club n'a pas été piraté directement, mais un sous-traitant qui avait ses données. Pour un Lyonnais, c'est aussi un rappel concret : après une fuite, les faux SMS et e-mails (phishing) sur les billets arrivent vite.",
+    "cours": "",
+    "source": "Selectra",
+    "url": "https://selectra.info/telecom/actualites/marche/olympique-lyonnais-cyberattaque-2026-supporters",
+    "schemas": [
+      {
+        "type": "cibles",
+        "titre": "Les données peut-être exposées",
+        "centre": {
+          "t": "Appli du Groupama Stadium",
+          "d": "Gérée par un prestataire",
+          "ton": "attaque"
+        },
+        "autour": [
+          {
+            "t": "Noms et prénoms"
+          },
+          {
+            "t": "E-mails et téléphones"
+          },
+          {
+            "t": "Adresses postales"
+          },
+          {
+            "t": "Dates de naissance"
+          },
+          {
+            "t": "Identifiants de billetterie"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Les bons réflexes",
+        "items": [
+          "Se méfier des SMS et e-mails qui disent venir du club",
+          "Ne jamais cliquer sur un lien pour « récupérer des billets »",
+          "Ne jamais donner ses coordonnées bancaires par message",
+          "Signaler une arnaque sur cybermalveillance.gouv.fr"
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-08-nhn-cloud-nvidia",
     "date": "2026-12-08",
     "ts": "2026-12-08T14:43:13+01:00",
