@@ -1,5 +1,177 @@
 [
   {
+    "id": "2026-12-08-nhn-cloud-nvidia",
+    "date": "2026-12-08",
+    "ts": "2026-12-08T14:43:13+01:00",
+    "cat": "Cyber",
+    "theme": "cloud",
+    "importance": 2,
+    "titre": "NHN Cloud : piraté via des pilotes NVIDIA",
+    "resume": "NHN Cloud, un fournisseur de cloud sud-coréen qui compte plus de 7 200 clients, a confirmé une intrusion. Le 29 novembre, des pirates ont exploité des failles dans les pilotes des cartes graphiques NVIDIA pour sortir de conteneurs, puis installer un logiciel malveillant sur certains hyperviseurs, les machines qui font tourner les serveurs des clients.\n\nNHN Cloud a coupé un outil d'administration, isolé des machines, bloqué des adresses IP et supprimé des identifiants. L'entreprise ne dit pas quelles failles ont servi, et aucune fuite de données personnelles n'est confirmée pour l'instant.",
+    "pourquoi": "Un pilote, c'est du code C qui tourne avec tous les droits : une erreur mémoire dedans peut donner la main sur toute la machine. C'est aussi un bon exemple d'« évasion de conteneur », une attaque clé à connaître si tu vises le cloud et la sécurité des infrastructures.",
+    "cours": "",
+    "source": "IT-Connect",
+    "url": "https://www.it-connect.fr/nhn-cloud-piratage-pilotes-nvidia/",
+    "schemas": [
+      {
+        "type": "chaine",
+        "titre": "Comment les pirates sont montés",
+        "etapes": [
+          {
+            "t": "Faille de pilote NVIDIA",
+            "d": "Code du pilote de carte graphique",
+            "ton": "attaque"
+          },
+          {
+            "t": "Sortie des conteneurs",
+            "d": "Région de Gwangju",
+            "ton": "attaque"
+          },
+          {
+            "t": "Hyperviseurs touchés",
+            "d": "Un malware y est installé",
+            "ton": "attaque"
+          },
+          {
+            "t": "Isolement et nettoyage",
+            "d": "IP bloquées, identifiants supprimés",
+            "ton": "defense"
+          }
+        ]
+      },
+      {
+        "type": "dates",
+        "titre": "Le déroulé",
+        "items": [
+          {
+            "date": "29 novembre",
+            "t": "Première tentative",
+            "ton": "attaque"
+          },
+          {
+            "date": "6 décembre",
+            "t": "Avis public, console coupée",
+            "ton": "neutre"
+          },
+          {
+            "date": "7 décembre",
+            "t": "Accès aux API rétabli",
+            "ton": "defense"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-08-australia-post",
+    "date": "2026-12-08",
+    "ts": "2026-12-08T14:43:13+01:00",
+    "cat": "Cyber",
+    "theme": "fuite",
+    "importance": 2,
+    "titre": "Australia Post : 5 millions de clients exposés",
+    "resume": "La poste australienne a annoncé le 8 décembre une cyberattaque qui a exposé les données personnelles d'environ 5 millions de clients et de 335 000 collaborateurs actuels.\n\nSelon l'entreprise, aucune donnée bancaire, aucun numéro de carte et aucun document d'identité ne sont touchés. Elle dit que l'incident est maîtrisé et n'a pas perturbé ses services. La méthode d'attaque n'a pas été précisée.",
+    "pourquoi": "Même sans carte bancaire, des noms et coordonnées volés servent ensuite à des campagnes de phishing très crédibles. Comprendre ce qu'une fuite permet après coup, c'est la base du travail de défense.",
+    "cours": "",
+    "source": "Boursorama (Reuters)",
+    "url": "https://www.boursorama.com/bourse/actualites/australia-post-une-cyberattaque-a-expose-les-donnees-de-5-millions-de-clients-5a2ea0bb0184a52f1c40b2cd94c86222",
+    "schemas": [
+      {
+        "type": "chiffres",
+        "titre": "L'ampleur de la fuite",
+        "items": [
+          {
+            "n": "5 M",
+            "t": "Clients exposés",
+            "ton": "attaque"
+          },
+          {
+            "n": "335 000",
+            "t": "Collaborateurs exposés",
+            "ton": "attaque"
+          },
+          {
+            "n": "0",
+            "t": "Carte ou pièce d'identité",
+            "ton": "defense"
+          }
+        ]
+      },
+      {
+        "type": "parade",
+        "titre": "Après une fuite de ce type",
+        "items": [
+          "Méfie-toi des e-mails et SMS « de la poste » qui demandent de payer",
+          "Ne clique pas sur un lien de suivi de colis que tu n'attendais pas",
+          "Vérifie ton adresse sur haveibeenpwned.com"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-08-artexpot-honeypot",
+    "date": "2026-12-08",
+    "ts": "2026-12-08T14:43:13+01:00",
+    "cat": "Cyber",
+    "theme": "ia",
+    "importance": 2,
+    "titre": "ArtexPot : un piège qui retourne les agents IA",
+    "resume": "La société NebuSec a publié ArtexPot, un « honeypot » (un faux serveur appât) en open source. Il vise ARTEX, un outil de piratage piloté par IA sur lequel le FBI a alerté en novembre. Quand un agent ARTEX l'attaque, le piège prend la main sur l'environnement de l'agent.\n\nLe premier des 7 pièges utilise une faille encore non corrigée de git-dumper : un fichier .git/config piégé lance du code. Lors des tests, l'environnement d'ARTEX a été pris en root dans 33 cas sur 36. IT-Connect rappelle que contre-attaquer sans autorisation est illégal en France.",
+    "pourquoi": "Le piège passe par un simple fichier de configuration Git : la preuve qu'un outil qui fait confiance à des fichiers venus d'ailleurs peut se faire piéger. Les honeypots sont un vrai métier de la défense, et ce genre de faille mélange Git, Python et sécurité, tout ce que tu apprends.",
+    "cours": "",
+    "source": "IT-Connect",
+    "url": "https://www.it-connect.fr/artexpot-honeypot-artex-agents-ia/",
+    "schemas": [
+      {
+        "type": "chaine",
+        "titre": "Comment le piège se referme",
+        "etapes": [
+          {
+            "t": "L'agent IA attaque",
+            "d": "ARTEX scanne le faux serveur",
+            "ton": "attaque"
+          },
+          {
+            "t": "Il récupère le dépôt Git",
+            "d": "Avec l'outil git-dumper",
+            "ton": "cible"
+          },
+          {
+            "t": ".git/config piégé",
+            "d": "Du code se lance au checkout",
+            "ton": "defense"
+          },
+          {
+            "t": "Agent sous contrôle",
+            "d": "Code exécuté en root",
+            "ton": "defense"
+          }
+        ]
+      },
+      {
+        "type": "chiffres",
+        "titre": "Les résultats des tests",
+        "items": [
+          {
+            "n": "33/36",
+            "t": "Environnements pris en root",
+            "ton": "defense"
+          },
+          {
+            "n": "7",
+            "t": "Pièges différents",
+            "ton": "neutre"
+          },
+          {
+            "n": "27 s",
+            "t": "Le plus rapide",
+            "ton": "neutre"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-08-openssh-ecdsa",
     "date": "2026-12-08",
     "ts": "2026-12-08T11:44:55+01:00",
