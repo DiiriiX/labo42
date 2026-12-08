@@ -1,5 +1,128 @@
 [
   {
+    "id": "2026-12-08-android-automotive",
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:43:10+01:00",
+    "cat": "Cyber",
+    "theme": "faille",
+    "importance": 2,
+    "titre": "Android Automotive : une faille notée 9,8",
+    "resume": "Le 7 décembre, Google a révélé la faille CVE-2026-58922 dans Android Automotive, la version d'Android qui fait tourner l'écran de certaines voitures. Elle permet de contourner l'authentification mTLS, qui sert à vérifier l'identité des deux côtés d'une connexion, à distance, sans compte et sans action du conducteur.\n\nLa CISA lui donne 9,8 sur 10, même si Google la classe seulement « élevée ». Elle touche uniquement Android Automotive 17 et le correctif est dans le bulletin de décembre. Aucune attaque n'a été constatée et rien ne montre qu'on puisse toucher aux freins ou à la direction.",
+    "pourquoi": "Une voiture connectée, c'est un ordinateur sur un réseau : la même logique de connexion chiffrée que tu verras à 42 s'applique. Ici, c'est une erreur dans la façon de lire des données qui casse la vérification d'identité, le genre de bug qu'on apprend à éviter en C.",
+    "cours": "",
+    "source": "Cyberattaque.org",
+    "url": "https://www.cyberattaque.org/android-automotive-faille-critique-cve-2026-58922/",
+    "schemas": [
+      {
+        "type": "chiffres",
+        "titre": "La faille en chiffres",
+        "items": [
+          {
+            "n": "9,8/10",
+            "t": "Score CVSS selon la CISA",
+            "ton": "attaque"
+          },
+          {
+            "n": "AA 17",
+            "t": "Seule version touchée",
+            "ton": "cible"
+          },
+          {
+            "n": "0",
+            "t": "Attaque constatée",
+            "ton": "defense"
+          }
+        ]
+      },
+      {
+        "type": "chaine",
+        "titre": "Comment la faille fonctionne",
+        "etapes": [
+          {
+            "t": "Connexion à distance",
+            "d": "Sans compte ni action du conducteur",
+            "ton": "attaque"
+          },
+          {
+            "t": "Données mal interprétées",
+            "d": "Incohérence dans le système",
+            "ton": "attaque"
+          },
+          {
+            "t": "mTLS contourné",
+            "d": "L'identité n'est plus vérifiée",
+            "ton": "attaque"
+          },
+          {
+            "t": "Correctif de décembre",
+            "d": "Bulletin Android Automotive",
+            "ton": "defense"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-08-departement-etat",
+    "date": "2026-12-08",
+    "ts": "2026-12-08T07:43:10+01:00",
+    "cat": "Cyber",
+    "theme": "intrusion",
+    "importance": 2,
+    "titre": "États-Unis : la plateforme des diplomates visée",
+    "resume": "Le Département d'État américain a confirmé à l'AFP, le 7 décembre, une faille dans sa plateforme financière. Les diplomates et le personnel en poste à l'étranger s'en servent pour payer des loyers, des frais de scolarité et des dépenses courantes.\n\nSelon NBC News, la plateforme aurait été piratée. Le ministère parle d'activités « potentiellement inappropriées » sans donner d'ampleur, et des solutions de secours permettent de continuer à travailler.",
+    "pourquoi": "Après la CIA, le FBI et le Trésor, c'est une nouvelle administration américaine touchée en quelques semaines : les équipes de défense ont du travail. Un outil central qui gère des paiements pour beaucoup de gens est une cible de choix, d'où l'importance de surveiller qui y accède.",
+    "cours": "",
+    "source": "La Libre Belgique (AFP)",
+    "url": "https://www.lalibre.be/international/amerique/2026/12/08/nouvelle-cyberattaque-aux-etats-unis-les-diplomates-et-fonctionnaires-americains-vises-via-une-plateforme-financiere-JRSTC3E5MFHYLBCANTQSYAIOQE/",
+    "schemas": [
+      {
+        "type": "cibles",
+        "titre": "Ce que gère la plateforme",
+        "centre": {
+          "t": "Plateforme financière",
+          "d": "Département d'État",
+          "ton": "attaque"
+        },
+        "autour": [
+          {
+            "t": "Loyers"
+          },
+          {
+            "t": "Frais de scolarité"
+          },
+          {
+            "t": "Dépenses courantes"
+          },
+          {
+            "t": "Diplomates à l'étranger"
+          }
+        ]
+      },
+      {
+        "type": "dates",
+        "titre": "Les étapes",
+        "items": [
+          {
+            "date": "Fin novembre",
+            "t": "NBC News révèle le piratage",
+            "ton": "neutre"
+          },
+          {
+            "date": "7 décembre",
+            "t": "Faille confirmée à l'AFP",
+            "ton": "cible"
+          },
+          {
+            "date": "8 décembre",
+            "t": "Opérations en mode secours",
+            "ton": "defense"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-07-hashicorp-github",
     "date": "2026-12-07",
     "ts": "2026-12-07T22:43:14+01:00",
@@ -773,537 +896,6 @@
           {
             "date": "5 décembre",
             "t": "Article du New York Times",
-            "ton": "neutre"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-12-05-cryptographie-ia",
-    "date": "2026-12-05",
-    "ts": "2026-12-05T22:44:22+01:00",
-    "cat": "Cyber",
-    "theme": "ia",
-    "importance": 3,
-    "titre": "Des IA trouvent des failles dans le chiffrement",
-    "resume": "Le 5 décembre 2026, OpenAI et Anthropic ont publié une déclaration commune. En testant des modèles d'IA pas encore sortis, leurs chercheurs ont trouvé, chacun de leur côté, des faiblesses dans une partie de la cryptographie qui protège Internet. Elles sont dans les mathématiques mêmes de ces algorithmes et ont toujours existé, mais les entreprises ne disent pas lesquels sont touchés.\n\nLes deux entreprises ont prévenu le gouvernement américain, et la NSA demande d'accélérer le passage à la cryptographie « post-quantique ». Selon elles, ce n'est pas une menace immédiate pour le public et les nouvelles normes post-quantiques du NIST ne sont pas touchées. Elles avancent leur propre migration au premier semestre 2027.",
-    "pourquoi": "Le chiffrement protège tout ce que tu utiliseras en réseau (HTTPS, SSH, clés de Git) : apprendre comment il marche et comment on change d'algorithme devient une compétence clé en cybersécurité. C'est aussi un exemple concret de la place que prend l'IA dans la recherche de failles, le métier que tu vises.",
-    "cours": "",
-    "source": "OpenAI (déclaration commune avec Anthropic)",
-    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Comment l'info est arrivée",
-        "etapes": [
-          {
-            "t": "Tests de nouvelles IA",
-            "d": "Modèles pas encore sortis",
-            "ton": "neutre"
-          },
-          {
-            "t": "Faiblesses trouvées",
-            "d": "Dans des maths du chiffrement",
-            "ton": "attaque"
-          },
-          {
-            "t": "Alerte au gouvernement US",
-            "d": "Méthodes gardées secrètes",
-            "ton": "neutre"
-          },
-          {
-            "t": "Passage au post-quantique",
-            "d": "Visé au 1er semestre 2027",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "dates",
-        "titre": "Les étapes de la semaine",
-        "items": [
-          {
-            "date": "2 décembre",
-            "t": "Annonce de la NSA",
-            "ton": "neutre"
-          },
-          {
-            "date": "5 décembre",
-            "t": "Déclaration OpenAI-Anthropic",
-            "ton": "attaque"
-          },
-          {
-            "date": "Début 2027",
-            "t": "Migration (1er semestre)",
-            "ton": "defense"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-12-05-gskill",
-    "date": "2026-12-05",
-    "ts": "2026-12-05T22:44:22+01:00",
-    "cat": "Cyber",
-    "theme": "intrusion",
-    "importance": 2,
-    "titre": "G.SKILL : un faux logiciel sur le site officiel",
-    "resume": "G.SKILL fabrique des barrettes de mémoire RAM pour PC. Selon BleepingComputer, les liens de téléchargement de son logiciel d'éclairage RGB, Trident Z Lighting Control, renvoyaient vers un faux site, gskill[.]cfd, créé le 1er décembre. Un lecteur l'a repéré parce que son bloqueur uBlock Origin a bloqué ce domaine.\n\nL'installateur cache un programme espion : il se lance à chaque démarrage de Windows, envoie le nom du PC et de l'utilisateur, et attend des ordres toutes les trois minutes. Il peut ensuite télécharger d'autres logiciels malveillants. G.SKILL n'a pas encore répondu, et on ne sait pas combien de personnes l'ont installé.",
-    "pourquoi": "Même un site officiel peut être piraté : vérifier le domaine d'un lien et la signature d'un fichier avant de l'installer est un vrai réflexe de sécurité. C'est aussi une attaque de la « chaîne d'approvisionnement », un sujet que tu retrouveras quand tu installeras des outils dans le terminal.",
-    "cours": "",
-    "source": "BleepingComputer",
-    "url": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Du site officiel au PC infecté",
-        "etapes": [
-          {
-            "t": "Site G.SKILL modifié",
-            "d": "Liens vers gskill[.]cfd",
-            "ton": "attaque"
-          },
-          {
-            "t": "Faux installateur",
-            "d": "Se fait passer pour l'appli RGB",
-            "ton": "attaque"
-          },
-          {
-            "t": "Lancement au démarrage",
-            "d": "Envoie nom du PC et utilisateur",
-            "ton": "cible"
-          },
-          {
-            "t": "Ordres toutes les 3 min",
-            "d": "Peut installer d'autres virus",
-            "ton": "attaque"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Si tu as installé ce logiciel",
-        "items": [
-          "Évite les téléchargements sur le site de G.SKILL pour l'instant.",
-          "Débranche le PC du réseau et lance une analyse antivirus.",
-          "Change tes mots de passe depuis un autre appareil sain.",
-          "Le plus sûr : réinstaller Windows proprement."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-12-05-gironde-numerique",
-    "date": "2026-12-05",
-    "ts": "2026-12-05T19:48:51+01:00",
-    "cat": "Cyber",
-    "theme": "fuite",
-    "importance": 2,
-    "titre": "Gironde Numérique : des documents de mairies volés",
-    "resume": "Gironde Numérique fournit des outils informatiques partagés aux communes de la Gironde. Le vendredi 4 décembre 2026 à 11 h 40, il a repéré une intrusion et coupé quatre services, dont Podoc, qui sert à échanger des documents avec les mairies. Il parle d'une extraction de données non autorisée, mais dit que l'intrusion est maîtrisée.\n\nUn groupe qui signe BlackHatSect0r (avec BabidiGhost, déjà vu en novembre) dit avoir volé 1,7 To de fichiers : pièces d'identité, RIB, avis d'impôt, documents de justice. Ces chiffres ne sont pas confirmés, et les personnes touchées seront prévenues une par une.",
-    "pourquoi": "Une plateforme d'échange de fichiers mal protégée expose d'un coup les papiers de milliers d'habitants : c'est exactement ce que les défenseurs d'une infrastructure doivent surveiller (droits d'accès, journaux, détection). Les pirates disent aussi avoir trouvé des mots de passe en clair dans des fichiers de configuration, une erreur que tu apprendras à éviter dès tes premiers projets.",
-    "cours": "",
-    "source": "KingofgeeK",
-    "url": "https://www.kingofgeek.com/2026/12/cyberattaque-gironde-numerique-donnees-mairie-que-faire/",
-    "schemas": [
-      {
-        "type": "cibles",
-        "titre": "Ce que les pirates disent avoir pris",
-        "centre": {
-          "t": "Podoc (Gironde Numérique)",
-          "d": "Échange de fichiers des mairies",
-          "ton": "attaque"
-        },
-        "autour": [
-          {
-            "t": "Pièces d'identité",
-            "d": "Carte, passeport, permis"
-          },
-          {
-            "t": "RIB et avis d'impôt"
-          },
-          {
-            "t": "Documents de justice"
-          },
-          {
-            "t": "Comptes utilisateurs",
-            "d": "2 623 revendiqués"
-          },
-          {
-            "t": "Mots de passe techniques",
-            "d": "Revendiqué, non vérifié"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Si tes papiers sont passés par une mairie",
-        "items": [
-          "Garde le courrier officiel si Gironde Numérique te prévient.",
-          "Méfie-toi des appels ou SMS urgents qui demandent un code.",
-          "N'ouvre pas les archives présentées comme « listes de victimes ».",
-          "Change tes mots de passe s'ils ont pu être exposés."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-12-05-acronis",
-    "date": "2026-12-05",
-    "ts": "2026-12-05T19:48:51+01:00",
-    "cat": "Cyber",
-    "theme": "faille",
-    "importance": 2,
-    "titre": "Acronis : une faille de sauvegarde exploitée",
-    "resume": "Acronis vend des extensions de sauvegarde pour cPanel, WHM et Plesk, des panneaux qui servent à gérer des serveurs d'hébergement web sous Linux. Une faille d'autorisation (CVE-2026-87887, note 7,5 sur 10) permet de lire des informations sensibles sans être connecté. Acronis a repéré des attaques « limitées et ciblées ».\n\nLe 3 décembre 2026, l'agence américaine CISA l'a ajoutée à sa liste des failles exploitées. Les versions corrigées sont 1.9.3.1031 pour cPanel/WHM et 1.8.12.659 pour Plesk ; ceux qui ont la version 1.9.4 doivent revenir à la 1.9.3 en attendant un correctif.",
-    "pourquoi": "Après Infomaniak, c'est encore une histoire de sauvegardes : l'outil censé protéger les données devient lui-même une porte d'entrée. Sur un serveur Linux, connaître la version exacte de chaque paquet installé (rpm, apt) est le premier réflexe pour savoir si on est touché.",
-    "cours": "",
-    "source": "Bellator Cyber Guard",
-    "url": "https://bellatorcyber.com/blog/cisa-actively-exploited-acronis-backup-flaw",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Comment la faille est utilisée",
-        "etapes": [
-          {
-            "t": "Serveur d'hébergement",
-            "d": "cPanel, WHM ou Plesk sous Linux",
-            "ton": "cible"
-          },
-          {
-            "t": "Extension Acronis Backup",
-            "d": "Contrôle d'accès défaillant",
-            "ton": "attaque"
-          },
-          {
-            "t": "Accès sans connexion",
-            "d": "Lecture d'infos sensibles",
-            "ton": "attaque"
-          },
-          {
-            "t": "Mise à jour",
-            "d": "1.9.3.1031 ou 1.8.12.659",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "dates",
-        "titre": "Le calendrier",
-        "items": [
-          {
-            "date": "3 décembre",
-            "t": "Alerte Acronis et CISA",
-            "ton": "attaque"
-          },
-          {
-            "date": "17 décembre",
-            "t": "Date limite des agences US",
-            "ton": "defense"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-12-05-infomaniak",
-    "date": "2026-12-05",
-    "ts": "2026-12-05T14:44:58+01:00",
-    "cat": "Cyber",
-    "theme": "fuite",
-    "importance": 2,
-    "titre": "Infomaniak : des sauvegardes de sites téléchargées",
-    "resume": "Infomaniak, un hébergeur suisse très utilisé en France, a prévenu ses clients le 4 décembre 2026. Ses systèmes ont repéré un téléchargement non autorisé dans l'espace qui garde les copies quotidiennes des bases de données des sites hébergés.\n\nL'hébergeur dit avoir bloqué l'accès tout de suite et corrigé l'origine du problème. On ne sait pas combien de sites sont touchés, ni qui est derrière : chaque client reçoit la liste des bases concernées.",
-    "pourquoi": "Une sauvegarde est une copie complète des données : si elle est mal protégée, c'est une porte d'entrée aussi grave que le serveur lui-même. Protéger et chiffrer les sauvegardes fait partie du travail de ceux qui défendent une infrastructure.",
-    "cours": "",
-    "source": "iPhonote",
-    "url": "https://www.iphonote.com/actu/388988/infomaniak-sauvegardes-piratees-sites-clients",
-    "schemas": [
-      {
-        "type": "cibles",
-        "titre": "Ce qui a pu être copié",
-        "centre": {
-          "t": "Sauvegardes Infomaniak",
-          "d": "Copies quotidiennes des bases",
-          "ton": "attaque"
-        },
-        "autour": [
-          {
-            "t": "Bases de données des sites"
-          },
-          {
-            "t": "Comptes des visiteurs",
-            "d": "Selon ce que contient le site"
-          },
-          {
-            "t": "Mots de passe hachés",
-            "d": "Possible, non confirmé"
-          },
-          {
-            "t": "Nombre de sites",
-            "d": "Inconnu"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Si ton site est chez Infomaniak",
-        "items": [
-          "Lis le mail d'Infomaniak : il liste les bases concernées.",
-          "Change le mot de passe de la base et celui de l'admin du site.",
-          "Si la base stocke des mots de passe d'utilisateurs, fais-les changer.",
-          "Active la double authentification sur ton compte."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-12-05-openemr-veeam",
-    "date": "2026-12-05",
-    "ts": "2026-12-05T14:44:58+01:00",
-    "cat": "Cyber",
-    "theme": "faille",
-    "importance": 2,
-    "titre": "OpenEMR et Veeam : 10 failles exploitées",
-    "resume": "Des pirates exploitent huit failles d'OpenEMR, un logiciel libre de dossiers médicaux, depuis le 9 novembre 2026. Les pièges de VulnCheck ont vu plus de 1 000 attaques : vol des identifiants de la base, dépôt de « web shells » (une page qui exécute des commandes) et d'une porte dérobée SSH.\n\nLe centre cyber canadien signale aussi l'exploitation de deux failles de Veeam Service Provider Console, un outil de sauvegarde, notées 9,0 et 9,5. Les correctifs existent : OpenEMR 8.5.0 et Veeam 9.3.0.35057.",
-    "pourquoi": "Les failles d'OpenEMR sont des classiques que tu reverras : injection SQL, injection de commandes, lecture de fichiers. Comprendre comment une simple requête devient un shell sur le serveur, c'est le cœur du test d'intrusion web.",
-    "cours": "",
-    "source": "The Hacker News",
-    "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "L'attaque contre OpenEMR",
-        "etapes": [
-          {
-            "t": "Serveur OpenEMR en ligne",
-            "d": "Pas à jour",
-            "ton": "cible"
-          },
-          {
-            "t": "Requête piégée",
-            "d": "Injection SQL ou de commande",
-            "ton": "attaque"
-          },
-          {
-            "t": "Web shell déposé",
-            "d": "En moins de 4 minutes",
-            "ton": "attaque"
-          },
-          {
-            "t": "Porte dérobée SSH",
-            "d": "Identifiants de la base volés",
-            "ton": "attaque"
-          },
-          {
-            "t": "Mise à jour 8.5.0",
-            "d": "Ou couper l'accès internet",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "chiffres",
-        "titre": "En chiffres",
-        "items": [
-          {
-            "n": "8",
-            "t": "failles OpenEMR exploitées",
-            "ton": "attaque"
-          },
-          {
-            "n": "+1 000",
-            "t": "attaques sur les pièges",
-            "ton": "attaque"
-          },
-          {
-            "n": "9,5/10",
-            "t": "pire faille Veeam",
-            "ton": "attaque"
-          },
-          {
-            "n": "12",
-            "t": "adresses IP d'attaque",
-            "ton": "neutre"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-12-05-bred",
-    "date": "2026-12-05",
-    "ts": "2026-12-05T11:42:59+01:00",
-    "cat": "Cyber",
-    "theme": "fuite",
-    "importance": 3,
-    "titre": "BRED : la banque confirme une fuite de données",
-    "resume": "La BRED, une banque du groupe Banque Populaire, a subi une attaque informatique le mardi 1er décembre 2026. Dans un communiqué du 2 décembre, elle confirme une fuite de données et a coupé pour un temps son application BRED Connect et son site de banque en ligne.\n\nSelon la FAQ de la banque citée par FrenchBreaches, des données d'identité et les IBAN de certains clients sont concernés, soit moins de 3 % des clients. On ne sait pas encore comment les pirates sont entrés, et la banque dit n'avoir vu aucune opération frauduleuse.",
-    "pourquoi": "Après une fuite comme celle-ci, les pirates appellent les clients en se faisant passer pour des conseillers : c'est l'arnaque la plus courante, et les équipes de réponse à incident doivent la prévoir. Si toi ou ta famille êtes à la BRED, ne donnez jamais un code par téléphone et changez le mot de passe.",
-    "cours": "",
-    "source": "Cyberattaque.org",
-    "url": "https://www.cyberattaque.org/cyberattaque-la-bred-banque-populaire-confirme-une-fuite-de-donnees/",
-    "schemas": [
-      {
-        "type": "dates",
-        "titre": "Ce qui s'est passé",
-        "items": [
-          {
-            "date": "1er décembre",
-            "t": "Attaque informatique",
-            "ton": "attaque"
-          },
-          {
-            "date": "1-2 déc.",
-            "t": "Appli et site coupés",
-            "ton": "neutre"
-          },
-          {
-            "date": "2 décembre",
-            "t": "Fuite confirmée",
-            "ton": "cible"
-          }
-        ]
-      },
-      {
-        "type": "parade",
-        "titre": "Si tu es client",
-        "items": [
-          "Change ton mot de passe de la banque, et partout où tu l'as réutilisé.",
-          "Ne donne jamais un code à un « conseiller » au téléphone.",
-          "Ne clique pas sur un lien reçu par SMS ou e-mail pour te connecter.",
-          "Appel suspect : raccroche et rappelle ton conseiller toi-même."
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-12-05-linux-ipv6",
-    "date": "2026-12-05",
-    "ts": "2026-12-05T11:42:59+01:00",
-    "cat": "Cyber",
-    "theme": "reseau",
-    "importance": 2,
-    "titre": "Linux : une faille de 21 ans trompe le pare-feu",
-    "resume": "Une faille critique (CVE-2026-139281, note 9,1/10 chez Red Hat) touche le suivi des connexions de Netfilter, la partie du noyau Linux qui sert au pare-feu. Elle est présente depuis le noyau 2.6.15, sorti en janvier 2006.\n\nLe code range la position d'un champ dans une variable qui ne peut pas dépasser 255. Avec une longue chaîne d'en-têtes IPv6 fragmentés, la valeur déborde et le pare-feu croit voir un paquet pour un port autorisé (53) alors que le noyau le livre à un autre (9999). Les noyaux corrigés sortent depuis fin novembre ; aucune attaque n'est confirmée.",
-    "pourquoi": "C'est un débordement d'entier en C, l'erreur de type que tu apprendras à repérer à la Piscine : une variable trop petite pour la valeur qu'on y met. Elle montre aussi qu'un pare-feu ne protège que si le noyau lit les paquets réseau sans se tromper.",
-    "cours": "",
-    "source": "The Hacker News",
-    "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Comment le pare-feu est trompé",
-        "etapes": [
-          {
-            "t": "Paquet IPv6 fragmenté",
-            "d": "Longue chaîne d'en-têtes",
-            "ton": "attaque"
-          },
-          {
-            "t": "Position > 255",
-            "d": "La variable déborde",
-            "ton": "attaque"
-          },
-          {
-            "t": "Mauvais octet modifié",
-            "d": "Pendant le réassemblage",
-            "ton": "attaque"
-          },
-          {
-            "t": "Port 53 vu, 9999 livré",
-            "d": "Le pare-feu est contourné",
-            "ton": "cible"
-          },
-          {
-            "t": "Noyau mis à jour",
-            "d": "Ex. 6.18.65, 6.12.119",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "chiffres",
-        "titre": "En chiffres",
-        "items": [
-          {
-            "n": "9,1/10",
-            "t": "Note de gravité (Red Hat)",
-            "ton": "attaque"
-          },
-          {
-            "n": "21 ans",
-            "t": "Âge du code fautif",
-            "ton": "neutre"
-          },
-          {
-            "n": "255",
-            "t": "Valeur max de la variable",
-            "ton": "cible"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-12-05-teamcity",
-    "date": "2026-12-05",
-    "ts": "2026-12-05T11:42:59+01:00",
-    "cat": "Dev",
-    "theme": "faille",
-    "importance": 2,
-    "titre": "TeamCity : une faille visée un jour après l'alerte",
-    "resume": "TeamCity, l'outil de JetBrains qui compile, teste et déploie automatiquement le code des développeurs, a une faille critique (CVE-2026-136858) dans sa version installée chez soi. JetBrains l'a publiée le 2 décembre ; un jour plus tard, la société watchTowr a vu des pirates essayer de l'exploiter.\n\nUn attaquant peut se faire passer pour un « agent de build » déjà connu du serveur, dont le numéro commence souvent à 1 et se devine facilement. Il récupère alors les tâches de cet agent, avec les mots de passe qu'elles contiennent, et peut renvoyer des fichiers modifiés. Les versions 2026.1.7, 2026.2.3 et 2026.3 corrigent le problème.",
-    "pourquoi": "Les outils qui fabriquent le logiciel sont une cible de choix : en les piratant, on piège tout ce qu'ils produisent. Ça montre aussi pourquoi un identifiant facile à deviner (1, 2, 3…) ne doit jamais servir de preuve d'identité.",
-    "cours": "",
-    "source": "BleepingComputer",
-    "url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
-    "schemas": [
-      {
-        "type": "chaine",
-        "titre": "Comment l'attaque fonctionne",
-        "etapes": [
-          {
-            "t": "Numéro d'agent deviné",
-            "d": "Il commence souvent à 1",
-            "ton": "attaque"
-          },
-          {
-            "t": "Faux agent connecté",
-            "d": "Le serveur lui fait confiance",
-            "ton": "attaque"
-          },
-          {
-            "t": "Tâches volées",
-            "d": "Mots de passe exposés",
-            "ton": "cible"
-          },
-          {
-            "t": "Mise à jour",
-            "d": "2026.1.7, 2026.2.3 ou 2026.3",
-            "ton": "defense"
-          }
-        ]
-      },
-      {
-        "type": "dates",
-        "titre": "Une exploitation très rapide",
-        "items": [
-          {
-            "date": "2 décembre",
-            "t": "Alerte de JetBrains",
-            "ton": "neutre"
-          },
-          {
-            "date": "Jour suivant",
-            "t": "Tentatives d'attaque vues",
-            "ton": "attaque"
-          },
-          {
-            "date": "4 décembre",
-            "t": "Article BleepingComputer",
             "ton": "neutre"
           }
         ]
