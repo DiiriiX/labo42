@@ -405,6 +405,7 @@ ol.setup{margin:10px 0;padding-left:20px}ol.setup li{margin-bottom:12px;font-siz
 .pk-rs small{display:block;color:var(--mute);font:12.5px/1.4 Inter,system-ui,sans-serif;margin-top:2px}
 .pk-row{display:grid;grid-template-columns:auto minmax(0,1fr) 14px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .pk-row small{display:block;color:var(--mute);font:12px var(--mono)}
+#lgD>.lab,.exg{display:block;margin:16px 2px 6px;font:700 12.5px var(--mono);color:var(--b)}
 .pk-lsel{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
 .pk-lsel button{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font:600 13.5px var(--mono)}
 .pk-lsel button i{width:10px;height:10px;border-radius:50%;flex:none}
@@ -2403,7 +2404,7 @@ const METHOD=[
 ['Sortir du piège des tutos','Après un tuto, refais le projet sans la vidéo. Si tu bloques, c’est exactement ce qu’il te restait à apprendre.'],
 ['Bloqué ? 20 minutes seul d’abord','Lis l’erreur en entier, explique ton code à voix haute ligne par ligne, cherche. Ensuite seulement, demande de l’aide, avec ton code et l’erreur exacte.'],
 ['Lis la documentation','La documentation officielle répond à 90 % des questions. Au début c’est lent ; au bout d’un mois, c’est le plus rapide.']];
-const ORDRE='Pour toi : le C et le terminal d’abord, parce que la Piscine se fait en C. Python à petite dose (une séance par semaine, comme dans ton plan). Le web quand tu as envie d’un projet que tout le monde peut voir. Git, tout le temps.';
+const ORDRE='Dans l’ordre : le C et le terminal d’abord, parce que la Piscine se fait en C. Python ensuite, à petite dose (une séance par semaine). Le C++ seulement après le C : à 42, il arrive après le tronc commun. JavaScript et le web quand tu as envie d’un projet que tout le monde peut voir. Git, tout le temps.';
 const SUBFR='Vidéo en anglais : lance-la, active les sous-titres, puis ⚙ › Sous-titres › Traduire automatiquement › Français.';
 
 const LANGS=[
@@ -3235,6 +3236,167 @@ nx:'Tu as fini la route ! Le raycaster (P11) ou l’émulateur CHIP-8 (P14) t’
  }
 })();
 
+/* data10 : ordre de progression (projets, routes, exercices) et rubriques par langage */
+var EXO_ORD=[
+ ['Étape 1 · write et boucles',['ex1','ex11','ex2','ex3','ex12']],
+ ['Étape 2 · pointeurs et tableaux',['ex4','ex13','ex5','ex6','ex7','ex19']],
+ ['Étape 3 · chaînes de caractères',['ex17','ex18','ex14','ex15','ex16','ex20','ex8','ex21','ex22']],
+ ['Étape 4 · afficher et lire des nombres',['ex9','ex10','ex27']],
+ ['Étape 5 · maths et récursivité',['ex23','ex24','ex25','ex26']],
+ ['Étape 6 · malloc',['ex28','ex29','ex30']]];
+var EXO_GRP={};EXO_ORD.forEach(function(g){EXO_GRP[g[1][0]]=g[0]});
+
+(function(){
+ var by={};PJ.forEach(function(p){by[p.id]=p});
+ /* prérequis corrigés */
+ by.P52.d=2;by.P52.pre=['P73'];
+ by.P54.pre=['P73'];
+ by.P4.t='Snake ou Pong avec raylib';by.P4.pre=['P2','P82'];
+
+ /* tri : prérequis d’abord, puis niveau, puis difficulté */
+ var LV=['Débutant','Intermédiaire','Avancé','Expert'];
+ function key(p){return LV.indexOf(p.lv)*10+p.d}
+ function topo(ids){
+  var set={},pos={},deg={},out={},ready=[],res=[];
+  ids.forEach(function(id,i){set[id]=1;pos[id]=i;deg[id]=0;out[id]=[]});
+  ids.forEach(function(id){(by[id].pre||[]).forEach(function(q){if(set[q]){deg[id]++;out[q].push(id)}})});
+  ids.forEach(function(id){if(!deg[id])ready.push(id)});
+  while(ready.length){
+   ready.sort(function(a,b){return key(by[a])-key(by[b])||pos[a]-pos[b]});
+   var x=ready.shift();res.push(x);
+   out[x].forEach(function(y){if(!--deg[y])ready.push(y)});
+  }
+  return res.length===ids.length?res:ids;
+ }
+ var sorted=topo(PJ.map(function(p){return p.id})).map(function(id){return by[id]});
+ PJ.length=0;Array.prototype.push.apply(PJ,sorted);
+ ROUTES.forEach(function(r){r[2]=topo(r[2])});
+ var rank={};PJ.forEach(function(p,i){rank[p.id]=i});
+
+ /* exercices dans l’ordre de progression */
+ var ex={},flat=[];EXOS.forEach(function(e){ex[e.id]=e});
+ EXO_ORD.forEach(function(g){flat=flat.concat(g[1])});
+ if(flat.length===EXOS.length&&flat.every(function(id){return ex[id]})){EXOS.length=0;flat.forEach(function(id){EXOS.push(ex[id])})}
+ var tk={};[1,2].forEach(function(i){PHASES[i].tasks.forEach(function(t){if(/^ex\d+$/.test(t[0]))tk[t[0]]=t})});
+ function rebuild(i,groups){
+  var rest=PHASES[i].tasks.filter(function(t){return !/^ex\d+$/.test(t[0])}),head=[];
+  groups.forEach(function(g){g[1].forEach(function(id,k){var t=tk[id];if(t)head.push(k===0?[t[0],t[1],t[2]||0,g[0]]:[t[0],t[1]])})});
+  PHASES[i].tasks=head.concat(rest);
+ }
+ rebuild(1,EXO_ORD.slice(0,3));rebuild(2,EXO_ORD.slice(3));
+ function addBefore(i,before,task){
+  var T=PHASES[i].tasks,j=-1;T.forEach(function(t,k){if(j<0&&t[0]===before)j=k});
+  if(j<0||T.some(function(t){return t[0]===task[0]}))return;
+  var old=T[j];if(old[3]){task[2]=task[2]||0;task[3]=old[3];T[j]=[old[0],old[1],old[2]]}
+  T.splice(j,0,task);
+ }
+ addBefore(1,'P1',['P73','Projet P73 : plus ou moins, ton premier jeu en C']);
+ addBefore(2,'P4',['P82','Projet P82 : attrape-les, ton premier jeu graphique en C']);
+
+ /* guide C++ */
+ LANGS.push({k:'cpp',n:'C++',c:'#6c8ebf',
+ what:'Le C avec des classes, et des chaînes et des tableaux qui gèrent leur mémoire tout seuls. On l’utilise pour les jeux vidéo (Unreal Engine), les logiciels qui doivent être rapides, l’embarqué (Arduino) et les navigateurs.',
+ why:'À 42, le C++ arrive après le tronc commun en C : ce sont les modules CPP00 à CPP09, en C++98. Apprends-le APRÈS le C : tout ce que tu sais en C reste vrai, le C++ ajoute des outils par-dessus.',
+ setup:['Le compilateur s’appelle `c++` (ou `g++`, `clang++`) : vérifie avec `c++ --version`.','Compile comme en C : `c++ -Wall -Wextra -Werror main.cpp -o prog`. À 42, on ajoute `-std=c++98`.','Sous Windows, w64devkit contient aussi `g++` : la même console que pour raylib.'],
+ ex:'#include <iostream>\n#include <string>\n\nint\tmain(void)\n{\n\tstd::string\tqui = "le monde";\n\n\tstd::cout << "Bonjour " << qui << " !" << std::endl;\n\treturn (0);\n}',
+ st:[['Ce qui change par rapport au C','`std::cout` remplace `printf`, `std::string` remplace `char *`, `new` et `delete` remplacent `malloc` et `free`.','Réécris ton Plus ou moins (P73) en C++ avec `std::cin` et `std::cout`.'],
+ ['Les références','`int &r = x;` : un autre nom pour la même variable. Plus simple qu’un pointeur, et jamais NULL.','Réécris ft_swap avec des références : `void swap(int &a, int &b)`.'],
+ ['Les classes','Une `struct` avec des fonctions dedans (les méthodes), une partie `private` et une partie `public`, un constructeur et un destructeur.','Une classe `Compte` avec un solde privé, et les méthodes `deposer` et `retirer`.'],
+ ['Surcharge et opérateurs','Plusieurs fonctions du même nom avec des paramètres différents ; `operator+` pour additionner deux objets.','Une classe `Vecteur` avec `+` et `==`.'],
+ ['Héritage et polymorphisme','Une classe `Animal`, et des classes `Chien` et `Chat` qui la complètent ; `virtual` pour que le bon `parler()` soit appelé.','Trois animaux dans un tableau de `Animal *` : chacun parle à sa façon.'],
+ ['Les templates','Écrire une fonction une seule fois pour tous les types : `template <typename T> T max(T a, T b)`.','Un `swap` et un `max` qui marchent pour tous les types.'],
+ ['La bibliothèque standard (STL)','`std::vector` (un tableau qui grandit), `std::map` (un dictionnaire), `std::sort`.','Le pendu (P75) avec un `std::vector<std::string>` de mots.']],
+ yt:[['MNeX4EGtR5Y','C++ in 100 Seconds','Fireship','en'],['-TkoO8Z07hI','C++ Full Course for free ⚡️','Bro Code','en'],['VLJlTaFvHo4','🔥Pong Game with C++ and Raylib - Beginner Tutorial','Programming With Nick','en']],
+ res:[],
+ tr:['Apprendre le C++ avant le C : à 42, c’est l’inverse, et le C t’apprend ce qui se passe vraiment en mémoire.','Mélanger `malloc` avec `delete`, ou `new` avec `free` : toujours par paires (`new` et `delete`, `new[]` et `delete[]`).','Oublier le destructeur d’une classe qui réserve de la mémoire.','Copier un tuto en C++20 alors que 42 demande du C++98 : vérifie en compilant avec `-std=c++98`.'],
+ pj:['P73','P75','P82','P83','P11']});
+
+ /* sources pour apprendre seul */
+ var A={
+ c:[['Cours complets en français',[
+  ['OpenClassrooms : Apprenez à programmer en C','https://openclassrooms.com/fr/courses/19980-apprenez-a-programmer-en-c','Le classique pour débuter, avec vidéos et exercices. Gratuit.'],
+  ['Zeste de Savoir : Le langage C','https://zestedesavoir.com/tutoriels/755/le-langage-c-1/','Très complet et rigoureux, des bases aux notions avancées, avec des TP. Licence libre.']]],
+  ['Cours en anglais',[
+  ['CS50x (Harvard)','https://cs50.harvard.edu/x/','Les semaines 1 à 5 sont en C : le meilleur cours d’initiation, gratuit.'],
+  ['C Programming for Everybody','https://www.cc4e.com/','Le C expliqué par Dr Chuck (université du Michigan), à partir du livre de Kernighan et Ritchie.'],
+  ['learn-c.org','https://www.learn-c.org/','De petites leçons interactives : le code tourne dans le navigateur.']]],
+  ['Livres gratuits',[
+  ['Beej’s Guide to C','https://beej.us/guide/bgc/','Clair et drôle ; les chapitres sur les pointeurs sont excellents.'],
+  ['Beej’s Guide to Network Programming','https://beej.us/guide/bgnet/','Les sockets en C, pour plus tard (serveur web P9).']]],
+  ['S’entraîner',[
+  ['France-IOI','https://www.france-ioi.org/','Des centaines d’exercices d’algorithmique corrigés automatiquement, en français, en C.'],
+  ['Exercism : piste C','https://exercism.org/tracks/c','Des exercices avec tests, et une relecture gratuite par des mentors.'],
+  ['Codewars','https://www.codewars.com/','De petits défis classés par niveau, en C.'],
+  ['Project Euler','https://projecteuler.net/','Des problèmes de maths à résoudre en programmant.']]],
+  ['Outils pour comprendre ton code',[
+  ['Python Tutor (mode C)','https://pythontutor.com/c.html','Dessine la mémoire pas à pas : idéal pour comprendre les pointeurs.'],
+  ['Compiler Explorer','https://godbolt.org/','Montre l’assembleur produit par ton C, ligne par ligne.'],
+  ['OnlineGDB','https://www.onlinegdb.com/online_c_compiler','Compiler et déboguer du C dans le navigateur, sans rien installer.'],
+  ['Valgrind : démarrage rapide','https://valgrind.org/docs/manual/quick-start.html','Trouver les fuites de mémoire.'],
+  ['La norminette de 42','https://github.com/42School/norminette','La vraie norminette, à installer chez toi.']]],
+  ['Références à garder ouvertes',[
+  ['cppreference : partie C','https://en.cppreference.com/w/c','Toutes les fonctions de la bibliothèque standard, avec des exemples.'],
+  ['Pages de manuel (man7.org)','https://man7.org/linux/man-pages/','Le même contenu que `man 3 printf` dans ton terminal.']]]],
+ py:[['Cours en français',[
+  ['Tutoriel officiel de Python','https://docs.python.org/fr/3/tutorial/','La référence, traduite en français.'],
+  ['Apprendre à programmer avec Python 3 (Gérard Swinnen)','https://inforef.be/swi/python.htm','Le livre de référence en français, téléchargeable gratuitement.'],
+  ['France-IOI','https://www.france-ioi.org/','Exercices progressifs corrigés automatiquement, en Python aussi.']]],
+  ['Cours en anglais',[
+  ['CS50P (Harvard) : Python','https://cs50.harvard.edu/python/','Le cours de Python de Harvard, gratuit.'],
+  ['MOOC.fi (université d’Helsinki)','https://www.mooc.fi/en/','Le cours Python Programming MOOC, avec exercices corrigés automatiquement.'],
+  ['Automate the Boring Stuff with Python','https://automatetheboringstuff.com/','Python pour automatiser des tâches de tous les jours.']]],
+  ['S’entraîner',[
+  ['Exercism : piste Python','https://exercism.org/tracks/python','Exercices avec tests et mentors.'],
+  ['CodinGame','https://www.codingame.com/','Des puzzles et des jeux à programmer.'],
+  ['Codewars','https://www.codewars.com/','De petits défis classés par niveau.']]],
+  ['Outils',[
+  ['Python Tutor','https://pythontutor.com/','Montre ton programme s’exécuter pas à pas.'],
+  ['Thonny','https://thonny.org/','Un éditeur très simple pour débuter, avec un débogueur visuel.']]]],
+ cpp:[['Cours en français',[
+  ['Zeste de Savoir : La programmation en C++ moderne','https://zestedesavoir.com/tutoriels/822/la-programmation-en-c-moderne/','Un cours progressif pour débutants, avec exercices et TP.'],
+  ['OpenClassrooms : Apprenez à programmer en C++','https://openclassrooms.com/fr/courses/1894236-apprenez-a-programmer-en-c','Pour débuter, après le cours de C.']]],
+  ['Cours en anglais',[
+  ['learncpp.com','https://www.learncpp.com/','Le meilleur cours gratuit, très détaillé et tenu à jour.']]],
+  ['S’entraîner',[
+  ['Exercism : piste C++','https://exercism.org/tracks/cpp','Exercices avec tests et mentors.'],
+  ['France-IOI','https://www.france-ioi.org/','Les mêmes exercices, en C++.']]],
+  ['Références et outils',[
+  ['cppreference : partie C++','https://en.cppreference.com/w/cpp','La référence de tout le langage.'],
+  ['C++ Core Guidelines','https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines','Les bonnes pratiques officielles, pour plus tard.'],
+  ['Compiler Explorer','https://godbolt.org/','Tester un bout de code et voir ce qu’il devient.']]]],
+ js:[['Cours en français',[
+  ['fr.javascript.info','https://fr.javascript.info/','Le cours le plus complet, en français, des bases au JavaScript avancé.'],
+  ['MDN : JavaScript','https://developer.mozilla.org/fr/docs/Web/JavaScript','La documentation de référence, en français.']]],
+  ['Cours en anglais',[
+  ['The Odin Project','https://www.theodinproject.com/','Un parcours complet de développeur web, gratuit.'],
+  ['freeCodeCamp','https://www.freecodecamp.org/learn/','Des milliers d’exercices dans le navigateur.'],
+  ['Eloquent JavaScript','https://eloquentjavascript.net/','Un livre gratuit en ligne, avec des exercices.']]],
+  ['S’entraîner',[
+  ['Exercism : piste JavaScript','https://exercism.org/tracks/javascript','Exercices avec tests et mentors.'],
+  ['Frontend Mentor','https://www.frontendmentor.io/challenges','Des maquettes à reproduire avec HTML, CSS et JavaScript.']]]]
+ };
+ var EXTRA={
+  html:[['web.dev : Learn HTML','https://web.dev/learn/html','Le cours HTML de Google, gratuit.']],
+  css:[['web.dev : Learn CSS','https://web.dev/learn/css','Le cours CSS de Google, gratuit.']],
+  sh:[['Linux Journey','https://linuxjourney.com/','Linux expliqué pas à pas.'],['The Linux Command Line (livre gratuit)','https://linuxcommand.org/tlcl.php','Le livre de référence sur le terminal.']],
+  git:[['GitHub Skills','https://skills.github.com/','Des cours pratiques directement dans GitHub.']],
+  sql:[['SQLZoo','https://sqlzoo.net/','Des exercices SQL interactifs.'],['SQL Murder Mystery','https://mystery.knightlab.com/','Résous une enquête en écrivant des requêtes SQL.']]
+ };
+ LANGS.forEach(function(l){
+  if(A[l.k])l.auto=A[l.k];
+  if(EXTRA[l.k])l.res=l.res.concat(EXTRA[l.k]);
+ });
+ var C=LANGS.find(function(l){return l.k==='c'});
+ C.yt.push(['87SH2Cn0s9A','C Programming Full Course for free ⚙️','Bro Code','en']);
+ ['P73','P75'].forEach(function(id){if(C.pj.indexOf(id)<0)C.pj.push(id)});
+
+ /* ordre des rubriques : les langages, puis les outils et thèmes */
+ var ORD=['c','py','cpp','js','html','css','sh','sql','git','malloc','raylib','cyber'],TH={git:1,malloc:1,raylib:1,cyber:1};
+ LANGS.sort(function(a,b){return ORD.indexOf(a.k)-ORD.indexOf(b.k)});
+ LANGS.forEach(function(l){l.grp=TH[l.k]?'theme':'lang';l.pj.sort(function(a,b){return (rank[a]||0)-(rank[b]||0)})});
+ for(var i=LANG_MORE.length-1;i>=0;i--)if(LANG_MORE[i][0]==='C++')LANG_MORE.splice(i,1);
+})();
+
 
 /* ---------- état local ---------- */
 const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours',notif:{},login:''},moul:{},act:{},defi:{},gel:{n:1,used:[],last:''},srs:{},hints:{},quiz:{},term:{},exams:[],old:[],updated:''});
@@ -3592,13 +3754,13 @@ nn(){const D={1:['00100','01100','00100','00100','00100','00100','01110'],4:['00
 function renderLangs(){const L=LANGS.find(l=>l.k===LG_CUR)||LANGS[0];
   $('#lgD').innerHTML='<div class="card"><h3>par où commencer ?</h3><p style="margin:8px 0 0">'+esc(ORDRE)+'</p></div>'+
   '<details class="card pk-met"><summary><b>La méthode qui marche pour tous les langages</b> <span class="mute">(8 règles)</span></summary><ol class="pk-mo">'+METHOD.map(m=>'<li><b>'+esc(m[0])+'.</b> '+esc(m[1])+'</li>').join('')+'</ol></details>'+
-  '<div class="pk-lsel" role="group" aria-label="Choisir un langage">'+LANGS.map(l=>'<button data-lg="'+l.k+'" aria-pressed="'+(l.k===L.k)+'"><i style="background:'+l.c+'"></i>'+esc(l.n)+'</button>').join('')+'</div>'+
+  [['lang','langages, dans l’ordre'],['theme','outils et thèmes']].map(g=>'<p class="lab">'+g[1]+'</p><div class="pk-lsel" role="group" aria-label="'+g[1]+'">'+LANGS.filter(l=>(l.grp||'lang')===g[0]).map(l=>'<button data-lg="'+l.k+'" aria-pressed="'+(l.k===L.k)+'"><i style="background:'+l.c+'"></i>'+esc(l.n)+'</button>').join('')+'</div>').join('')+
   '<div class="card pk-sec pk-ls" style="border-top:3px solid '+L.c+'"><h3>'+esc(L.n)+'</h3><p><b>À quoi ça sert.</b> '+inline(L.what)+'</p><p><b>Pourquoi l’apprendre.</b> '+inline(L.why)+'</p>'+
   '<h4>Installer et lancer</h4><ul>'+L.setup.map(s=>'<li>'+inline(s)+'</li>').join('')+'</ul>'+
   '<h4>Ton premier programme</h4><div class="pk-code"><pre>'+esc(L.ex)+'</pre><button class="btn" data-cplg="'+L.k+'">Copier</button></div>'+
   '<h4>Les étapes dans l’ordre</h4><ol>'+L.st.map(s=>'<li><b>'+esc(s[0])+'</b><br>'+inline(s[1])+'<span class="ex">Exercice : '+inline(s[2])+'</span></li>').join('')+'</ol></div>'+
   '<div class="card pk-sec"><h3>vidéos</h3>'+ytBlock(L.yt,'')+'</div>'+
-  '<div class="card pk-sec"><h3>cours gratuits</h3><div class="pk-rs">'+L.res.map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+' ↗<small>'+esc(r[2])+'</small></a>').join('')+'</div></div>'+
+  (L.auto?'<div class="card pk-sec"><h3>apprendre seul : les meilleures sources gratuites</h3>'+L.auto.map(g=>'<h4>'+esc(g[0])+'</h4><div class="pk-rs">'+g[1].map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+' ↗<small>'+inline(r[2]||'')+'</small></a>').join('')+'</div>').join('')+'</div>':'<div class="card pk-sec"><h3>cours gratuits</h3><div class="pk-rs">'+L.res.map(r=>'<a href="'+esc(r[1])+'" target="_blank" rel="noopener">'+esc(r[0])+' ↗<small>'+esc(r[2]||'')+'</small></a>').join('')+'</div></div>')+
   '<div class="card pk-sec"><h3>pièges classiques</h3><ul>'+L.tr.map(s=>'<li>'+inline(s)+'</li>').join('')+'</ul></div>'+
   '<div class="card pk-sec"><h3>projets pour pratiquer</h3>'+L.pj.map(pjRow).join('')+'</div>'+
   '<div class="card pk-sec"><h3>et après ?</h3>'+LANG_MORE.map(m=>'<p><b>'+esc(m[0])+'.</b> '+esc(m[1])+(m[2]?' <a href="https://www.youtube.com/watch?v='+m[2]+'" target="_blank" rel="noopener" style="color:var(--acc)">Vidéo de 100 secondes ↗</a>':'')+'</p>').join('')+'</div>'}
@@ -3641,7 +3803,7 @@ const pre=t=>'<pre><code>'+esc(t)+'</code></pre>';
 function renderExos(){if(document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.mcode)return;
 const hw=$('#exHow');if(hw&&!hw.dataset.set){hw.dataset.set='1';hw.open=!EXOS.some(x=>S.checks[x.id])}
 $('#exos').innerHTML=EXOS.map(x=>{const ok=!!S.checks[x.id],n=Number(S.hints[x.id])||0;
-  return '<details class="card exo'+(ok?' ok':'')+'" id="x-'+x.id+'" data-k="'+x.id+'"'+(openEx.has(x.id)?' open':'')+'><summary><span class="st2">'+(ok?'[x]':'[ ]')+'</span><span class="sumt">'+x.id+' · '+esc(x.f)+'<small>'+esc(x.file)+(n?' · '+n+' indice'+(n>1?'s':'')+' utilisé'+(n>1?'s':''):'')+'</small></span></summary>'+
+  return (typeof EXO_GRP!=='undefined'&&EXO_GRP[x.id]?'<p class="lab exg">'+esc(EXO_GRP[x.id])+'</p>':'')+'<details class="card exo'+(ok?' ok':'')+'" id="x-'+x.id+'" data-k="'+x.id+'"'+(openEx.has(x.id)?' open':'')+'><summary><span class="st2">'+(ok?'[x]':'[ ]')+'</span><span class="sumt">'+x.id+' · '+esc(x.f)+'<small>'+esc(x.file)+(n?' · '+n+' indice'+(n>1?'s':'')+' utilisé'+(n>1?'s':''):'')+'</small></span></summary>'+
   '<dl><dt>Objectif</dt><dd>'+inline(x.but)+'</dd><dt>Prototype</dt><dd>'+pre(x.proto)+'</dd><dt>Fichier à rendre</dt><dd><code>'+esc(x.file)+'</code></dd><dt>Fonctions autorisées</dt><dd>'+esc(x.auth)+'</dd><dt>Exemple</dt><dd>'+pre(x.ex)+'</dd><dt>Cas limites à tester</dt><dd>'+inline(x.lim)+'</dd><dt>Pièges fréquents</dt><dd>'+inline(x.pieges)+'</dd></dl>'+(STARTS[x.id]?'<div class="start"><p class="lab">pour démarrer : réponds à ces questions</p><ol class="howl">'+STARTS[x.id].q.map(q=>'<li>'+inline(q)+'</li>').join('')+'</ol><p class="lab">squelette de départ · à copier dans <code>'+esc(x.file)+'</code></p><div class="codebox">'+pre(STARTS[x.id].code)+'<button class="cp" data-cpx="'+x.id+'">Copier</button></div>'+(STARTS[x.id].void?'<p class="small">Les lignes <code>(void)</code> évitent une erreur de compilation tant que ta fonction n’utilise pas ses paramètres : enlève-les dès que tu t’en sers.</p>':'')+'<p class="lab">compiler et lancer</p><div class="codebox">'+pre(STARTS[x.id].run)+'<button class="cp" data-cpr="'+x.id+'">Copier</button></div></div>':'')+
   '<div class="hints">'+x.ind.slice(0,n).map((h,i)=>'<div class="hint"><b>indice '+(i+1)+'/3</b>'+inline(h)+'</div>').join('')+(n<3?'<button class="btn full" data-hint="'+x.id+'">'+(n?'Indice suivant ('+(n+1)+'/3)':'Prendre un indice (1/3)')+'</button>':'')+'</div>'+
   moulBlock(x)+'<button class="btn '+(ok?'':'primary ')+'full" data-ck="'+x.id+'">'+(ok?'Réussi · annuler':'Marquer comme réussi')+'</button></details>'}).join('')}
@@ -3715,7 +3877,7 @@ function renderBilans(){const el=$('#bilans');if(!el)return;const L=[];
 const HUB=[
 ['s’entraîner',[
  ['defi','⚡ Défi 42','Une question par jour, à une heure surprise. 2 minutes pour répondre à l’heure.',()=>{const x=defiToday();return x.res?'fait':x.out?'à relever':'à venir'}],
- ['exercices','Exercices','Les énoncés de ex1 à ex10, avec trois indices chacun.',()=>EXOS.filter(x=>S.checks[x.id]).length+'/'+EXOS.length],
+ ['exercices','Exercices','Les 30 exercices, du plus facile au plus dur, en 6 étapes, avec trois indices et la moulinette.',()=>EXOS.filter(x=>S.checks[x.id]).length+'/'+EXOS.length],
  ['terminal','Terminal','Un faux terminal et 20 missions pour apprendre les commandes, même sur ton téléphone.',()=>MISSIONS.filter(m=>tDone(m[0])).length+'/'+MISSIONS.length],
  ['lire','Lire du code','Devine ce qu’affiche un programme. Chaque réponse est vérifiée et expliquée.',()=>QUIZ.filter(q=>S.quiz[q.id]===1).length+'/'+QUIZ.length],
  ['examen','Examen blanc','Des exercices à faire seul, en temps limité, comme aux examens de la Piscine.',()=>{const n=S.exams.length;return n?n+' fait'+(n>1?'s':''):'à essayer'}]]],
@@ -3731,7 +3893,7 @@ const HUB=[
  ['projet?p=P73','Mon premier jeu en C','Plus ou moins dans le terminal, puis 13 autres jeux jusqu’à raylib : Démineur, Space Invaders, Asteroids…',()=>''],
  ['langages?l=raylib','Apprendre raylib','Faire des jeux en C pur : fenêtre, dessin, clavier, collisions, sons.',()=>''],
  ['langages?l=cyber','Cybersécurité éthique','Scan réseau, failles web, crypto, exploitation et défense — légalement, relié aux projets.',()=>'nouveau'],
- ['langages','Langages','Comment apprendre le C, le terminal, Git, Python, le web et SQL : étapes, vidéos et cours gratuits.',()=>LANGS.length+' guides'],
+ ['langages','Langages','Une rubrique par langage, dans l’ordre : C, Python, C++, JavaScript, puis le web, le terminal et SQL. Étapes, vidéos et sources pour apprendre seul.',()=>LANGS.length+' guides'],
  ['glossaire','Glossaire','Les mots du C, du terminal et de 42, expliqués simplement.',()=>GLOSS.length+' mots']]],
 ['s’informer',[
  ['veille','Veille','Les actus tech, dev et cyber des trois derniers jours.',()=>A.some(x=>!lus[x.id])?'nouveau':''],
