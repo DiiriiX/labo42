@@ -2958,6 +2958,283 @@ var A=[['ex11','ft_print_reverse_alphabet : l’alphabet à l’envers',0,'Exerc
 var B=[['ex23','ft_iterative_factorial : factorielle avec une boucle',0,'Exercices 23 à 30 : récursivité, bases et malloc'],['ex24','ft_recursive_power : puissance récursive'],['ex25','ft_fibonacci : la suite de Fibonacci'],['ex26','ft_is_prime : nombre premier (rapide)'],['ex27','ft_putnbr_base : afficher dans n’importe quelle base'],['ex28','ft_strdup : copier avec malloc'],['ex29','ft_range : tableau de min à max'],['ex30','ft_split : découper en mots']];
 var i=p1.findIndex(function(t){return t[0]==='p1a'});if(i<0)i=p1.length;p1.splice.apply(p1,[i,0].concat(A));p2.unshift.apply(p2,B);})();
 
+/* data9 : jeux en C (P73 à P86), route « Mon premier jeu en C », guide raylib Windows */
+PJ.push(
+{id:'P73',t:'Plus ou moins : ton premier jeu en C',lv:'Débutant',d:1,dom:'Jeu (terminal)',lg:'C',f:['c'],h:'2 h',
+pitch:'L’ordinateur choisit un nombre secret entre 1 et 100, tu le devines grâce aux indices « plus » ou « moins ». Ton tout premier jeu, en une quarantaine de lignes de C.',
+ctx:'C’est le premier jeu de presque tous les programmeurs. Il tient dans une boucle : lire un nombre, le comparer, répondre. Tu y apprends le hasard (`rand`), la lecture au clavier (`scanf`) et la boucle de jeu, qu’on retrouve dans tous les jeux, même en 3D.',
+ob:['Le programme tire un nombre secret entre 1 et 100','Il demande un nombre et répond « C’est plus ! » ou « C’est moins ! »','Il compte les essais et félicite à la fin : « Trouvé en 7 coups ! »','Le nombre change à chaque partie','Taper des lettres au lieu d’un nombre ne fait pas planter le jeu'],
+bo:['Niveaux de difficulté : 1 à 10, 1 à 100, 1 à 1000','Nombre d’essais limité, avec « Perdu ! C’était 42. »','Proposer de rejouer et garder le meilleur score','Mode deux joueurs : le joueur 1 tape le nombre secret'],
+rg:['Ici `printf`, `scanf`, `rand` et `srand` sont autorisés : c’est un projet perso, pas un exercice de la Piscine.','Compile avec `cc -Wall -Wextra -Werror plusmoins.c -o plusmoins`.','Un seul fichier suffit. Garde la norme si tu veux t’entraîner.'],
+nt:[['c1',2],['c3',3],['c4',1],['a2',2]],pre:[],
+et:[['Afficher et lire','Affiche « Devine le nombre : » avec `printf`, puis lis la réponse avec `scanf("%d", &essai)`.',['Le `&` donne à `scanf` l’adresse de ta variable : c’est un pointeur, comme dans ft_swap.','Commence avec un nombre secret écrit en dur (42) : le hasard viendra après.']],
+['Le nombre secret','Tire un nombre entre 1 et 100.',['`rand() % 100` donne un nombre de 0 à 99. Que faut-il ajouter pour aller de 1 à 100 ?','Sans `srand`, le « hasard » est le même à chaque lancement. Appelle `srand(time(NULL))` une seule fois, au début du `main`.','Il te faut `#include <stdlib.h>` et `#include <time.h>`.']],
+['La boucle de jeu','Répète « lire, comparer, répondre » jusqu’à ce que le joueur trouve.',['Quelle condition doit être vraie pour CONTINUER la boucle ?','Une boucle `do … while` est pratique ici : on pose la question au moins une fois.']],
+['Compter les coups','Ajoute un compteur d’essais et un message de victoire.',['Un `int coups = 0;` que tu augmentes à chaque saisie.']],
+['Résister aux erreurs','Si on tape « abc », le jeu tourne à l’infini. Corrige ça.',['`scanf` renvoie le nombre de valeurs lues : 1 si c’est un nombre, 0 sinon.','Quand la lecture échoue, les lettres restent en attente : vide-les en appelant `getchar()` jusqu’au retour à la ligne.']],
+['Les bonus','Ajoute « rejouer » et la difficulté.',['Mets une partie entière dans une fonction `int jouer(int max)` qui renvoie le nombre de coups.','Dans la vidéo de Bro Code, le chapitre du jeu de devinette montre la même idée : regarde-le APRÈS avoir essayé.']]],
+yt:[['87SH2Cn0s9A','C Programming Full Course for free ⚙️','Bro Code','en']],q:'jeu plus ou moins en C tuto',
+res:[['Learn C by writing a simple game (opensource.com)','https://opensource.com/article/21/1/learn-c','Le même jeu, expliqué pas à pas'],['rand et srand (cppreference)','https://en.cppreference.com/w/c/numeric/random/rand'],['scanf (cppreference)','https://en.cppreference.com/w/c/io/fscanf']],
+fx:[['Tirage','L’ordinateur choisit 42 en secret.'],['Saisie','Tu tapes 50.'],['Comparaison','50 est plus grand que 42 : « C’est moins ! »'],['Boucle','On recommence tant que ce n’est pas trouvé.'],['Victoire','42 == 42 : « Trouvé en 4 coups ! »']],
+vis:{k:'term',l:['$ ./plusmoins','Devine le nombre (1 à 100) : 50','C’est moins !','Devine le nombre (1 à 100) : 25','C’est plus !','Devine le nombre (1 à 100) : 37','C’est plus !','Devine le nombre (1 à 100) : 42','Bravo ! Trouvé en 4 coups.']},
+nx:'Enchaîne avec Pierre-feuille-ciseaux (P74), puis le Pendu (P75).'},
+
+{id:'P74',t:'Pierre-feuille-ciseaux contre l’ordinateur',lv:'Débutant',d:1,dom:'Jeu (terminal)',lg:'C',f:['c'],h:'2 h',
+pitch:'Affronte l’ordinateur en 3 manches gagnantes. Tu apprends à représenter des choix par des nombres et à écrire des règles avec des conditions… ou une astuce de modulo.',
+ctx:'Chaque coup devient un nombre (0 = pierre, 1 = feuille, 2 = ciseaux). Les règles deviennent des conditions. Tu découpes aussi ton code en fonctions : une pour lire le coup, une pour décider du gagnant, une pour afficher.',
+ob:['Le joueur choisit pierre, feuille ou ciseaux (1, 2 ou 3)','L’ordinateur choisit au hasard','Les deux coups et le gagnant de la manche sont affichés','Le score s’affiche ; la partie se joue en 3 manches gagnantes','Au moins 3 fonctions : lire_coup, gagnant, afficher_coup'],
+bo:['Version « lézard-Spock » à 5 coups','Un ordinateur qui retient tes coups préférés et joue en conséquence','Statistiques en fin de partie'],
+rg:['`printf`, `scanf` et `rand` autorisés (projet perso).','Pas de variable globale : passe les scores en paramètres ou renvoie-les.'],
+nt:[['c3',3],['c4',3],['c5',1],['a1',2]],pre:['P73'],
+et:[['Coder les coups','Choisis un nombre pour chaque coup et écris une fonction qui affiche son nom.',['Un tableau de chaînes est parfait : `char *noms[3] = {"pierre", "feuille", "ciseaux"};` puis `noms[coup]`.']],
+['Lire le coup du joueur','Demande 1, 2 ou 3 et refuse le reste.',['Boucle tant que la saisie est invalide (réutilise ce que tu as fait dans P73).']],
+['Qui gagne ?','Écris `int gagnant(int j, int o)` qui renvoie 0 (égalité), 1 (joueur) ou 2 (ordinateur).',['Commence avec des `if` : il n’y a que 9 cas, fais un tableau sur papier.','Astuce : avec 0, 1 et 2, le joueur gagne quand `(j - o + 3) % 3` vaut 1. Vérifie sur ton tableau pourquoi.']],
+['Les manches','Boucle jusqu’à ce que quelqu’un ait 3 points.',['Une égalité ne donne de point à personne.']],
+['Le bonus lézard-Spock','Passe à 5 coups.',['Cherche un ordre des 5 coups où chacun bat les deux qui le précèdent : la formule avec le modulo marche encore.','Avec l’ordre pierre, Spock, feuille, lézard, ciseaux, le coup `a` bat `b` quand `(a - b + 5) % 5` vaut 1 ou 2.']]],
+yt:[['KJgsSFOSQv0','C Programming Tutorial for Beginners','freeCodeCamp.org','en']],q:'pierre feuille ciseaux en C',
+res:[['Pierre-papier-ciseaux (Wikipédia)','https://fr.wikipedia.org/wiki/Pierre-papier-ciseaux'],['Opérateurs arithmétiques et modulo (cppreference)','https://en.cppreference.com/w/c/language/operator_arithmetic']],
+fx:[['Choix','Toi : 0 (pierre). Ordinateur : 2 (ciseaux).'],['Règle','(0 − 2 + 3) % 3 = 1 : tu gagnes.'],['Score','Toi 1, ordinateur 0.'],['Manches','On rejoue jusqu’à 3 points.']],
+vis:{k:'term',l:['$ ./pfc','1 pierre · 2 feuille · 3 ciseaux > 1','Toi : pierre    Ordinateur : ciseaux','Manche gagnée !   Score 1 - 0','1 pierre · 2 feuille · 3 ciseaux > 2','Toi : feuille   Ordinateur : ciseaux','Manche perdue.    Score 1 - 1','…','Victoire 3 - 1 !']},
+nx:'Passe au Pendu (P75) : tu vas manipuler des chaînes.'},
+
+{id:'P75',t:'Le pendu',lv:'Débutant',d:2,dom:'Jeu (terminal)',lg:'C',f:['c'],h:'4 h',
+pitch:'Devine un mot lettre par lettre avant d’être pendu. Le projet idéal pour pratiquer les chaînes et les tableaux de caractères.',
+ctx:'Le mot secret est une chaîne ; le mot affiché (« _ I _ _ I _ _ ») en est une autre que tu mets à jour. Tu parcours des chaînes avec un index, exactement comme dans ft_strlen, et tu dessines le pendu en caractères.',
+ob:['Un mot secret tiré au hasard dans une liste','Affichage du mot masqué : `_ _ _ _ _ _`','Saisie d’une lettre ; toutes ses positions sont révélées','7 erreurs au maximum, avec le dessin du pendu qui avance','Les lettres déjà proposées sont affichées et refusées une deuxième fois','Victoire quand il ne reste plus aucun `_`'],
+bo:['Lire les mots depuis un fichier `mots.txt` (`fopen`, `fgets`)','Accepter les minuscules comme les majuscules','Mode deux joueurs, avec le mot secret tapé par un joueur'],
+rg:['`printf`, `scanf`, `getchar`, `rand` et `string.h` autorisés. Bonus : utilise ton propre ft_strlen de l’exercice 5 !','Pour commencer : mots en majuscules, sans accents.'],
+nt:[['c5',3],['c6',3],['c3',2],['c4',2]],pre:['P73'],
+et:[['La liste de mots','Un tableau de chaînes et un tirage au hasard.',['`char *mots[] = {"PISCINE", "LYON", "POINTEUR"};`','Le nombre de mots : `sizeof(mots) / sizeof(mots[0])`.']],
+['Le mot masqué','Crée un tableau `char cache[32]` rempli de `_`, de la même longueur que le mot.',['N’oublie pas le caractère nul `\\0` à la fin : sans lui, `printf("%s", cache)` affiche n’importe quoi.']],
+['Proposer une lettre','Lis une lettre et révèle toutes ses positions.',['Lire un caractère : `scanf(" %c", &lettre)`. L’espace avant `%c` saute le retour à la ligne précédent.','Parcours le mot avec un index `i` jusqu’au caractère nul, comme dans ft_strlen.','Garde une variable « trouvée » pour savoir si c’était une erreur.']],
+['Le dessin','Affiche le pendu selon le nombre d’erreurs.',['Un tableau de 8 dessins (des chaînes avec des `\\n` dedans), un par nombre d’erreurs.']],
+['Les lettres déjà jouées','Mémorise les lettres proposées.',['Un tableau `int deja[26]` : la case `lettre - 65` vaut 1 si la lettre a été jouée (65 est le code ASCII de A).']],
+['Fin de partie','Gagné quand `cache` est identique au mot, perdu à 7 erreurs.',['Compare avec `strcmp`, ou mieux, avec ta propre boucle.']]],
+yt:[['87SH2Cn0s9A','C Programming Full Course for free ⚙️','Bro Code','en']],q:'jeu du pendu en C',
+res:[['Table ASCII','https://www.asciitable.com/'],['fgets (cppreference)','https://en.cppreference.com/w/c/io/fgets']],
+fx:[['Secret','LYON'],['Affiché','_ _ _ _'],['Lettre O','O est dans le mot : _ _ O _'],['Lettre E','E est absent : une erreur, le dessin avance.'],['Victoire','L Y O N : plus aucun _']],
+vis:{k:'term',l:['$ ./pendu','Mot : _ _ _ _ _ _ _   Erreurs : 0/7','Lettre > I','Mot : _ I _ _ I _ _','Lettre > E','Raté !   Erreurs : 1/7','  +---+','  |   O','      |','Lettre > P','Mot : P I _ _ I _ _']},
+nx:'Puissance 4 (P76) : ton premier tableau à deux dimensions.'},
+
+{id:'P76',t:'Puissance 4 à deux joueurs',lv:'Débutant',d:2,dom:'Jeu (terminal)',lg:'C',f:['c'],h:'5 h',
+pitch:'Deux joueurs, 7 colonnes : aligne 4 jetons. Ton premier tableau à deux dimensions et ta première détection de victoire.',
+ctx:'La grille est un tableau `char grille[6][7]`. Le jeton « tombe » : tu cherches la case vide la plus basse de la colonne. Le cœur du projet est la détection des 4 alignés (horizontal, vertical et deux diagonales) sans jamais sortir du tableau.',
+ob:['Affichage de la grille avec les numéros de colonnes','Les joueurs jouent chacun leur tour (X et O)','Le jeton tombe dans la case libre la plus basse','Colonne pleine ou invalide : on redemande','Détection des 4 alignés dans les 4 directions','Match nul quand la grille est pleine'],
+bo:['Couleurs dans le terminal (codes ANSI)','Un ordinateur simple : il gagne s’il peut, sinon il bloque','Version raylib avec des jetons ronds qui tombent'],
+rg:['`printf` et `scanf` autorisés.','Des fonctions courtes : afficher, jouer, a_gagne, grille_pleine.'],
+nt:[['c5',3],['c4',3],['c3',3],['a2',3]],pre:['P75'],
+et:[['La grille','Déclare la grille, remplis-la de points et affiche-la.',['Deux boucles imbriquées : les lignes, puis les colonnes.','La ligne 0 est en haut : c’est plus simple pour l’affichage.']],
+['Faire tomber un jeton','Écris `int jouer(char g[6][7], int col, char jeton)` qui renvoie la ligne remplie, ou -1 si la colonne est pleine.',['Pars de la ligne du bas (5) et remonte tant que la case est occupée.']],
+['Le tour par tour','Alterne X et O, et redemande si la colonne est invalide.',['Une variable `joueur` qui vaut 0 ou 1 : `joueur = 1 - joueur;` pour passer au suivant.']],
+['Détecter la victoire','Après chaque coup, regarde si le jeton posé forme 4 alignés.',['Pas besoin de tester toute la grille : seulement autour du jeton qu’on vient de poser.','Pour une direction (dx, dy), compte les jetons identiques dans un sens, puis dans l’autre, et ajoute 1 pour le jeton posé.','Vérifie toujours que la case est DANS la grille avant de la lire.']],
+['Match nul et revanche','Grille pleine sans gagnant : égalité.',['La grille est pleine quand toute la ligne du haut est occupée.']]],
+yt:[['87SH2Cn0s9A','C Programming Full Course for free ⚙️ (le chapitre morpion utilise la même logique de grille)','Bro Code','en']],q:'puissance 4 en C',
+res:[['Puissance 4 (Wikipédia)','https://fr.wikipedia.org/wiki/Puissance_4'],['Codes couleur ANSI (Wikipédia)','https://en.wikipedia.org/wiki/ANSI_escape_code']],
+fx:[['Grille','6 lignes et 7 colonnes, toutes vides.'],['Coup','Colonne 4 : le jeton tombe tout en bas.'],['Tour','Au tour de O.'],['Vérification','On compte autour du dernier jeton, dans 4 directions.'],['Victoire','4 alignés en diagonale : X gagne !']],
+vis:{k:'demo',n:'c4'},
+nx:'Le Morpion imbattable (P44) pour ajouter une intelligence artificielle, ou le Mastermind (P77).'},
+
+{id:'P77',t:'Mastermind',lv:'Débutant',d:2,dom:'Jeu (terminal)',lg:'C',f:['c'],h:'4 h',
+pitch:'Trouve une combinaison secrète de 4 couleurs en 10 essais, avec les indices « bien placés » et « mal placés ».',
+ctx:'Tout le jeu repose sur une fonction plus difficile qu’elle n’en a l’air : compter les bien placés et les mal placés sans compter deux fois le même pion. Un excellent exercice de tableaux et de cas limites.',
+ob:['Combinaison secrète de 4 pions parmi 6 couleurs (lettres R V B J O N)','Saisie d’une proposition de 4 lettres, refusée si invalide','Indices : nombre de bien placés et de mal placés','10 essais au maximum, puis la solution est révélée','Historique des essais affiché à chaque tour'],
+bo:['Couleurs ANSI à la place des lettres','Mode inverse : l’ordinateur devine TA combinaison','Combinaisons avec ou sans doublons, au choix'],
+rg:['`printf`, `scanf` et `rand` autorisés.','Teste ta fonction d’indices sur des cas faits à la main avant de jouer.'],
+nt:[['c5',3],['c6',2],['a2',3],['c4',2]],pre:['P75'],
+et:[['La combinaison secrète','Tire 4 couleurs au hasard parmi « RVBJON ».',['`"RVBJON"[rand() % 6]` donne une lettre au hasard.']],
+['Lire une proposition','Lis 4 lettres et vérifie qu’elles sont toutes valides.',['`scanf("%4s", prop)` : le 4 empêche de déborder du tableau (prévois 5 cases pour le caractère nul).']],
+['Les bien placés','Compte les positions où la proposition et le secret sont identiques.',['Une boucle, une comparaison par position.']],
+['Les mal placés','Le piège du jeu : secret RRVB, proposition RBRR.',['Pour chaque couleur, compte combien il y en a dans le secret et dans la proposition : le nombre en commun est le plus petit des deux.','Mal placés = total en commun − bien placés.','Vérifie sur papier : RRVB contre RBRR donne 1 bien placé et 2 mal placés.']],
+['La partie','10 essais, l’historique, et la victoire à 4 bien placés.',['Range les essais dans un tableau `char essais[10][5]`.']]],
+yt:[['KJgsSFOSQv0','C Programming Tutorial for Beginners','freeCodeCamp.org','en']],q:'mastermind en C',
+res:[['Mastermind (Wikipédia)','https://fr.wikipedia.org/wiki/Mastermind']],
+fx:[['Secret','R V B B'],['Essai','R B V O'],['Bien placés','R est à la bonne place : 1.'],['Mal placés','B et V sont présents, mais ailleurs : 2.'],['Encore','On recommence jusqu’à 4 bien placés.']],
+vis:{k:'term',l:['$ ./mastermind','Couleurs : R V B J O N   (10 essais)','Essai 1 > RVBJ','  bien placés : 1   mal placés : 2','Essai 2 > RJVB','  bien placés : 2   mal placés : 1','Essai 3 > RBVV','  bien placés : 4   Trouvé en 3 essais !']},
+nx:'Le Quiz (P78) pour lire un fichier, ou le 2048 (P80).'},
+
+{id:'P78',t:'Quiz avec un fichier de questions',lv:'Débutant',d:2,dom:'Jeu (terminal), fichiers',lg:'C',f:['c'],h:'4 h',
+pitch:'Un quiz dont les questions sont rangées dans un fichier texte : tu en ajoutes sans recompiler. Ton premier programme qui lit un fichier.',
+ctx:'Les questions sont dans `questions.txt`. Ton programme les lit avec `fopen` et `fgets`, les range dans un tableau de `struct`, les pose dans le désordre et calcule un score. C’est une très bonne préparation à get_next_line.',
+ob:['Un format de fichier simple et documenté','Toutes les questions lues dans un tableau de structures','Questions posées dans un ordre aléatoire','Score final et pourcentage','Un message clair si le fichier est absent'],
+bo:['Des thèmes : un fichier par thème, choisi avec argv','Un chronomètre par question (`time`)','Les meilleurs scores sauvegardés dans un fichier'],
+rg:['`fopen`, `fgets`, `fclose`, `printf`, `scanf` et `rand` autorisés.','Ferme toujours le fichier, et vérifie que `fopen` n’a pas renvoyé NULL.'],
+nt:[['c14',3],['c6',2],['c12',1],['c5',2]],pre:['P75'],
+et:[['Le format du fichier','Écris 5 questions dans `questions.txt`, sur 5 lignes chacune : la question, les 3 choix, puis le numéro de la bonne réponse.',['Un format facile à lire vaut mieux qu’un format joli.']],
+['La structure','Déclare `struct s_question` avec la question, les 3 choix et la bonne réponse.',['Par exemple : `char texte[256]; char choix[3][128]; int bonne;`']],
+['Lire le fichier','Ouvre-le avec `fopen("questions.txt", "r")` et lis-le ligne par ligne avec `fgets`.',['`fgets` garde le `\\n` de la fin : remplace-le par le caractère nul.','Lis 5 lignes par question, jusqu’à ce que `fgets` renvoie NULL.']],
+['Mélanger','Pose les questions dans le désordre.',['Algorithme de Fisher-Yates : pour i de n − 1 à 1, échange la case i avec une case tirée au hasard entre 0 et i. Ton ft_swap sert enfin !']],
+['Jouer et compter','Pose chaque question, lis la réponse, dis si c’est juste et affiche le score.',['Quand le joueur se trompe, affiche la bonne réponse : c’est comme ça qu’on apprend.','Le cours de Bro Code a un chapitre « quiz » et un autre sur la lecture de fichiers.']]],
+yt:[['87SH2Cn0s9A','C Programming Full Course for free ⚙️','Bro Code','en']],q:'quiz en C fichier fopen fgets',
+res:[['fopen (cppreference)','https://en.cppreference.com/w/c/io/fopen'],['fgets (cppreference)','https://en.cppreference.com/w/c/io/fgets'],['Mélange de Fisher-Yates (Wikipédia)','https://fr.wikipedia.org/wiki/M%C3%A9lange_de_Fisher-Yates']],
+fx:[['Fichier','questions.txt : 5 lignes par question.'],['Lecture','fgets remplit le tableau de struct.'],['Mélange','Fisher-Yates : l’ordre change à chaque partie.'],['Question','On pose, le joueur tape 1, 2 ou 3.'],['Score','4 sur 5 : 80 %.']],
+vis:{k:'term',l:['$ cat questions.txt','Quelle commande affiche le dossier courant ?','ls','pwd','cd','2','$ ./quiz','Q1. Quelle commande affiche le dossier courant ?','  1) ls   2) pwd   3) cd','> 2   Juste !','…','Score : 4 / 5 (80 %)']},
+nx:'Le jeu d’aventure (P79) utilise aussi des struct.'},
+
+{id:'P79',t:'Jeu d’aventure textuel',lv:'Intermédiaire',d:2,dom:'Jeu (terminal)',lg:'C',f:['c'],h:'6 h',
+pitch:'Explore un donjon en tapant des commandes : « nord », « prendre clé », « inventaire ». Un vrai petit jeu d’aventure à l’ancienne.',
+ctx:'Chaque salle est une `struct` (nom, description, sorties). Le joueur a une position et un inventaire. Le cœur du jeu est un interpréteur de commandes : lire une ligne, la découper en mots, agir. C’est une excellente préparation au minishell de 42.',
+ob:['Au moins 6 salles reliées (nord, sud, est, ouest)','Commandes : aller, regarder, prendre, inventaire, aide, quitter','Des objets à ramasser, et une porte fermée qui demande une clé','Une fin : trouver le trésor et sortir du donjon','Commande inconnue : un message clair, pas de plantage'],
+bo:['Sauvegarder et charger la partie dans un fichier','Un monstre qui se déplace','La carte du donjon chargée depuis un fichier'],
+rg:['`printf`, `fgets`, `strcmp` et `strtok` autorisés (ou ton propre ft_split !).','Sépare les données (les salles) du code (les commandes).'],
+nt:[['c14',3],['c6',3],['c5',2],['a1',3]],pre:['P78'],
+et:[['Dessiner la carte','Sur papier : 6 salles, leurs sorties, et où sont les objets.',['Numérote les salles de 0 à 5 : une sortie est un numéro de salle, ou -1 s’il n’y en a pas.']],
+['Les structures','`struct s_salle` avec un nom, une description et `int sorties[4]`.',['Un tableau `struct s_salle salles[6]` rempli dans une fonction `creer_monde`.']],
+['Lire une commande','Lis une ligne avec `fgets`, enlève le `\\n`, découpe-la en verbe et objet.',['`strtok(ligne, " ")` donne le premier mot, puis `strtok(NULL, " ")` le suivant.']],
+['Se déplacer','« nord » : si la salle a une sortie au nord, change de salle et affiche sa description.',['Une fonction par commande (`aller`, `prendre`, `inventaire`…) : le `main` ne fait qu’aiguiller.']],
+['Objets et porte fermée','Un objet par salle au plus ; l’inventaire est un petit tableau.',['La porte vérifie simplement si « clé » est dans l’inventaire.']],
+['La fin','Victoire quand le joueur atteint la sortie avec le trésor.',['Teste toutes les commandes, y compris avec des fautes de frappe.']]],
+yt:[['KJgsSFOSQv0','C Programming Tutorial for Beginners','freeCodeCamp.org','en']],q:'text adventure game in C tutorial',
+res:[['strtok (cppreference)','https://en.cppreference.com/w/c/string/byte/strtok'],['Colossal Cave Adventure (Wikipédia)','https://fr.wikipedia.org/wiki/Colossal_Cave_Adventure','Le tout premier jeu d’aventure textuel']],
+fx:[['Carte','6 salles reliées par des numéros.'],['Commande','« prendre clé » : un verbe et un objet.'],['Aiguillage','Le verbe choisit la fonction.'],['État','La salle actuelle et l’inventaire.'],['Fin','Sortie atteinte avec le trésor.']],
+vis:{k:'term',l:['$ ./aventure','Hall d’entrée. Une porte au nord, un couloir à l’est.','> est','Couloir sombre. Une clé brille par terre.','> prendre clé','Tu ramasses : clé.','> ouest','> nord','La porte s’ouvre. Salle du trésor !','Victoire en 5 commandes.']},
+nx:'Passe au 2048 (P80), puis au Démineur (P81).'},
+
+{id:'P80',t:'2048 dans le terminal',lv:'Intermédiaire',d:3,dom:'Jeu (terminal), algorithmique',lg:'C',f:['c'],h:'6 h',
+pitch:'Fais glisser les tuiles et fusionne-les jusqu’à 2048. Toute la difficulté tient dans un seul mouvement bien écrit.',
+ctx:'La grille est un `int g[4][4]`. Un coup vers la gauche, c’est : tasser chaque ligne, fusionner les paires égales, tasser encore. L’astuce : n’écrire QUE le mouvement vers la gauche, et obtenir les 3 autres en retournant ou en faisant tourner la grille.',
+ob:['Grille 4×4 affichée proprement, colonnes alignées','Deux tuiles au départ, puis une nouvelle (2, parfois 4) après chaque coup valide','Déplacements avec z q s d (ou w a s d) puis Entrée','Une tuile ne fusionne qu’une fois par coup : [2,2,2,2] donne [4,4,0,0]','Score = somme des fusions ; fin de partie quand aucun coup n’est possible'],
+bo:['Jouer sans appuyer sur Entrée (version raylib)','Annuler le dernier coup','Le meilleur score enregistré dans un fichier'],
+rg:['`printf`, `scanf`, `getchar` et `rand` autorisés.','Teste ta fonction de ligne toute seule avant de faire le jeu.'],
+nt:[['c5',3],['c4',3],['a2',3],['a1',3]],pre:['P76'],
+et:[['Afficher la grille','Affiche les nombres alignés sur 5 caractères, et un point pour une case vide.',['`printf("%5d", n)` aligne à droite sur 5 caractères.']],
+['Ajouter une tuile','Choisis une case vide au hasard : un 2 dans 90 % des cas, un 4 sinon.',['Compte d’abord les cases vides, tire un numéro, puis retrouve la case correspondante.']],
+['Une ligne vers la gauche','Écris `int glisser_ligne(int l[4])` qui tasse, fusionne et renvoie les points gagnés.',['Étape 1 : recopie les nombres non nuls au début. Étape 2 : fusionne les voisins égaux de gauche à droite. Étape 3 : tasse à nouveau.','Tes cas de test : [2,0,2,4] donne [4,4,0,0] ; [2,2,2,2] donne [4,4,0,0] ; [4,4,8,0] donne [8,8,0,0].']],
+['Les 4 directions','Droite, haut, bas : réutilise la gauche.',['Droite = retourner chaque ligne, glisser à gauche, retourner encore.','Haut et bas : même idée avec les colonnes.','Un coup n’est valide que si la grille a changé : compare avant et après.']],
+['Fin de partie','Plus de case vide ET aucune paire de voisins égaux : perdu. Une tuile 2048 : gagné.',['Pour savoir s’il reste un coup, essaie les 4 mouvements sur une COPIE de la grille.']]],
+yt:[['JSn-DJU8qf0','Coding Challenge #94: 2048 - Part 1 (en JavaScript : regarde la logique)','The Coding Train','en']],q:'2048 game in C terminal',
+res:[['2048, le jeu original','https://play2048.co/'],['Le code source de 2048 (GitHub)','https://github.com/gabrielecirulli/2048']],
+fx:[['Ligne','[2, 0, 2, 4]'],['Tasser','[2, 2, 4, 0]'],['Fusionner','[4, 0, 4, 0] : chaque tuile une seule fois.'],['Tasser','[4, 4, 0, 0]'],['Tourner','Les autres directions : la même fonction et une rotation.']],
+vis:{k:'demo',n:'g2048'},
+nx:'Le Démineur (P81) t’apprend la récursivité en jouant.'},
+
+{id:'P81',t:'Démineur',lv:'Intermédiaire',d:3,dom:'Jeu (terminal, puis raylib)',lg:'C (+ raylib en option)',f:['c'],h:'8 h',tuto:true,
+pitch:'Le Démineur de Windows, en C : grille, mines, chiffres, et l’ouverture en cascade des zones vides grâce à la récursivité.',
+ctx:'Chaque case connaît le nombre de mines voisines. Quand tu ouvres une case à 0, toutes ses voisines s’ouvrent, et ainsi de suite : c’est un « remplissage par diffusion » (flood fill), la plus belle utilisation de la récursivité dans un jeu. D’abord dans le terminal, puis à la souris avec raylib, comme dans la vidéo d’Erik Yuzwa (entièrement en C).',
+ob:['Grille 9×9 avec 10 mines placées au hasard','Le nombre de mines voisines calculé pour chaque case','Ouvrir une case par ses coordonnées ; perdu sur une mine','Ouverture en cascade des zones à 0 (récursivité)','Poser et enlever un drapeau','Victoire quand toutes les cases sans mine sont ouvertes'],
+bo:['Le premier clic ne tombe jamais sur une mine','Niveaux : 9×9, 16×16, 30×16','Version raylib à la souris (clic gauche, clic droit)'],
+rg:['`printf`, `scanf` et `rand` autorisés ; raylib pour la version graphique.','Une struct par case : mine, ouverte, drapeau, voisins.'],
+nt:[['c11',3],['c14',3],['c5',3],['a2',3]],pre:['P76'],
+et:[['La case','`struct s_case { int mine; int ouverte; int drapeau; int voisins; };` et une grille de ces cases.',['Une grille `struct s_case g[9][9]` suffit pour commencer.']],
+['Placer les mines','10 mines au hasard, jamais deux au même endroit.',['Tire une case ; si elle a déjà une mine, recommence.']],
+['Compter les voisins','Pour chaque case, compte les mines dans les 8 cases autour.',['Deux boucles de -1 à 1 pour dy et dx, en sautant le cas (0, 0).','Attention aux bords : vérifie que la voisine est bien dans la grille.']],
+['Ouvrir en cascade','Écris la fonction récursive `void ouvrir(int y, int x)`.',['Cas d’arrêt : hors de la grille, déjà ouverte, ou drapeau.','Ouvre la case. Si elle a 0 voisins, appelle `ouvrir` sur ses 8 voisines.','Dessine une petite grille sur papier et suis les appels à la main.']],
+['Jouer','La commande « o 3 4 » ouvre, « d 3 4 » pose un drapeau.',['`scanf(" %c %d %d", &action, &y, &x)` lit les trois d’un coup.']],
+['Version raylib (option)','Une case = un carré de 40 pixels ; la souris donne la case.',['`GetMousePosition()`, puis divise x et y par 40.','`IsMouseButtonPressed(MOUSE_BUTTON_LEFT)` pour ouvrir, `MOUSE_BUTTON_RIGHT` pour le drapeau.']]],
+yt:[['gIiYmA5mPcc','Make Minesweeper in C using Raylib | FULL TUTORIAL','Erik Yuzwa','en'],['LFU5ZlrR21E','Coding Challenge #71: Minesweeper (en JavaScript : regarde la logique)','The Coding Train','en']],q:'démineur en C récursivité',
+res:[['Remplissage par diffusion (Wikipédia)','https://fr.wikipedia.org/wiki/Algorithme_de_remplissage_par_diffusion'],['raylib : exemples en C','https://www.raylib.com/examples.html']],
+fx:[['Mines','10 mines cachées.'],['Chiffres','Chaque case compte ses voisines piégées.'],['Clic','On ouvre une case à 0…'],['Cascade','…ses voisines s’ouvrent, et ainsi de suite.'],['Bord','La cascade s’arrête sur les chiffres.']],
+vis:{k:'demo',n:'mines'},
+nx:'Passe au graphique : ton premier jeu raylib en C (P82).'},
+
+{id:'P82',t:'Attrape-les : ton premier jeu graphique en C',lv:'Débutant',d:2,dom:'Jeu graphique',lg:'C + raylib',f:['c'],h:'4 h',
+pitch:'Une fenêtre, un panier qui bouge avec les flèches, des fruits qui tombent : ton premier vrai jeu graphique, en C pur, très guidé, avec l’installation sous Windows.',
+ctx:'raylib est une bibliothèque écrite en C : pas besoin de C++. Un jeu graphique, c’est une boucle qui tourne 60 fois par seconde : lire le clavier, mettre à jour les positions, dessiner. Ce projet t’installe tout sous Windows, puis te fait écrire ce squelette que tu réutiliseras pour Space Invaders, Flappy et Asteroids.',
+ob:['raylib installé, et un programme C qui ouvre une fenêtre','Un panier qui se déplace avec les flèches sans sortir de l’écran','Des objets qui tombent à des positions aléatoires','+1 quand le panier en attrape un, une vie en moins quand il en rate un','Score et vies affichés ; écran « Perdu » avec R pour rejouer'],
+bo:['Les objets tombent de plus en plus vite','Un objet piégé qui fait perdre une vie','Des images (`LoadTexture`) et un son (`LoadSound`)'],
+rg:['En C uniquement : des `struct` et des fonctions, pas de classes.','Si un tuto est en C++, la logique reste la même : remplace les classes par des `struct`.','Sous Windows, compile dans la console de w64devkit (étape 1).'],
+nt:[['c14',3],['c3',3],['c1',3],['c4',2]],pre:['P73'],
+et:[['Installer (Windows)','Deux façons gratuites.',['La plus simple : l’installeur officiel de raylib pour Windows, sur raylib.com (si on te propose de payer, mets 0 €). Il contient le compilateur et un éditeur déjà réglé.','À la main : télécharge w64devkit (github.com/skeeto/w64devkit) et décompresse-le dans `C:\\w64devkit`. Sur la page « Releases » de raylib, prends le .zip « mingw-w64 » et copie ses dossiers `include` et `lib` dans le dossier de ton jeu.','Dans la console w64devkit : `gcc -o jeu.exe main.c -Iinclude -Llib -lraylib -lgdi32 -lwinmm`. Sous Linux : `cc main.c -o jeu -lraylib -lm`.']],
+['La fenêtre','Copie le squelette du guide raylib (onglet Langages) et lance-le.',['`InitWindow`, `SetTargetFPS(60)`, la boucle `while (!WindowShouldClose())`, `BeginDrawing` et `EndDrawing`, puis `CloseWindow`.','« undefined reference to WinMain » : ta fonction `main` manque ou contient une faute de frappe.']],
+['Le panier','Une `struct` avec x, y, largeur et hauteur. Déplace-la avec les flèches.',['`if (IsKeyDown(KEY_LEFT)) panier.x -= 400 * GetFrameTime();`','Bloque x entre 0 et la largeur de la fenêtre moins celle du panier.']],
+['Les objets qui tombent','Un tableau de 10 objets ; chacun a x, y, une vitesse et un drapeau « actif ».',['Toutes les secondes, active un objet inactif en haut de l’écran, à un x au hasard : `GetRandomValue(0, 760)`.','À chaque image : `y += vitesse * GetFrameTime();`']],
+['Attraper','Un objet touche le panier : +1 et il disparaît. Il sort en bas : une vie en moins.',['raylib fournit `CheckCollisionRecs(a, b)`, qui prend deux `Rectangle`.']],
+['Score et fin','Affiche le score avec `DrawText(TextFormat("Score : %d", score), 10, 10, 20, WHITE)`. À 0 vie : écran de fin, R pour rejouer.',['Une variable `int etat` : 0 = en jeu, 1 = perdu. La boucle fait des choses différentes selon l’état.']]],
+yt:[['P7PMA3X1tf8','C Programming with Raylib – Match3 Game Tutorial (le début montre l’installation et la fenêtre)','freeCodeCamp.org','en']],q:'raylib C tutorial débutant',
+res:[['raylib : site officiel et téléchargement','https://www.raylib.com/'],['Installer raylib sous Windows (wiki officiel)','https://github.com/raysan5/raylib/wiki/Working-on-Windows'],['w64devkit','https://github.com/skeeto/w64devkit'],['raylib-intro-course : le cours officiel en C','https://github.com/raysan5/raylib-intro-course','7 leçons pour faire un casse-briques en C']],
+fx:[['Démarrage','InitWindow : la fenêtre s’ouvre.'],['Entrées','Flèche gauche : le panier va à gauche.'],['Mise à jour','Les fruits descendent un peu.'],['Collision','Un fruit touche le panier : +1.'],['Dessin','On efface et on redessine tout.'],['Et on recommence','60 fois par seconde.']],
+vis:{k:'demo',n:'catch'},
+nx:'Ensuite : Snake ou Pong (P4), puis Space Invaders (P83).'},
+
+{id:'P83',t:'Space Invaders en C',lv:'Intermédiaire',d:3,dom:'Jeu graphique',lg:'C + raylib',f:['c'],h:'10 h',
+pitch:'Une armée d’envahisseurs qui descend, un canon qui tire : le classique de 1978, en C avec raylib.',
+ctx:'Tu gères des TABLEAUX d’entités : 40 envahisseurs, les tirs du joueur, les tirs ennemis. L’armée se déplace en bloc : dès qu’un seul envahisseur touche le bord, tous descendent et changent de sens. Le projet parfait pour maîtriser les tableaux de `struct`.',
+ob:['Le canon se déplace et tire (un tir à la fois pour commencer)','5 rangées de 8 envahisseurs qui se déplacent en bloc et descendent','Collision tir et envahisseur : il disparaît, +10 points','Les envahisseurs tirent au hasard ; tu as 3 vies','Victoire quand il n’en reste plus, défaite s’ils atteignent le bas'],
+bo:['L’armée accélère quand il en reste peu','Des boucliers qui s’abîment','Des vagues successives et une soucoupe bonus'],
+rg:['C et raylib uniquement (pas de C++).','La vidéo de The Coding Train est en JavaScript : regarde la logique, écris le C toi-même.'],
+nt:[['c14',3],['c5',3],['a2',2],['c4',3]],pre:['P82'],
+et:[['Le canon','Reprends le panier de P82 : il devient le canon, en bas de l’écran.',['Copie ton squelette de P82 : il est fait pour ça.']],
+['Tirer','Un tir est une `struct` (x, y, actif). Espace : s’il n’y a pas de tir actif, crée-en un.',['Le tir monte : `y -= 500 * GetFrameTime();` Sorti de l’écran : inactif.']],
+['L’armée','Un tableau `struct s_alien aliens[40]` avec x, y et vivant.',['Place-les avec deux boucles : rangée, puis colonne.','Tous avancent de la même quantité ; si UN seul dépasse un bord, inverse le sens de tous et fais-les descendre.']],
+['Les collisions','Pour chaque tir, teste chaque envahisseur vivant.',['`CheckCollisionRecs` avec un petit rectangle pour le tir.','Un tir ne touche qu’un envahisseur : arrête de chercher après le premier.']],
+['La riposte','De temps en temps, un envahisseur vivant tire vers le bas.',['Choisis-en un au hasard parmi les vivants, de préférence dans la rangée du bas.']],
+['Vies, score et fin','3 vies, un écran de victoire ou de défaite.',['Garde les états (en jeu, gagné, perdu) de P82.']]],
+yt:[['biN3v3ef-Y0','Coding Challenge 5: Space Invaders in JavaScript with p5.js','The Coding Train','en']],q:'space invaders raylib C',
+res:[['raylib-games : jeux classiques en C (space_invaders.c)','https://github.com/raysan5/raylib-games/tree/master/classics','Une version complète en C, à lire APRÈS avoir essayé'],['raylib : aide-mémoire','https://www.raylib.com/cheatsheet/cheatsheet.html']],
+fx:[['Armée','40 envahisseurs qui bougent ensemble.'],['Bord','Un envahisseur touche le bord…'],['Descente','…tous descendent et repartent dans l’autre sens.'],['Tir','Le tir monte et teste chaque envahisseur.'],['Touché','L’envahisseur disparaît, +10.']],
+vis:{k:'demo',n:'invaders'},
+nx:'Flappy en C (P84), puis Asteroids (P85).'},
+
+{id:'P84',t:'Flappy Bird en C',lv:'Intermédiaire',d:2,dom:'Jeu graphique',lg:'C + raylib',f:['c'],h:'5 h',
+pitch:'Un oiseau, la gravité, des tuyaux : le petit jeu le plus addictif, en 150 lignes de C.',
+ctx:'Tu découvres la physique la plus simple du jeu vidéo : la gravité change la vitesse, la vitesse change la position. Les tuyaux défilent et sont recyclés quand ils sortent de l’écran. Tu as fait Flappy en JavaScript (P34) ? Compare : la logique est identique.',
+ob:['L’oiseau tombe avec la gravité et remonte avec Espace','Des paires de tuyaux défilent, avec un passage à une hauteur aléatoire','Toucher un tuyau ou le sol termine la partie','+1 à chaque tuyau passé','Écran de départ, et écran de fin avec le meilleur score'],
+bo:['L’oiseau penche selon sa vitesse (`DrawRectanglePro`)','Un décor qui défile plus lentement (parallaxe)','Le meilleur score sauvegardé dans un fichier'],
+rg:['C et raylib.','Vitesses en pixels par seconde, multipliées par `GetFrameTime()`.'],
+nt:[['c14',3],['a4',2],['c5',2],['c3',2]],pre:['P82'],
+et:[['La gravité','L’oiseau a y et vy. À chaque image : `vy += 900 * dt;` puis `y += vy * dt;`',['dt = `GetFrameTime()`. Essaie plusieurs valeurs de gravité.']],
+['Le saut','Espace : `vy = -350;`',['Utilise `IsKeyPressed` (une fois par appui), pas `IsKeyDown`.']],
+['Les tuyaux','Un tableau de 3 tuyaux : x et la hauteur du passage.',['Chaque tuyau glisse vers la gauche ; quand il sort de l’écran, replace-le à droite avec un nouveau passage. C’est du recyclage : pas besoin de malloc.']],
+['Les collisions','Un tuyau = deux rectangles (haut et bas).',['`CheckCollisionCircleRec` si ton oiseau est un cercle.']],
+['Score et états','+1 quand le tuyau passe derrière l’oiseau, une seule fois par tuyau.',['Un drapeau `compte` dans la struct du tuyau évite de compter deux fois.']]],
+yt:[['cXgA1d_E-jY','Coding Challenge 31: Flappy Bird (en JavaScript : regarde la logique)','The Coding Train','en']],q:'flappy bird raylib C',
+res:[['raylib-games : jeux classiques en C (floppy.c)','https://github.com/raysan5/raylib-games/tree/master/classics','La version de raylib, à lire après ton essai']],
+fx:[['Gravité','vy augmente : l’oiseau tombe de plus en plus vite.'],['Saut','Espace : vy devient négative, il remonte.'],['Tuyaux','Ils glissent vers la gauche.'],['Recyclage','Sorti à gauche, replacé à droite.'],['Collision','Touché : fin de la partie.']],
+vis:{k:'demo',n:'flappy'},
+nx:'Asteroids (P85) : vecteurs et trigonométrie.'},
+
+{id:'P85',t:'Asteroids en C',lv:'Intermédiaire',d:3,dom:'Jeu graphique, maths',lg:'C + raylib',f:['c'],h:'10 h',
+pitch:'Un vaisseau qui tourne et glisse dans l’espace, des astéroïdes qui se brisent en morceaux : ton premier jeu avec des vecteurs.',
+ctx:'Le vaisseau a un angle, une position et une vitesse : pousser ajoute le vecteur (cos, sin) à la vitesse. Ce qui sort d’un côté de l’écran revient de l’autre. Quand un gros astéroïde est touché, il se coupe en deux plus petits : tes tableaux d’entités deviennent vivants.',
+ob:['Le vaisseau tourne (gauche, droite), pousse (haut) et glisse avec un peu de frottement','Tout ce qui sort de l’écran réapparaît du côté opposé','Des tirs dans la direction du vaisseau, avec une durée de vie','Les gros astéroïdes se coupent en 2 moyens, puis en 2 petits','Collisions cercle contre cercle, 3 vies, un score'],
+bo:['Une soucoupe ennemie','Des astéroïdes aux formes irrégulières (polygones)','Des particules à chaque explosion'],
+rg:['C et raylib.','Les angles de `cosf` et `sinf` sont en radians ; raylib fournit `DEG2RAD`.'],
+nt:[['a4',3],['c14',3],['c5',3],['c13',1]],pre:['P83'],
+et:[['Le vaisseau','Une struct avec une position (`Vector2`), une vitesse (`Vector2`) et un angle.',['Dessine-le avec `DrawTriangle` en calculant ses 3 pointes avec cos et sin.','En C, on écrit `(Vector2){x, y}` : les parenthèses sont obligatoires, c’est la différence avec le C++.']],
+['Pousser','Flèche haut : la vitesse gagne `(cosf(a), sinf(a))` multiplié par une accélération.',['Ajoute un frottement : multiplie la vitesse par 0.99 à chaque image.']],
+['L’écran sans bord','Si x < 0, x devient la largeur ; si x > largeur, x devient 0. Pareil pour y.',['Écris une fonction `envelopper(Vector2 *p)` et utilise-la pour TOUT ce qui bouge.']],
+['Les tirs','Un tableau de tirs avec position, vitesse et durée de vie.',['Le tir part du nez du vaisseau, avec la vitesse du vaisseau plus une vitesse dans la direction de l’angle.']],
+['Les astéroïdes','Un tableau de 64 astéroïdes, de taille 3, 2 ou 1.',['Touché : désactive-le et active 2 astéroïdes de taille inférieure au même endroit, avec des vitesses au hasard.','`CheckCollisionCircles` fait le test cercle contre cercle.']],
+['Vies et fin','Le vaisseau touche un astéroïde : une vie en moins, retour au centre.',['Donne 2 secondes d’invincibilité après chaque mort.']]],
+yt:[['hacZU523FyM','Coding Challenge #46.1: Asteroids with p5.js - Part 1 (en JavaScript : regarde la logique)','The Coding Train','en']],q:'asteroids game raylib C',
+res:[['raylib-games : jeux classiques en C (asteroids.c)','https://github.com/raysan5/raylib-games/tree/master/classics'],['raylib : aide-mémoire','https://www.raylib.com/cheatsheet/cheatsheet.html']],
+fx:[['Angle','Le vaisseau pointe à 30°.'],['Poussée','vitesse += (cos 30°, sin 30°) × accélération'],['Glisse','Il continue sur sa lancée.'],['Bord','Sorti à droite, il revient à gauche.'],['Impact','Un gros astéroïde se coupe en 2 moyens.']],
+vis:{k:'demo',n:'asteroids'},
+nx:'Le Match-3 (P86), ou le raycaster (P11) pour passer à la fausse 3D.'},
+
+{id:'P86',t:'Match-3 façon Candy Crush',lv:'Intermédiaire',d:3,dom:'Jeu graphique, algorithmique',lg:'C + raylib',f:['c'],h:'12 h',tuto:true,
+pitch:'Échange deux bonbons voisins pour en aligner 3 : ils disparaissent, les autres tombent. Avec un tutoriel vidéo complet, en C, de freeCodeCamp.',
+ctx:'Une grille de symboles, la souris pour échanger, et un algorithme en 3 temps qui se répète : trouver les alignements, les supprimer, faire tomber et remplir. C’est exactement ce que construit le tutoriel de freeCodeCamp, en C pur avec raylib.',
+ob:['Grille 8×8 de 5 symboles, sans alignement au départ','Sélection d’une case à la souris, puis échange avec une voisine','L’échange est annulé s’il ne crée aucun alignement','Détection des alignements de 3 ou plus, en ligne et en colonne','Gravité : les cases tombent, de nouvelles arrivent en haut, et les réactions en chaîne s’enchaînent','Score et temps limité'],
+bo:['Des animations de chute et d’échange','Des bonbons spéciaux pour 4 ou 5 alignés','Un son à chaque combinaison'],
+rg:['C et raylib.','Regarde la vidéo par morceaux : une étape, puis tu codes toi-même sans la regarder.'],
+nt:[['c5',3],['c14',3],['a1',3],['a2',3]],pre:['P80','P82'],
+et:[['La grille','Un tableau `int g[8][8]` de valeurs 0 à 4, dessinées en carrés de couleur.',['Au départ, s’il y a des alignements, retire au hasard jusqu’à ce qu’il n’y en ait plus.']],
+['La souris','Premier clic : retiens la case. Second clic sur une voisine : échange.',['La case = la position de la souris divisée par la taille d’une case.','Voisine = écart de 1 en x OU en y, pas les deux.']],
+['Trouver les alignements','Marque, dans un second tableau, toutes les cases qui font partie d’un alignement de 3 ou plus.',['Parcours chaque ligne en comptant les cases identiques qui se suivent ; pareil pour les colonnes.','Marquer d’abord, supprimer ensuite : une case peut être dans un alignement horizontal ET vertical.']],
+['Supprimer et faire tomber','Supprime les cases marquées, fais descendre celles du dessus, remplis le haut.',['Colonne par colonne, de bas en haut, comme le tassement du 2048 (P80).']],
+['Les réactions en chaîne','Recommence tant qu’il y a des alignements.',['Une boucle `while (trouver_alignements(g))`.']]],
+yt:[['P7PMA3X1tf8','C Programming with Raylib – Match3 Game Tutorial','freeCodeCamp.org','en']],q:'match 3 raylib C',
+res:[['raylib : exemples en C','https://www.raylib.com/examples.html'],['raylib : aide-mémoire','https://www.raylib.com/cheatsheet/cheatsheet.html']],
+fx:[['Grille','8×8 symboles.'],['Échange','Deux voisins changent de place.'],['Alignement','3 identiques : marqués.'],['Chute','Les cases du dessus tombent.'],['Chaîne','Un nouvel alignement ? On recommence.']],
+vis:{k:'term',l:['  A B C A A','  B C A D B','  D A B C D','Échange : ligne 2 col. 3  ↔  ligne 1 col. 3','  A B A A A   ← 3 A alignés !','+30 points · chute · nouvelles cases']},
+nx:'Tu as fini la route ! Le raycaster (P11) ou l’émulateur CHIP-8 (P14) t’attendent.'}
+);
+
+(function(){
+ var jeux=['P73','P74','P75','P76','P77','P78','P79','P80','P81','P82','P4','P83','P84','P60','P85','P86'];
+ ROUTES.splice(1,0,['Route Mon premier jeu en C','Du tout premier jeu dans le terminal aux jeux graphiques avec raylib, uniquement en C (pas de C++).',jeux]);
+ var j=ROUTES.find(function(r){return r[0]==='Route Jeux'});
+ if(j){j[2]=['P73','P82'].concat(j[2]);j[2].push('P83','P85','P86');}
+ var c=ROUTES.find(function(r){return r[0]==='Route 100 % C'});
+ if(c){var i=c[2].indexOf('P52');if(i<0)i=0;c[2].splice(i+1,0,'P73','P75','P76','P77','P80','P81');}
+ var r=LANGS.find(function(l){return l.k==='raylib'});
+ if(r){
+  r.setup=['Windows, le plus simple : l’installeur officiel de raylib (raylib.com, mets 0 € si on te propose de payer). Il contient le compilateur et un éditeur réglé.','Windows, à la main : w64devkit (github.com/skeeto/w64devkit) décompressé dans `C:\\w64devkit`, plus les dossiers `include` et `lib` du .zip « mingw-w64 » de la page Releases de raylib, copiés dans le dossier de ton jeu.','Dans la console w64devkit : `gcc -o jeu.exe main.c -Iinclude -Llib -lraylib -lgdi32 -lwinmm`.'].concat(r.setup);
+  r.yt.unshift(['P7PMA3X1tf8','C Programming with Raylib – Match3 Game Tutorial (entièrement en C)','freeCodeCamp.org','en'],['gIiYmA5mPcc','Make Minesweeper in C using Raylib | FULL TUTORIAL','Erik Yuzwa','en']);
+  r.pj=['P82','P4','P83','P84','P85','P86'].concat(r.pj.filter(function(p){return p!=='P4'}));
+ }
+})();
+
 
 /* ---------- état local ---------- */
 const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours',notif:{},login:''},moul:{},act:{},defi:{},gel:{n:1,used:[],last:''},srs:{},hints:{},quiz:{},term:{},exams:[],old:[],updated:''});
@@ -3186,6 +3463,55 @@ function demoRun(cv,name,tok){const x=cv.getContext('2d');if(!x||!DEMOS[name])re
 const DC={bg:'#050806',g:'#4ade80',gd:'#1f6b3d',y:'#e5c07b',r:'#f07178',b:'#8ab4ff',m:'#84998c',l:'#1a2a20',ink:'#d6e2d8'};
 function dLabel(x,t){x.font='600 15px "JetBrains Mono",ui-monospace,monospace';const w=x.measureText(t).width+16;x.fillStyle='rgba(5,8,6,.85)';x.fillRect(8,368,w,26);x.fillStyle=DC.ink;x.fillText(t,16,386)}
 const DEMOS={
+catch(){let px=320,it=[],sc=0,miss=0,last=0;
+  return (x,t)=>{if(t-last>800){last=t;it.push({x:30+Math.random()*580,y:-10,v:2+Math.random()*2})}
+    const tg=it.filter(o=>o.y<350).sort((a,b)=>b.y-a.y)[0];if(tg)px+=Math.max(-6,Math.min(6,tg.x-px));
+    for(const o of it){o.y+=o.v;if(o.y>346&&o.y<362&&Math.abs(o.x-px)<45){o.dead=1;sc++}else if(o.y>400){o.dead=1;miss++}}it=it.filter(o=>!o.dead);
+    x.fillStyle=DC.bg;x.fillRect(0,0,640,400);for(const o of it){x.fillStyle=DC.r;x.beginPath();x.arc(o.x,o.y,9,0,7);x.fill();x.fillStyle=DC.g;x.fillRect(o.x-1,o.y-14,3,6)}
+    x.fillStyle=DC.y;x.fillRect(px-40,356,80,12);x.fillRect(px-40,344,6,12);x.fillRect(px+34,344,6,12);dLabel(x,'attrapés '+sc+' · ratés '+miss)}},
+invaders(){let al,dir,pl,sh,sc,ft=0;const reset=()=>{al=[];for(let r=0;r<4;r++)for(let c=0;c<9;c++)al.push({x:90+c*52,y:40+r*36,r});dir=1;pl=320;sh=[];sc=0};reset();
+  return (x,t)=>{let edge=false;for(const a of al){a.x+=dir*.9;if(a.x<24||a.x>616)edge=true}if(edge){dir=-dir;for(const a of al)a.y+=12}
+    if(al.length){const tg=al.reduce((b,a)=>Math.abs(a.x-pl)<Math.abs(b.x-pl)?a:b);pl+=Math.max(-3,Math.min(3,tg.x-pl))}
+    if(t-ft>320){ft=t;sh.push({x:pl,y:340})}
+    for(const s of sh){s.y-=7;for(const a of al)if(!a.d&&!s.d&&Math.abs(s.x-a.x)<16&&Math.abs(s.y-a.y)<12){a.d=1;s.d=1;sc+=10}}
+    al=al.filter(a=>!a.d);sh=sh.filter(s=>!s.d&&s.y>0);if(!al.length||al.some(a=>a.y>320))reset();
+    x.fillStyle=DC.bg;x.fillRect(0,0,640,400);for(const a of al){x.fillStyle=a.r<2?DC.y:DC.b;x.fillRect(a.x-13,a.y-8,26,14);x.fillStyle=DC.bg;x.fillRect(a.x-7,a.y-4,4,4);x.fillRect(a.x+3,a.y-4,4,4);x.fillStyle=a.r<2?DC.y:DC.b;x.fillRect(a.x-13,a.y+6,5,5);x.fillRect(a.x+8,a.y+6,5,5)}
+    x.fillStyle=DC.ink;for(const s of sh)x.fillRect(s.x-1,s.y-6,3,10);x.fillStyle=DC.g;x.fillRect(pl-18,348,36,12);x.fillRect(pl-3,340,6,8);dLabel(x,'score '+sc+' · envahisseurs '+al.length)}},
+mines(){const W=16,H=9,c=40,N=20;let m,rv,cnt,last=0,done=0;
+  const nb=(i,f)=>{const X=i%W,Y=i/W|0;for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const a=X+dx,b=Y+dy;if((dx||dy)&&a>=0&&b>=0&&a<W&&b<H)f(b*W+a)}};
+  const reset=()=>{m=new Uint8Array(W*H);rv=new Uint8Array(W*H);cnt=new Uint8Array(W*H);let k=0;while(k<N){const i=Math.random()*W*H|0;if(!m[i]){m[i]=1;k++}}for(let i=0;i<W*H;i++)nb(i,j=>{cnt[i]+=m[j]});done=0};reset();
+  const open=i=>{const q=[i];rv[i]=1;while(q.length){const p=q.pop();if(cnt[p]===0)nb(p,j=>{if(!rv[j]&&!m[j]){rv[j]=1;q.push(j)}})}};
+  const col=[DC.ink,DC.b,DC.g,DC.r,DC.y,DC.r,DC.b,DC.ink,DC.m];
+  return (x,t)=>{if(t-last>520){last=t;if(done){if(++done>6)reset()}else{const f=[];for(let i=0;i<W*H;i++)if(!rv[i]&&!m[i])f.push(i);if(!f.length)done=1;else{const z=f.filter(i=>cnt[i]===0),L=z.length?z:f;open(L[Math.random()*L.length|0])}}}
+    x.fillStyle=DC.bg;x.fillRect(0,0,640,400);x.font='700 18px "JetBrains Mono",ui-monospace,monospace';x.textAlign='center';x.textBaseline='middle';
+    let o=0;for(let i=0;i<W*H;i++){const X=(i%W)*c,Y=(i/W|0)*c;if(rv[i]){o++;x.fillStyle=DC.l;x.fillRect(X+1,Y+1,c-2,c-2);if(cnt[i]){x.fillStyle=col[cnt[i]];x.fillText(cnt[i],X+c/2,Y+c/2+1)}}else{x.fillStyle=DC.gd;x.fillRect(X+2,Y+2,c-4,c-4);if(done&&m[i]){x.fillStyle=DC.r;x.beginPath();x.arc(X+c/2,Y+c/2,9,0,7);x.fill()}}}
+    x.textAlign='start';x.textBaseline='alphabetic';dLabel(x,'cases ouvertes '+o+' / '+(W*H-N))}},
+g2048(){let b,last=0,sc;const add=()=>{const e=[];b.forEach((v,i)=>{if(!v)e.push(i)});if(e.length)b[e[Math.random()*e.length|0]]=Math.random()<.9?2:4};
+  const reset=()=>{b=Array(16).fill(0);sc=0;add();add()};reset();
+  const line=a=>{const r=a.filter(v=>v);for(let i=0;i<r.length-1;i++)if(r[i]===r[i+1]){r[i]*=2;sc+=r[i];r.splice(i+1,1)}while(r.length<4)r.push(0);return r};
+  const idx=(d,l,k)=>d===0?l*4+k:d===1?l*4+3-k:d===2?k*4+l:(3-k)*4+l;
+  const mv=d=>{let ch=false;for(let l=0;l<4;l++){const r=line([0,1,2,3].map(k=>b[idx(d,l,k)]));r.forEach((v,k)=>{if(b[idx(d,l,k)]!==v){ch=true;b[idx(d,l,k)]=v}})}return ch};
+  const pal=['#1a2a20','#1f6b3d','#2f8a4f','#4ade80','#8ab4ff','#5b8def','#e5c07b','#d19a66','#f07178','#c678dd','#ffffff'];
+  return (x,t)=>{if(t-last>380){last=t;let ok=false;for(const d of [2,0,1,3])if(mv(d)){ok=true;break}if(ok)add();else reset()}
+    x.fillStyle=DC.bg;x.fillRect(0,0,640,400);x.font='700 26px "JetBrains Mono",ui-monospace,monospace';x.textAlign='center';x.textBaseline='middle';
+    for(let i=0;i<16;i++){const X=150+(i%4)*86,Y=8+(i/4|0)*86,v=b[i],k=v?Math.min(10,Math.log2(v)):0;x.fillStyle=v?pal[k]:DC.l;x.fillRect(X,Y,80,80);if(v){x.fillStyle=k>=3&&k<=6||k>=10?DC.bg:DC.ink;x.fillText(v,X+40,Y+42)}}
+    x.textAlign='start';x.textBaseline='alphabetic';dLabel(x,'score '+sc)}},
+c4(){const C=7,R=6,s=54,x0=131,y0=12;let g,p,last=0,win,wait;const reset=()=>{g=Array(C*R).fill(0);p=1;win=null;wait=0};reset();
+  const chk=()=>{const D=[[1,0],[0,1],[1,1],[1,-1]];for(let r=0;r<R;r++)for(let c=0;c<C;c++){const v=g[r*C+c];if(!v)continue;for(const [dx,dy] of D){const L=[];for(let k=0;k<4;k++){const a=c+dx*k,b=r+dy*k;if(a<0||b<0||a>=C||b>=R||g[b*C+a]!==v)break;L.push(b*C+a)}if(L.length===4)return L}}return null};
+  return (x,t)=>{if(t-last>450){last=t;if(win||wait){if(++wait>6)reset()}else{const cols=[];for(let c=0;c<C;c++)if(!g[c])cols.push(c);if(!cols.length)wait=1;else{const c=cols[Math.random()*cols.length|0];let r=R-1;while(g[r*C+c])r--;g[r*C+c]=p;win=chk();if(win)wait=1;else p=3-p}}}
+    x.fillStyle=DC.bg;x.fillRect(0,0,640,400);x.fillStyle='#1d3557';x.fillRect(x0-8,y0-6,C*s+16,R*s+12);
+    for(let i=0;i<C*R;i++){const X=x0+(i%C)*s+s/2,Y=y0+(i/C|0)*s+s/2;x.fillStyle=g[i]===1?DC.r:g[i]===2?DC.y:DC.bg;x.beginPath();x.arc(X,Y,21,0,7);x.fill();if(win&&win.includes(i)){x.strokeStyle=DC.g;x.lineWidth=4;x.stroke();x.lineWidth=1}}
+    dLabel(x,win?(p===1?'X':'O')+' aligne 4 jetons !':'au tour de '+(p===1?'X':'O'))}},
+asteroids(){let A,sh,a=0,sc,ft=0;const rock=(x,y,r)=>({x,y,r,vx:(Math.random()-.5)*2.2,vy:(Math.random()-.5)*2.2,p:Array.from({length:9},()=>.75+Math.random()*.35)});
+  const reset=()=>{A=[];for(let i=0;i<5;i++){const an=Math.random()*7;A.push(rock(320+Math.cos(an)*260,200+Math.sin(an)*170,36))}sh=[];sc=0};reset();
+  return (x,t)=>{for(const r of A){r.x=(r.x+r.vx+640)%640;r.y=(r.y+r.vy+400)%400}
+    if(A.length){const tg=A.reduce((b,r)=>Math.hypot(r.x-320,r.y-200)<Math.hypot(b.x-320,b.y-200)?r:b);let d=Math.atan2(tg.y-200,tg.x-320)-a;d=Math.atan2(Math.sin(d),Math.cos(d));a+=Math.max(-.06,Math.min(.06,d));
+      if(Math.abs(d)<.12&&t-ft>260){ft=t;sh.push({x:320+Math.cos(a)*16,y:200+Math.sin(a)*16,vx:Math.cos(a)*7,vy:Math.sin(a)*7,l:70})}}
+    const nw=[];for(const s of sh){s.x+=s.vx;s.y+=s.vy;s.l--;for(const r of A){if(s.l<=0)break;if(!r.d&&Math.hypot(s.x-r.x,s.y-r.y)<r.r){r.d=1;s.l=0;sc+=10;if(r.r>14)nw.push(rock(r.x,r.y,r.r/2),rock(r.x,r.y,r.r/2))}}}
+    A=A.filter(r=>!r.d).concat(nw);sh=sh.filter(s=>s.l>0);if(!A.length)reset();
+    x.fillStyle=DC.bg;x.fillRect(0,0,640,400);x.strokeStyle=DC.m;x.lineWidth=2;for(const r of A){x.beginPath();r.p.forEach((k,i)=>{const an=i/9*6.283;const X=r.x+Math.cos(an)*r.r*k,Y=r.y+Math.sin(an)*r.r*k;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();x.stroke()}
+    x.strokeStyle=DC.g;x.beginPath();x.moveTo(320+Math.cos(a)*16,200+Math.sin(a)*16);x.lineTo(320+Math.cos(a+2.5)*12,200+Math.sin(a+2.5)*12);x.lineTo(320+Math.cos(a-2.5)*12,200+Math.sin(a-2.5)*12);x.closePath();x.stroke();x.lineWidth=1;
+    x.fillStyle=DC.y;for(const s of sh)x.fillRect(s.x-2,s.y-2,4,4);dLabel(x,'score '+sc+' · astéroïdes '+A.length)}},
 life(){const W=64,H=40,c=10;let g,gen=0,last=0;const seed=()=>{g=new Uint8Array(W*H);for(let i=0;i<g.length;i++)g[i]=Math.random()<.3?1:0;gen=0};seed();
   return (x,t)=>{if(t-last>110){last=t;const n=new Uint8Array(W*H);let alive=0;for(let y=0;y<H;y++)for(let X=0;X<W;X++){let k=0;for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++)if(dx||dy)k+=g[((y+dy+H)%H)*W+(X+dx+W)%W];const v=g[y*W+X],r=(v&&(k===2||k===3))||(!v&&k===3)?1:0;n[y*W+X]=r;alive+=r}g=n;gen++;if(gen>360||alive<25)seed()}
     x.fillStyle=DC.bg;x.fillRect(0,0,640,400);x.fillStyle=DC.g;for(let y=0;y<H;y++)for(let X=0;X<W;X++)if(g[y*W+X])x.fillRect(X*c+1,y*c+1,c-2,c-2);dLabel(x,'génération '+gen)}},
@@ -3402,6 +3728,7 @@ const HUB=[
  ['guides','Guides','Les marches à suivre pas à pas, avec les commandes à copier.',()=>GUIDES.length+' guides'],
  ['memo','Aide-mémoire','Les commandes et les règles à connaître par cœur.',()=>''],
  ['langages?l=malloc','Apprendre malloc','La mémoire dynamique en C : malloc, free, chaînes, tableaux, fuites avec valgrind.',()=>''],
+ ['projet?p=P73','Mon premier jeu en C','Plus ou moins dans le terminal, puis 13 autres jeux jusqu’à raylib : Démineur, Space Invaders, Asteroids…',()=>''],
  ['langages?l=raylib','Apprendre raylib','Faire des jeux en C pur : fenêtre, dessin, clavier, collisions, sons.',()=>''],
  ['langages?l=cyber','Cybersécurité éthique','Scan réseau, failles web, crypto, exploitation et défense — légalement, relié aux projets.',()=>'nouveau'],
  ['langages','Langages','Comment apprendre le C, le terminal, Git, Python, le web et SQL : étapes, vidéos et cours gratuits.',()=>LANGS.length+' guides'],
