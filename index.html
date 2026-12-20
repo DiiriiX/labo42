@@ -885,6 +885,19 @@ pre.nl{margin:8px 0}
   <div id="hub"></div>
 </section>
 
+<section class="view" id="v-lecons">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <div id="lpLecons"></div>
+</section>
+<section class="view" id="v-studio">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <div id="lpStudio"></div>
+</section>
+<section class="view" id="v-cyber">
+  <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
+  <div id="lpCyber"></div>
+</section>
+
 <section class="view" id="v-terminal">
   <nav class="sub" data-g="apprendre" aria-label="Apprendre"></nav>
   <h2 class="h2">terminal</h2>
@@ -3453,7 +3466,7 @@ PJ.unshift({"id": "P87", "t": "Ma moyenne : un calculateur de notes en C", "lv":
 
 /* ---------- état local ---------- */
 const blank=()=>({v:1,checks:{},levels:{},projects:{},settings:{goal:10,mode:'cours',notif:{},login:''},moul:{},act:{},defi:{},gel:{n:1,used:[],last:''},srs:{},hints:{},quiz:{},term:{},exams:[],old:[],updated:''});
-function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours',notif:obj(s.notif),login:String(s.login||'').slice(0,12),autoHead:s.autoHead!==false},moul:obj(o.moul),act:obj(o.act),defi:obj(o.defi),gel:(()=>{const g=o.gel&&typeof o.gel==='object'?o.gel:{n:1,used:[],last:''};return {n:Math.max(0,Math.min(2,Number(g.n)||0)),used:Array.isArray(g.used)?g.used.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],last:String(g.last||'')}})(),srs:obj(o.srs),hints:obj(o.hints),quiz:obj(o.quiz),term:obj(o.term),exams:Array.isArray(o.exams)?o.exams.filter(x=>x&&typeof x==='object'):[],old:Array.isArray(o.old)?o.old.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],updated:String(o.updated||'')}}
+function norm(o){o=obj(o);const s=obj(o.settings);return{v:1,checks:obj(o.checks),levels:obj(o.levels),projects:obj(o.projects),settings:{goal:Math.min(60,Math.max(1,Number(s.goal)||10)),mode:s.mode==='vacances'?'vacances':'cours',notif:obj(s.notif),login:String(s.login||'').slice(0,12),autoHead:s.autoHead!==false},moul:obj(o.moul),act:obj(o.act),defi:obj(o.defi),gel:(()=>{const g=o.gel&&typeof o.gel==='object'?o.gel:{n:1,used:[],last:''};return {n:Math.max(0,Math.min(2,Number(g.n)||0)),used:Array.isArray(g.used)?g.used.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],last:String(g.last||'')}})(),srs:obj(o.srs),hints:obj(o.hints),quiz:obj(o.quiz),plus:obj(o.plus),term:obj(o.term),exams:Array.isArray(o.exams)?o.exams.filter(x=>x&&typeof x==='object'):[],old:Array.isArray(o.old)?o.old.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[],updated:String(o.updated||'')}}
 function normJ(o){o=obj(o);const r={};for(const k in o){if(!/^\d{4}-\d{2}$/.test(k))continue;const m=obj(o[k]);r[k]={entries:Array.isArray(m.entries)?m.entries.filter(e=>e&&typeof e==='object'&&e.id&&e.d):[],u:String(m.u||'')}}return r}
 const LS='labo42.parcours.';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(LS+k))}catch(e){return null}};
@@ -3967,6 +3980,12 @@ function renderBilans(){const el=$('#bilans');if(!el)return;const L=[];
 
 /* ---------- hub Apprendre ---------- */
 const HUB=[
+['apprendre pas à pas',[
+ ['lecons','🎓 Leçons guidées','Des cours comme avec un prof : une idée par écran, des questions pour vérifier, puis un exercice sur ton PC. Web, réseau, sécurité, Python et C.',()=>{const m=window.LPLecons;return m?(m.done()?m.done()+'/'+m.total:'nouveau'):''}],
+ ['studio','Studio web','HTML, CSS et JavaScript sur ton téléphone : tu codes, tu vois le résultat tout de suite, et chaque exercice est vérifié automatiquement.',()=>{const m=window.LPStudio;return m?(m.done()?m.done()+'/'+m.total:'nouveau'):''}],
+ ['cyber','🛡 Labo cyber','Des défis de sécurité simulés et légaux : crypto, journaux d’attaque, failles web, réseau. Plus un entraîneur de calcul réseau et une boîte à outils.',()=>{const m=window.LPCyber;return m?(m.done()?m.points()+' pts':'nouveau'):''}],
+ ['lecons?lc=aide','Je bloque','Une checklist pour te débloquer seul, puis une demande d’aide bien préparée pour ton prof.',()=>''],
+ ['lecons?lc=metiers','Les métiers de la cyber','Analyste SOC, pentesteur, ingénieur réseau, architecte… et par où commencer dès maintenant.',()=>'']]],
 ['s’entraîner',[
  ['defi','⚡ Défi 42','Une question par jour, à une heure surprise. 2 minutes pour répondre à l’heure.',()=>{const x=defiToday();return x.res?'fait':x.out?'à relever':'à venir'}],
  ['exercices','Exercices','Les 30 exercices, du plus facile au plus dur, en 6 étapes. Chaque énoncé est expliqué en clair, avec le résultat attendu.',()=>EXOS.filter(x=>S.checks[x.id]).length+'/'+EXOS.length],
@@ -4322,6 +4341,7 @@ function renderToday(){const box=$('#tdSteps');if(!box)return;
   L.push({done:tMin>0,t:rest?'Te reposer':'Faire ta séance',d:tMin>0?'Fait : '+hm(tMin)+' aujourd’hui.':rest?'Pas de séance prévue aujourd’hui. Si tu en as envie, 10 minutes de fiches suffisent.':pl[1]+'. Le chrono te rappelle de faire une pause toutes les 50 minutes ; à la fin, il remplit la durée dans ton journal.',a:a1});
   if(next)L.push({done:false,t:'Avancer dans ton parcours',d:next[1],a:(next[2]?'<a class="btn" href="'+esc(next[2])+'" target="_blank" rel="noopener">Ouvrir</a>':'')+(/^ex\d+$/.test(next[0])?'<button class="btn" data-goex="'+next[0]+'">Voir l’énoncé</button>':'')+'<button class="btn" data-ck="'+next[0]+'">C’est fait</button>'});
   else L.push({done:!!S.checks['gate'+i],t:'Réussir le test de passage',d:p.gate+'. Fais-le sans aide, puis coche-le dans Parcours.',a:'<a class="btn" href="#parcours">Voir le test</a>'});
+  (window.L42&&L42.today||[]).forEach(f=>{try{const x=f();if(x)L.push(x)}catch(e){}});
   L.push({done:due===0,t:'Réviser tes fiches',d:due?due+' fiche'+(due>1?'s':'')+' à revoir'+(due>25?'. Une séance en prend 25 : fais-en une, le reste attendra demain.':', environ '+Math.max(1,Math.round(due/3))+' min.'):'Rien à revoir aujourd’hui. Tu peux apprendre de nouvelles fiches si tu veux.',a:due?'<a class="btn" href="#reviser">Réviser</a>':''});
   if(dow===0){const wb=weekBilan();L.push({done:wb,t:'Remplir ton bilan du dimanche',d:wb?'Fait. Ton mentor le lira ce soir.':'4 questions sur ta semaine, 5 minutes. Ton mentor le lit ce soir et t’écrit son bilan.',a:wb?'':'<button class="btn" data-td="bilan">Remplir</button>'})}
   const sk=streakNow();$('#tdMood').textContent=moodFace();$('#tdStreak').innerHTML=(sk?'🔥 série de <b>'+sk+'</b> jour'+(sk>1?'s':''):'🔥 pas de série en cours')+' · ❄ '+S.gel.n+' gel'+(S.gel.n>1?'s':'')+(actSet(false).has(todayS())?' · validée aujourd’hui':' · fais une chose aujourd’hui pour la garder');
@@ -4724,9 +4744,9 @@ $('#tStop').addEventListener('click',()=>{const ms=elapsed();if(ms<60000){T={run
 setInterval(tick,1000);
 
 /* ---------- navigation ---------- */
-const VIEWS=['accueil','parcours','notions','projets','projet','langages','apprendre','defi','entrainement','moulinette','exercices','reviser','terminal','lire','examen','erreurs','norme','guides','memo','glossaire','veille','liens','journal','profil'];
-const GROUP={accueil:'accueil',parcours:'parcours',notions:'parcours',projets:'parcours',projet:'parcours',langages:'parcours',apprendre:'apprendre',defi:'apprendre',entrainement:'apprendre',moulinette:'apprendre',exercices:'apprendre',reviser:'apprendre',terminal:'apprendre',lire:'apprendre',examen:'apprendre',erreurs:'apprendre',norme:'apprendre',guides:'apprendre',memo:'apprendre',glossaire:'apprendre',veille:'apprendre',liens:'apprendre',journal:'journal',profil:'profil'};
-const SUBS={parcours:[['parcours','Phases'],['notions','Notions'],['projets','Projets'],['langages','Langages']],apprendre:[['apprendre','☰ Tout'],['defi','⚡ Défi 42'],['exercices','Exercices'],['entrainement','📱 Sans ordi'],['reviser','Réviser'],['terminal','Terminal'],['lire','Lire du code'],['examen','Examen'],['erreurs','Erreurs'],['norme','Norme'],['guides','Guides'],['memo','Aide-mémoire'],['glossaire','Glossaire'],['veille','Veille'],['liens','Liens']]};
+const VIEWS=['accueil','parcours','notions','projets','projet','langages','apprendre','lecons','studio','cyber','defi','entrainement','moulinette','exercices','reviser','terminal','lire','examen','erreurs','norme','guides','memo','glossaire','veille','liens','journal','profil'];
+const GROUP={accueil:'accueil',parcours:'parcours',notions:'parcours',projets:'parcours',projet:'parcours',langages:'parcours',apprendre:'apprendre',lecons:'apprendre',studio:'apprendre',cyber:'apprendre',defi:'apprendre',entrainement:'apprendre',moulinette:'apprendre',exercices:'apprendre',reviser:'apprendre',terminal:'apprendre',lire:'apprendre',examen:'apprendre',erreurs:'apprendre',norme:'apprendre',guides:'apprendre',memo:'apprendre',glossaire:'apprendre',veille:'apprendre',liens:'apprendre',journal:'journal',profil:'profil'};
+const SUBS={parcours:[['parcours','Phases'],['notions','Notions'],['projets','Projets'],['langages','Langages']],apprendre:[['apprendre','☰ Tout'],['lecons','🎓 Leçons'],['studio','Studio web'],['cyber','🛡 Labo cyber'],['defi','⚡ Défi 42'],['exercices','Exercices'],['entrainement','📱 Sans ordi'],['reviser','Réviser'],['terminal','Terminal'],['lire','Lire du code'],['examen','Examen'],['erreurs','Erreurs'],['norme','Norme'],['guides','Guides'],['memo','Aide-mémoire'],['glossaire','Glossaire'],['veille','Veille'],['liens','Liens']]};
 function paintSubs(){const unr=A.some(x=>!lus[x.id]);document.querySelectorAll('nav.sub').forEach(n=>{n.innerHTML=SUBS[n.dataset.g].map(x=>'<a href="#'+x[0]+'"'+(x[0]===curView||(curView==='projet'&&x[0]==='projets')?' aria-current="page"':'')+'>'+x[1]+(x[0]==='veille'&&unr&&curView!=='veille'?'<span class="u"></span>':'')+(x[0]==='reviser'&&srsDue().length?'<span class="u"></span>':'')+'</a>').join('');const c=n.querySelector('[aria-current=page]');if(c&&n.closest('.view.on'))n.scrollLeft=Math.max(0,c.offsetLeft-n.clientWidth/2+c.clientWidth/2)})}
 function route(){const hq=location.hash.slice(1).split('?'),h=hq[0];if(hq[1]){const m=hq[1].match(/(?:^|&)t=(\d+)/);if(m)defiUrlT=+m[1];const e=hq[1].match(/(?:^|&)ex=(ex\d+)/);if(e)MV_EX=e[1];const pm=hq[1].match(/(?:^|&)p=(P\d+)/);if(pm)PJ_CUR=pm[1];const lm=hq[1].match(/(?:^|&)l=(\w+)/);if(lm)LG_CUR=lm[1]}const v=VIEWS.indexOf(h)>-1?h:'accueil';const was=curView;curView=v;
   for(const x of VIEWS)$('#v-'+x).classList.toggle('on',x===v);
@@ -4758,9 +4778,12 @@ window.__l42ready=true;mvSetup();mvFileSetup();setTimeout(()=>{for(const ex in M
 if(!lsGet('tour'))setTimeout(()=>{if(location.hash===''||location.hash==='#accueil')tourShow(0)},600);
 setTimeout(maintainGel,900);
 $('#celeOk').addEventListener('click',()=>{$('#cele').hidden=true});$('#cele').addEventListener('click',e=>{if(e.target.id==='cele')$('#cele').hidden=true});
-$('#bfw').querySelector('summary').addEventListener('click',()=>{$('#bfw').dataset.touched='1'});renderMentor();route();tick();paintSync();loadActus();
+$('#bfw').querySelector('summary').addEventListener('click',()=>{$('#bfw').dataset.touched='1'});window.L42={get S(){return S},touch:touchState,esc,inline,get view(){return curView},NOTIONS,LV,today:[],rerender:()=>render()};renderMentor();route();tick();paintSync();loadActus();
 if(on())setTimeout(()=>sync('start'),600);
 }
 </script>
+<script src="studio.js"></script>
+<script src="lecons.js"></script>
+<script src="cyber.js"></script>
 </body>
 </html>

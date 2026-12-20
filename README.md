@@ -5,6 +5,10 @@ Appli pour préparer la Piscine de 42 Lyon : parcours en six phases avec tests d
 Installée depuis https://diiriix.github.io/labo42/ (Safari : Partager → Sur l'écran d'accueil ; Chrome : ⋮ → Installer l'application).
 
 - `index.html` : l'appli (une seule page, style terminal).
+- `lecons.js` : les leçons guidées (Apprendre › Leçons) : 14 cours pas à pas (méthode, C, web, réseau, sécurité, Python) avec questions, quiz final et exercice sur PC ; la leçon du jour dans la carte « Aujourd’hui », l’aide « Je bloque » et la page des métiers de la cyber.
+- `studio.js` : le Studio web : éditeur HTML, CSS et JavaScript avec aperçu en direct, console et 15 exercices vérifiés automatiquement.
+- `cyber.js` : le Labo cyber : 19 défis simulés (crypto, journaux, web, réseau) dont les réponses sont vérifiées par empreinte SHA-256, une boîte à outils et un entraîneur de calcul réseau.
+  La progression de ces trois modules est rangée dans `state.plus` et synchronisée avec le reste.
 - `widget/labo42-widget.js` : le widget d’écran d’accueil pour iPhone (appli Scriptable). Le petit script collé dans Scriptable télécharge ce fichier à chaque mise à jour du widget ; il lit la progression dans `labo42-sync` avec le code copié depuis les réglages.
 - `actus.json` : les actus de la veille, mises à jour par une tâche programmée.
 - `manifest.webmanifest`, `sw.js`, icônes : ce qui la rend installable et utilisable hors connexion.
