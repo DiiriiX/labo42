@@ -466,6 +466,7 @@
   function todayStep() {
     const t = today(), doneToday = LECONS.find(l => { const r = rec(l.id); return r && r.d === t; });
     if (doneToday) return {done: true, t: "🎓 Ta leçon guidée", d: "Fait : **" + doneToday.t + "**. Pense à son exercice sur ton PC.", a: ""};
+    if (window.LPPython && window.LPPython.main() === "py") return null; /* Python est le langage principal : une seule leçon par jour, celle de la page Python */
     const nx = nextLecon(); if (!nx) return null;
     return {done: false, t: "🎓 Ta leçon guidée", d: "**" + nx.t + "** · environ " + nx.dur + " min. " + nx.intro, a: "<a class=\"btn\" href=\"#lecons?lc=" + nx.id + "\">" + (lget("lec.pos." + nx.id) ? "Reprendre" : "Commencer") + "</a>"};
   }

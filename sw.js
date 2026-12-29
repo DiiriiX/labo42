@@ -1,5 +1,5 @@
-const CACHE = "labo42-v39";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./actus.json", "./studio.js", "./lecons.js", "./cyber.js"];
+const CACHE = "labo42-v40";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./actus.json", "./studio.js", "./lecons.js", "./cyber.js", "./python-data.js", "./python.js", "./py/skulpt.min.js", "./py/skulpt-stdlib.js"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

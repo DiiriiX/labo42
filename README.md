@@ -6,6 +6,8 @@ Installée depuis https://diiriix.github.io/labo42/ (Safari : Partager → Sur l
 
 - `index.html` : l'appli (une seule page, style terminal).
 - `lecons.js` : les leçons guidées (Apprendre › Leçons) : 14 cours pas à pas (méthode, C, web, réseau, sécurité, Python) avec questions, quiz final et exercice sur PC ; la leçon du jour dans la carte « Aujourd’hui », l’aide « Je bloque » et la page des métiers de la cyber.
+- `python.js` et `python-data.js` : la page Python (Apprendre › Python) : 10 étapes, des leçons avec du code à lancer, 48 exercices corrigés automatiquement, 9 projets, des vidéos et un traducteur d’erreurs. Le contenu est dans `python-data.js`, le fonctionnement dans `python.js`.
+- `py/` : [Skulpt](https://skulpt.org) 1.2.0, le moteur qui exécute Python dans la page, même hors connexion (licence dans `py/LICENSE-skulpt.txt`).
 - `studio.js` : le Studio web : éditeur HTML, CSS et JavaScript avec aperçu en direct, console et 15 exercices vérifiés automatiquement.
 - `cyber.js` : le Labo cyber : 19 défis simulés (crypto, journaux, web, réseau) dont les réponses sont vérifiées par empreinte SHA-256, une boîte à outils et un entraîneur de calcul réseau.
   La progression de ces trois modules est rangée dans `state.plus` et synchronisée avec le reste.
